@@ -1,5 +1,5 @@
 #define MyAppName "Focus Flow"
-#define MyAppVersion "2.3.1"
+#define MyAppVersion "2.3.2"
 #define MyAppPublisher "Focus Flow Team"
 #define MyAppURL "https://github.com/baro-hcmut/focus_flow"
 #define MyAppExeName "Focus Flow.exe"
@@ -17,7 +17,7 @@ AppMutex=Local\FocusFlow_SingleInstance_Mutex
 DefaultDirName={localappdata}\Programs\{#MyAppName}
 DisableProgramGroupPage=yes
 OutputDir=..\releases
-OutputBaseFilename=Focus_Flow_v2.3.1_Setup
+OutputBaseFilename=Focus_Flow_v2.3.2_Setup
 SetupIconFile=..\assets\focus_flow_v2.ico
 Compression=lzma2/ultra64
 SolidCompression=yes

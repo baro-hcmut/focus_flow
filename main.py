@@ -84,7 +84,7 @@ STATE_BREAK = "BREAK"
 STATE_PAUSED = "PAUSED"
 
 APP_TITLE = "Focus Flow • Pomodoro 50/10 Pro"
-APP_VERSION = "2.3.1"
+APP_VERSION = "2.3.2"
 GITHUB_REPO = "baro-hcmut/focus_flow"
 SINGLE_INSTANCE_MUTEX_NAME = "Local\\FocusFlow_SingleInstance_Mutex"
 ERROR_ALREADY_EXISTS = 183
@@ -525,6 +525,10 @@ class PomodoroApp:
         self.break_duration = max(1, int(self.config.get("break_minutes", 10) or 10)) * 60
         self.eyecare_focus_duration = max(1, int(self.config.get("eyecare_focus_minutes", 50) or 50)) * 60
         self.eyecare_break_duration = max(1, int(self.config.get("eyecare_break_minutes", 10) or 10)) * 60
+        self.movie_duration = 30 * 60
+        self._pre_movie_mode = "study"
+        self._eyecare_accumulated_sec = 0
+        self._eyecare_last_total_sec = 0
         self.target_sessions_val = int(self.config.get("target_sessions", 3) or 3)
         self.enforcement_mode = self.config.get("enforcement_mode", "overlay")
         if self.enforcement_mode == "turnoff":
@@ -690,12 +694,31 @@ class PomodoroApp:
 
         threading.Thread(target=_check_update_deferred, daemon=True).start()
 
+    def _hide_window_to_tray(self):
+        """Hides the main window to tray and cleans up break overlay state if in Soft Break."""
+        with self._state_lock:
+            cur_state = self.state
+            was_fullscreen = self.is_fullscreen_overlay
+            if cur_state == STATE_BREAK:
+                self.is_fullscreen_overlay = False
+
+        def _hide_to_tray(nf):
+            if cur_state == STATE_BREAK or was_fullscreen:
+                self._close_secondary_blackout_forms_on_ui()
+                if getattr(nf, 'is_fullscreen', False):
+                    nf.toggle_fullscreen()
+                nf.TopMost = False
+            nf.Hide()
+
+        return self._run_on_ui_thread(_hide_to_tray)
+
     def _on_window_closing(self):
         """Handles Alt+F4 / OS close requests (F-14 + System Tray)."""
         with self._state_lock:
             in_hardcore_break = (
                 self.state == STATE_BREAK
                 and bool(self.config.get("hardcore_mode", False))
+                and self.enforcement_mode != "lock"
             )
             force_quit = self._force_quit
             minimize_to_tray = bool(self.config.get("minimize_to_tray", True))
@@ -704,10 +727,7 @@ class PomodoroApp:
             return False
 
         if minimize_to_tray and not force_quit and self._tray_icon is not None:
-            def _hide_to_tray(nf):
-                nf.Hide()
-
-            if self._run_on_ui_thread(_hide_to_tray):
+            if self._hide_window_to_tray():
                 return False
 
         # Proceeding to close: flush state cleanly
@@ -778,6 +798,8 @@ class PomodoroApp:
             def _act():
                 with self._state_lock:
                     cur_state = self.state
+                if cur_state == STATE_BREAK:
+                    return
                 if cur_state == STATE_IDLE:
                     self.start_timer()
                 else:
@@ -786,17 +808,46 @@ class PomodoroApp:
 
         def _on_toggle_mini(_sender=None, _args=None):
             def _act():
+                with self._state_lock:
+                    if self.state == STATE_BREAK or self._reflection_pending:
+                        return
+                target_mini = not self.is_mini_mode
                 self._ensure_window_visible()
-                self.toggle_mini_mode()
+                self.set_mini_mode(target_mini)
             threading.Thread(target=_act, daemon=True).start()
 
+        def _on_menu_opening(_sender=None, _args=None):
+            try:
+                item_mini.Text = "Mở rộng cửa sổ chính" if self.is_mini_mode else "Thu gọn Mini HUD"
+                with self._state_lock:
+                    in_break = (self.state == STATE_BREAK)
+                item_pause.Enabled = not in_break
+            except Exception as e:
+                logger.debug("Tray menu Opening handler failed: %s", e)
+
         def _on_quit(_sender=None, _args=None):
-            threading.Thread(target=self.quit_app, daemon=True).start()
+            def _act():
+                res = self.quit_app()
+                if res == "in_break":
+                    def _show_tip(_nf):
+                        if self._tray_icon is not None and WinForms is not None:
+                            try:
+                                self._tray_icon.ShowBalloonTip(
+                                    3000,
+                                    "Chế độ Kỷ luật nghiêm ngặt",
+                                    "Không thể thoát ứng dụng trong giờ nghỉ Hardcore Break.",
+                                    WinForms.ToolTipIcon.Warning,
+                                )
+                            except Exception as e:
+                                logger.debug("Tray ShowBalloonTip failed: %s", e)
+                    self._run_on_ui_thread(_show_tip)
+            threading.Thread(target=_act, daemon=True).start()
 
         item_open.Click += _on_open
         item_pause.Click += _on_toggle_pause
         item_mini.Click += _on_toggle_mini
         item_quit.Click += _on_quit
+        menu.Opening += _on_menu_opening
         tray.DoubleClick += _on_open
 
         menu.Items.Add(item_open)
@@ -812,7 +863,7 @@ class PomodoroApp:
         self._tray_menu = menu
         self._tray_refs = [
             item_open, item_pause, item_mini, item_quit,
-            _on_open, _on_toggle_pause, _on_toggle_mini, _on_quit,
+            _on_open, _on_toggle_pause, _on_toggle_mini, _on_menu_opening, _on_quit,
         ]
 
     def _dispose_system_tray_on_ui(self):
@@ -999,10 +1050,12 @@ class PomodoroApp:
         with self._state_lock:
             cur_state = self.state
             hardcore = bool(self.config.get("hardcore_mode", False))
+            enf_mode = self.enforcement_mode
+            reflection_pending = self._reflection_pending
 
         if hk_id == 1:
             # Ctrl+Alt+Space -> start/pause/resume
-            if cur_state == STATE_BREAK and hardcore:
+            if cur_state == STATE_BREAK and hardcore and enf_mode != "lock":
                 return
             if cur_state == STATE_IDLE:
                 self.start_timer()
@@ -1010,7 +1063,7 @@ class PomodoroApp:
                 self.toggle_pause()
         elif hk_id == 2:
             # Ctrl+Alt+M -> toggle Mini HUD
-            if cur_state == STATE_BREAK:
+            if cur_state == STATE_BREAK or reflection_pending:
                 return
             self._ensure_window_visible()
             self.toggle_mini_mode()
@@ -1094,21 +1147,47 @@ class PomodoroApp:
         with self._state_lock:
             if self.state == STATE_BREAK:
                 return "in_break"
-            self.app_mode = str(mode or "study")
+            prev_mode = self.app_mode
+            target_mode = str(mode or "study")
+            if target_mode == "movie":
+                self._pre_movie_mode = prev_mode if prev_mode != "movie" else getattr(self, "_pre_movie_mode", "study")
+                if self._pre_movie_mode == "movie":
+                    self._pre_movie_mode = "study"
+            self.app_mode = target_mode
+            self._eyecare_accumulated_sec = 0
+            self._eyecare_last_total_sec = 0
             if self.app_mode == "eyecare":
                 self.focus_duration = self.eyecare_focus_duration
                 self.break_duration = self.eyecare_break_duration
                 self.distraction_monitor.barrier_enabled = False
             elif self.app_mode == "movie":
                 self.distraction_monitor.barrier_enabled = False
+                self._reflection_pending = False
+                self._idle_pending = False
+                self._idle_modal_shown = False
+                self._idle_flagged_pre_sec = 0
+                self._locked_streak_sec = 0
+                self.state = STATE_IDLE
+                self.prev_state = STATE_IDLE
+                self.remaining_seconds = self.movie_duration
+                self.total_target_seconds = self.movie_duration
+                self._phase_rem_float = float(self.movie_duration)
+                self._last_mono = time.monotonic()
+                self._last_wall = time.time()
             else:
                 self.focus_duration = max(1, int(self.config.get("focus_minutes", 50) or 50)) * 60
                 self.break_duration = max(1, int(self.config.get("break_minutes", 10) or 10)) * 60
                 self.distraction_monitor.barrier_enabled = bool(
                     self.config.get("friction_barrier_enabled", True)
                 )
+            is_movie = (self.app_mode == "movie")
         self.eval_js("window.closeAllTransitionModals && window.closeAllTransitionModals();")
-        self.reset_timer()
+        if is_movie:
+            self.eval_js("window.setIdleMiniStatus && window.setIdleMiniStatus(false);")
+            self.distraction_monitor.stop_monitoring()
+            self.sync_timer_to_js()
+        else:
+            self.reset_timer()
         return "ok"
 
     def set_custom_timer(self, minutes, mode=None):
@@ -1116,20 +1195,38 @@ class PomodoroApp:
         with self._state_lock:
             if self.state == STATE_BREAK:
                 return "in_break"
+            prev_mode = self.app_mode
             if mode:
-                self.app_mode = "study" if mode == "focus" else str(mode)
+                target_mode = "study" if mode == "focus" else str(mode)
+                if target_mode == "movie":
+                    self._pre_movie_mode = prev_mode if prev_mode != "movie" else getattr(self, "_pre_movie_mode", "study")
+                    if self._pre_movie_mode == "movie":
+                        self._pre_movie_mode = "study"
+                self.app_mode = target_mode
+            cur_mode = self.app_mode
             self._reflection_pending = False
+            self._eyecare_accumulated_sec = 0
+            self._eyecare_last_total_sec = 0
             self._idle_pending = False
             self._idle_modal_shown = False
             self._idle_flagged_pre_sec = 0
             self._locked_streak_sec = 0
-            self.focus_duration = m * 60
-            self.remaining_seconds = self.focus_duration
-            self.total_target_seconds = self.focus_duration
-            self._phase_rem_float = float(self.focus_duration)
+            if cur_mode == "movie":
+                self.movie_duration = m * 60
+                target_dur = self.movie_duration
+            elif cur_mode == "eyecare":
+                self.eyecare_focus_duration = m * 60
+                self.focus_duration = self.eyecare_focus_duration
+                target_dur = self.eyecare_focus_duration
+            else:
+                self.focus_duration = m * 60
+                target_dur = self.focus_duration
+            self.remaining_seconds = target_dur
+            self.total_target_seconds = target_dur
+            self._phase_rem_float = float(target_dur)
             self.state = STATE_IDLE
             self.prev_state = STATE_IDLE
-            if self.app_mode in ("eyecare", "movie"):
+            if cur_mode in ("eyecare", "movie"):
                 self.distraction_monitor.barrier_enabled = False
             else:
                 self.distraction_monitor.barrier_enabled = bool(
@@ -1137,9 +1234,10 @@ class PomodoroApp:
                 )
 
         self.distraction_monitor.stop_monitoring()
-        self.distraction_monitor.reset_current_session()
-        self.checklist.reset_session_times()
-        self.persist_checklist_state()
+        if cur_mode == "study":
+            self.distraction_monitor.reset_current_session()
+            self.checklist.reset_session_times()
+            self.persist_checklist_state()
         self.eval_js("window.setIdleMiniStatus && window.setIdleMiniStatus(false);")
         self.eval_js("window.closeAllTransitionModals && window.closeAllTransitionModals();")
         self.sync_timer_to_js()
@@ -1299,10 +1397,10 @@ class PomodoroApp:
                                 finish_focus = True
                             elif delta_int > 0:
                                 nudge_msgs = self._collect_productivity_nudges(
-                                    prev_rem, new_rem, total_target
+                                    prev_rem, new_rem, total_target, cur_mode
                                 )
 
-                    if delta_int > 0:
+                    if delta_int > 0 and cur_mode == "study":
                         tick_info = self.checklist.tick_active_task(delta_int)
                     else:
                         tick_info = None
@@ -1316,7 +1414,7 @@ class PomodoroApp:
                             self.eval_js(
                                 f"window.updateTaskTimes && window.updateTaskTimes({json.dumps(tick_info)});"
                             )
-                        if now_mono - self._last_task_save_mono >= 15.0:
+                        if cur_mode == "study" and now_mono - self._last_task_save_mono >= 15.0:
                             self.persist_checklist_state()
                         self.sync_timer_to_js()
 
@@ -1353,7 +1451,7 @@ class PomodoroApp:
                 else:
                     self.sync_timer_to_js()
 
-    def _collect_productivity_nudges(self, prev_rem, new_rem, total_target):
+    def _collect_productivity_nudges(self, prev_rem, new_rem, total_target, app_mode="study"):
         """
         Computes nudge JS calls for threshold crossings using total_target_seconds (F-07).
         Called under _state_lock; returns list of JS snippets to run outside lock.
@@ -1362,32 +1460,34 @@ class PomodoroApp:
         if total_target <= 0:
             return calls
 
-        halfway_sec = total_target // 2
-        if (
-            self.config.get("halfway_nudge_enabled", True)
-            and halfway_sec > 0
-            and prev_rem > halfway_sec >= new_rem
-        ):
-            calls.append("window.showToast('⏳ Đã đi được một nửa ca học! Giữ vững nhịp độ nhé.');")
+        if app_mode == "study":
+            halfway_sec = total_target // 2
+            if (
+                self.config.get("halfway_nudge_enabled", True)
+                and halfway_sec > 0
+                and prev_rem > halfway_sec >= new_rem
+            ):
+                calls.append("window.showToast('⏳ Đã đi được một nửa ca học! Giữ vững nhịp độ nhé.');")
 
-        if (
-            self.config.get("wrapup_nudge_enabled", True)
-            and total_target > 180
-            and prev_rem > 180 >= new_rem
-        ):
-            calls.append("window.showToast('🏁 Còn 3 phút! Hãy tổng kết nội dung và hoàn thiện mục tiêu.');")
+            if (
+                self.config.get("wrapup_nudge_enabled", True)
+                and total_target > 180
+                and prev_rem > 180 >= new_rem
+            ):
+                calls.append("window.showToast('🏁 Còn 3 phút! Hãy tổng kết nội dung và hoàn thiện mục tiêu.');")
 
-        if (
-            total_target >= 300
-            and prev_rem > 60 >= new_rem
-        ):
-            calls.append("window.showPreBreakWarning && window.showPreBreakWarning(60);")
+        if app_mode in ("study", "eyecare"):
+            if (
+                total_target >= 300
+                and prev_rem > 60 >= new_rem
+            ):
+                calls.append("window.showPreBreakWarning && window.showPreBreakWarning(60);")
 
-        if self.config.get("eye_care_enabled", True):
-            prev_elapsed = max(0, total_target - prev_rem)
-            new_elapsed = max(0, total_target - new_rem)
-            if (new_elapsed // 1200) > (prev_elapsed // 1200) and new_rem > 300:
-                calls.append("window.startEyeMicroBreak && window.startEyeMicroBreak(20);")
+            if self.config.get("eye_care_enabled", True):
+                prev_elapsed = max(0, total_target - prev_rem)
+                new_elapsed = max(0, total_target - new_rem)
+                if (new_elapsed // 1200) > (prev_elapsed // 1200) and new_rem > 300:
+                    calls.append("window.startEyeMicroBreak && window.startEyeMicroBreak(20);")
 
         return calls
 
@@ -1400,7 +1500,12 @@ class PomodoroApp:
 
         last_key = getattr(self.distraction_monitor, "last_distracted_key", "") or ""
         is_flexible = any(p in last_key for p in ("youtube", "facebook", "reddit", "x_"))
-        self.eval_js(f"window.showFrictionBarrier({json.dumps(title)}, {json.dumps(is_flexible)});")
+        if not auto_focus and self.is_mini_mode:
+            self.eval_js(
+                f"window.showMiniDistractionAlert && window.showMiniDistractionAlert({json.dumps(title)});"
+            )
+        else:
+            self.eval_js(f"window.showFrictionBarrier({json.dumps(title)}, {json.dumps(is_flexible)});")
         self.sync_parking_to_js()
 
         if auto_focus:
@@ -1433,7 +1538,14 @@ class PomodoroApp:
             self._locked_streak_sec = 0
 
             if self.state == STATE_IDLE:
-                dur = self.eyecare_focus_duration if self.app_mode == "eyecare" else self.focus_duration
+                if self.app_mode == "eyecare":
+                    dur = self.eyecare_focus_duration
+                    self._eyecare_accumulated_sec = 0
+                    self._eyecare_last_total_sec = 0
+                elif self.app_mode == "movie":
+                    dur = self.movie_duration
+                else:
+                    dur = self.focus_duration
                 self.state = STATE_FOCUS
                 self.prev_state = STATE_FOCUS
                 self.remaining_seconds = dur
@@ -1442,13 +1554,13 @@ class PomodoroApp:
                 self._last_mono = time.monotonic()
                 self._last_wall = time.time()
                 play_sound = True
-                start_mon = True
+                start_mon = (self.app_mode == "study")
                 do_sync = True
             elif self.state == STATE_PAUSED:
                 self.state = self.prev_state if self.prev_state != STATE_IDLE else STATE_FOCUS
                 self._last_mono = time.monotonic()
                 self._last_wall = time.time()
-                if self.state == STATE_FOCUS:
+                if self.state == STATE_FOCUS and self.app_mode == "study":
                     start_mon = True
                 do_sync = True
 
@@ -1462,11 +1574,17 @@ class PomodoroApp:
 
     def toggle_pause(self):
         action = None
+        is_study = False
         with self._state_lock:
             if self._reflection_pending:
                 return
-            if self.state == STATE_BREAK and bool(self.config.get("hardcore_mode", False)):
+            if (
+                self.state == STATE_BREAK
+                and bool(self.config.get("hardcore_mode", False))
+                and self.enforcement_mode != "lock"
+            ):
                 return
+            is_study = (self.app_mode == "study")
             if self.state in (STATE_FOCUS, STATE_BREAK):
                 self.prev_state = self.state
                 self.state = STATE_PAUSED
@@ -1483,24 +1601,47 @@ class PomodoroApp:
 
         if action == "paused":
             self.distraction_monitor.stop_monitoring()
-            self.persist_checklist_state()
+            if is_study:
+                self.persist_checklist_state()
             self.sync_timer_to_js()
         elif action in ("resumed_focus", "resumed_other"):
             self.eval_js("window.setIdleMiniStatus && window.setIdleMiniStatus(false);")
-            if action == "resumed_focus":
+            if action == "resumed_focus" and is_study:
                 self.distraction_monitor.start_monitoring()
             self.sync_timer_to_js()
 
     def reset_timer(self):
         with self._state_lock:
-            if self.state == STATE_BREAK and bool(self.config.get("hardcore_mode", False)):
+            if (
+                self.state == STATE_BREAK
+                and bool(self.config.get("hardcore_mode", False))
+                and self.enforcement_mode != "lock"
+            ):
                 return
+            if self.app_mode == "movie":
+                pre = getattr(self, "_pre_movie_mode", "study")
+                if pre == "movie":
+                    pre = "study"
+                self.app_mode = pre
+                if pre == "eyecare":
+                    self.focus_duration = self.eyecare_focus_duration
+                    self.break_duration = self.eyecare_break_duration
+                    self.distraction_monitor.barrier_enabled = False
+                else:
+                    self.focus_duration = max(1, int(self.config.get("focus_minutes", 50) or 50)) * 60
+                    self.break_duration = max(1, int(self.config.get("break_minutes", 10) or 10)) * 60
+                    self.distraction_monitor.barrier_enabled = bool(
+                        self.config.get("friction_barrier_enabled", True)
+                    )
+            cur_mode = self.app_mode
             self._reflection_pending = False
+            self._eyecare_accumulated_sec = 0
+            self._eyecare_last_total_sec = 0
             self._idle_pending = False
             self._idle_modal_shown = False
             self._idle_flagged_pre_sec = 0
             self._locked_streak_sec = 0
-            dur = self.eyecare_focus_duration if self.app_mode == "eyecare" else self.focus_duration
+            dur = self.eyecare_focus_duration if cur_mode == "eyecare" else self.focus_duration
             self.state = STATE_IDLE
             self.prev_state = STATE_IDLE
             self.remaining_seconds = dur
@@ -1511,9 +1652,10 @@ class PomodoroApp:
 
         self.eval_js("window.setIdleMiniStatus && window.setIdleMiniStatus(false);")
         self.distraction_monitor.stop_monitoring()
-        self.distraction_monitor.reset_current_session()
-        self.checklist.reset_session_times()
-        self.persist_checklist_state()
+        if cur_mode == "study":
+            self.distraction_monitor.reset_current_session()
+            self.checklist.reset_session_times()
+            self.persist_checklist_state()
         self.sync_timer_to_js()
 
     def skip_phase(self):
@@ -1540,6 +1682,8 @@ class PomodoroApp:
             self._on_break_finished(auto_start=False)
 
     def _on_focus_finished(self):
+        eyecare_actual_minutes = 0
+        eyecare_break_minutes = 10
         with self._state_lock:
             if self._reflection_pending or self.state not in (STATE_FOCUS, STATE_PAUSED):
                 return
@@ -1548,24 +1692,49 @@ class PomodoroApp:
             elapsed_seconds = max(0, self.total_target_seconds - max(0, self.remaining_seconds))
             actual_minutes = int(round(elapsed_seconds / 60))
             finished_session = self.current_session
-            self._last_finished_session_num = finished_session
             self._idle_pending = False
             self._idle_modal_shown = False
             self._idle_flagged_pre_sec = 0
             self._locked_streak_sec = 0
 
             if app_mode == "movie":
-                # Free leisure/movie mode: do NOT count as study session or enter break
+                # Free leisure/movie mode: do NOT touch checklist, study stats, or archive
+                pre_mode = getattr(self, "_pre_movie_mode", "study")
+                if pre_mode == "movie":
+                    pre_mode = "study"
+                self.app_mode = pre_mode
+                if pre_mode == "eyecare":
+                    self.focus_duration = self.eyecare_focus_duration
+                    self.break_duration = self.eyecare_break_duration
+                    self.distraction_monitor.barrier_enabled = False
+                    next_dur = self.eyecare_focus_duration
+                else:
+                    self.focus_duration = max(1, int(self.config.get("focus_minutes", 50) or 50)) * 60
+                    self.break_duration = max(1, int(self.config.get("break_minutes", 10) or 10)) * 60
+                    self.distraction_monitor.barrier_enabled = bool(
+                        self.config.get("friction_barrier_enabled", True)
+                    )
+                    next_dur = self.focus_duration
                 self._reflection_pending = False
                 self.state = STATE_IDLE
                 self.prev_state = STATE_IDLE
-                self.remaining_seconds = self.focus_duration
-                self.total_target_seconds = self.focus_duration
-                self._phase_rem_float = float(self.focus_duration)
+                self.remaining_seconds = next_dur
+                self.total_target_seconds = next_dur
+                self._phase_rem_float = float(next_dur)
                 self._last_mono = time.monotonic()
                 self._last_wall = time.time()
+            elif app_mode == "eyecare":
+                self._reflection_pending = True
+                self.state = STATE_PAUSED
+                self.prev_state = STATE_IDLE
+                total_eyecare_sec = int(getattr(self, "_eyecare_accumulated_sec", 0) or 0) + elapsed_seconds
+                eyecare_actual_minutes = int(round(total_eyecare_sec / 60))
+                self._eyecare_last_total_sec = total_eyecare_sec
+                self._eyecare_accumulated_sec = 0
+                eyecare_break_minutes = max(1, self.break_duration // 60)
             else:
-                self._reflection_pending = (app_mode == "eyecare") or reflection_enabled
+                self._last_finished_session_num = finished_session
+                self._reflection_pending = reflection_enabled
                 self.state = STATE_PAUSED
                 self.prev_state = STATE_IDLE
                 if actual_minutes > 0:
@@ -1579,14 +1748,24 @@ class PomodoroApp:
         self.eval_js("window.setIdleMiniStatus && window.setIdleMiniStatus(false);")
 
         if app_mode == "movie":
-            self.distraction_monitor.reset_current_session()
-            self.checklist.reset_session_times()
-            self.persist_checklist_state()
             if self.is_mini_mode:
                 self.restore_full_window()
             self.sync_timer_to_js()
             self.eval_js(
                 f"window.showMovieFinishedModal && window.showMovieFinishedModal({int(actual_minutes)});"
+            )
+            return
+
+        if app_mode == "eyecare":
+            if self.is_mini_mode:
+                self.restore_full_window()
+            self.sync_timer_to_js()
+            eyecare_payload = {
+                "actual_minutes": eyecare_actual_minutes,
+                "break_minutes": eyecare_break_minutes,
+            }
+            self.eval_js(
+                f"window.showEyeCareFinishedModal && window.showEyeCareFinishedModal({json.dumps(eyecare_payload)});"
             )
             return
 
@@ -1606,7 +1785,7 @@ class PomodoroApp:
             with self._state_lock:
                 self.config = updated
 
-        # Purely evaluate THIS finished session
+        # Purely evaluate THIS finished session (Study mode only)
         purity_data = self.distraction_monitor.get_session_purity_stats(
             max(1, actual_minutes) if actual_minutes > 0 else 1
         )
@@ -1634,14 +1813,7 @@ class PomodoroApp:
         self.checklist.reset_session_times()
         self.persist_checklist_state()
 
-        if app_mode == "eyecare":
-            if self.is_mini_mode:
-                self.restore_full_window()
-            self.sync_timer_to_js()
-            self.eval_js(
-                f"window.showEyeCareFinishedModal && window.showEyeCareFinishedModal({json.dumps(purity_data)});"
-            )
-        elif reflection_enabled:
+        if reflection_enabled:
             if self.is_mini_mode:
                 self.restore_full_window()
             self.sync_timer_to_js()
@@ -1655,6 +1827,8 @@ class PomodoroApp:
     def enter_break_mode(self):
         with self._state_lock:
             self._reflection_pending = False
+            self._eyecare_accumulated_sec = 0
+            self._eyecare_last_total_sec = 0
             self._idle_pending = False
             self._idle_modal_shown = False
             self._idle_flagged_pre_sec = 0
@@ -1669,6 +1843,7 @@ class PomodoroApp:
             self._last_wall = time.time()
             hardcore_mode = bool(self.config.get("hardcore_mode", False))
             enf_mode = self.enforcement_mode
+            is_hardcore_rest = bool(hardcore_mode and enf_mode != "lock")
 
         with self._mini_mode_lock:
             self.is_mini_mode = False
@@ -1679,7 +1854,7 @@ class PomodoroApp:
 
         if enf_mode == "lock":
             # Lock workstation cleanly without stacking fullscreen watchdog blocker behind it
-            self.eval_js(f"window.showRestModal && window.showRestModal({json.dumps(hardcore_mode)});")
+            self.eval_js(f"window.showRestModal && window.showRestModal({json.dumps(is_hardcore_rest)});")
             lock_workstation()
             return
 
@@ -1695,7 +1870,7 @@ class PomodoroApp:
                     user32.ShowWindow(hwnd, 9)
                 if not getattr(nf, 'is_fullscreen', False):
                     nf.toggle_fullscreen()
-                nf.TopMost = bool(hardcore_mode)
+                nf.TopMost = bool(is_hardcore_rest)
 
                 # Create borderless TopMost black Forms on all secondary monitors (F-21)
                 self._create_secondary_blackout_forms_on_ui(nf)
@@ -1709,15 +1884,15 @@ class PomodoroApp:
             if not self._run_on_ui_thread(_enter_break_ui):
                 try:
                     self.window.toggle_fullscreen()
-                    self.window.on_top = bool(hardcore_mode)
+                    self.window.on_top = bool(is_hardcore_rest)
                 except Exception as e:
                     logger.debug("Fallback fullscreen on break entry failed: %s", e)
                 if enf_mode in ("screen_off", "turnoff"):
                     turn_off_monitor()
 
-        self.eval_js(f"window.showRestModal && window.showRestModal({json.dumps(hardcore_mode)});")
+        self.eval_js(f"window.showRestModal && window.showRestModal({json.dumps(is_hardcore_rest)});")
 
-        if hardcore_mode:
+        if is_hardcore_rest:
             self._start_break_watchdog()
 
     def _create_secondary_blackout_forms_on_ui(self, nf):
@@ -1816,10 +1991,15 @@ class PomodoroApp:
             self._break_watchdog_gen += 1
             self._break_watchdog_stop.set()
 
-            self.current_session += 1
+            cur_mode = self.app_mode
+            if cur_mode == "study":
+                self.current_session += 1
+            if cur_mode == "eyecare":
+                self._eyecare_accumulated_sec = 0
+                self._eyecare_last_total_sec = 0
             next_dur = (
                 self.eyecare_focus_duration
-                if self.app_mode == "eyecare"
+                if cur_mode == "eyecare"
                 else self.focus_duration
             )
             self.remaining_seconds = next_dur
@@ -1866,7 +2046,7 @@ class PomodoroApp:
         if enf_mode in ("screen_off", "turnoff"):
             wake_up_monitor()
 
-        if should_auto_start:
+        if should_auto_start and cur_mode == "study":
             self.distraction_monitor.start_monitoring()
         else:
             self.distraction_monitor.stop_monitoring()
@@ -1878,6 +2058,8 @@ class PomodoroApp:
         with self._state_lock:
             if self.state == STATE_BREAK:
                 return "in_break"
+            if self._reflection_pending and not self.is_mini_mode:
+                return "reflection_pending"
         if not self.window:
             return "no_window"
         with self._mini_mode_lock:
@@ -1896,6 +2078,8 @@ class PomodoroApp:
             with self._state_lock:
                 if self.state == STATE_BREAK:
                     return "in_break"
+                if self._reflection_pending:
+                    return "reflection_pending"
         if not self.window:
             return "no_window"
         with self._mini_mode_lock:
@@ -2161,7 +2345,9 @@ finally {
     def resolve_idle_return(self, action="keep"):
         ded = 0
         start_mon = False
+        cur_mode = "study"
         with self._state_lock:
+            cur_mode = self.app_mode
             ded = max(0, int(self._idle_flagged_pre_sec or 0))
             if action == "deduct" and ded > 0:
                 self.remaining_seconds = min(self.total_target_seconds, self.remaining_seconds + ded)
@@ -2177,11 +2363,11 @@ finally {
                 self.prev_state = STATE_FOCUS
                 self._last_mono = time.monotonic()
                 self._last_wall = time.time()
-                start_mon = True
+                start_mon = (cur_mode == "study")
             else:
                 self.state = STATE_PAUSED
 
-        if action == "deduct" and ded > 0:
+        if action == "deduct" and ded > 0 and cur_mode == "study":
             tick_info = self.checklist.deduct_active_time(ded)
             self.distraction_monitor.adjust_idle_seconds(ded)
             self.persist_checklist_state()
@@ -2210,7 +2396,11 @@ finally {
     def quit_app(self):
         """Forcefully exits the application (from System Tray or explicit quit)."""
         with self._state_lock:
-            if self.state == STATE_BREAK and bool(self.config.get("hardcore_mode", False)):
+            if (
+                self.state == STATE_BREAK
+                and bool(self.config.get("hardcore_mode", False))
+                and self.enforcement_mode != "lock"
+            ):
                 return "in_break"
             self._force_quit = True
         self.on_close()
@@ -2450,13 +2640,19 @@ class Api:
     def get_analytics_bundle(self):
         with self._app._state_lock:
             total_mins = max(1, self._app.total_target_seconds // 60)
-            is_active = (self._app.state == STATE_FOCUS)
+            cur_mode = self._app.app_mode
+            is_active = (self._app.state == STATE_FOCUS and cur_mode == "study")
             sess_num = self._app.current_session
+        tasks_breakdown = (
+            self._app.checklist.get_session_tasks_breakdown()
+            if cur_mode == "study"
+            else []
+        )
         return self._app.distraction_monitor.get_analytics_bundle(
             session_num=sess_num,
             is_focus_active=is_active,
             total_focus_minutes=total_mins,
-            current_tasks_breakdown=self._app.checklist.get_session_tasks_breakdown()
+            current_tasks_breakdown=tasks_breakdown
         )
 
     def set_custom_timer(self, minutes, mode=None):
@@ -2472,11 +2668,18 @@ class Api:
             "focus_minutes": f_min,
             "break_minutes": b_min,
         })
+        should_reset = False
         with self._app._state_lock:
-            self._app.focus_duration = f_min * 60
-            self._app.break_duration = b_min * 60
             if self._app.app_mode != "eyecare":
+                self._app.app_mode = "study"
+                self._app.focus_duration = f_min * 60
+                self._app.break_duration = b_min * 60
+                self._app.distraction_monitor.barrier_enabled = bool(
+                    self._app.config.get("friction_barrier_enabled", True)
+                )
                 self._app._reflection_pending = False
+                self._app._eyecare_accumulated_sec = 0
+                self._app._eyecare_last_total_sec = 0
                 self._app._idle_pending = False
                 self._app._idle_modal_shown = False
                 self._app._idle_flagged_pre_sec = 0
@@ -2488,14 +2691,16 @@ class Api:
                 self._app._phase_rem_float = float(self._app.focus_duration)
                 self._app._last_mono = time.monotonic()
                 self._app._last_wall = time.time()
+                should_reset = True
 
-        self._app.distraction_monitor.stop_monitoring()
-        self._app.distraction_monitor.reset_current_session()
-        self._app.checklist.reset_session_times()
-        self._app.persist_checklist_state()
-        self._app.eval_js("window.setIdleMiniStatus && window.setIdleMiniStatus(false);")
-        self._app.eval_js("window.closeAllTransitionModals && window.closeAllTransitionModals();")
-        self._app.sync_timer_to_js()
+        if should_reset:
+            self._app.distraction_monitor.stop_monitoring()
+            self._app.distraction_monitor.reset_current_session()
+            self._app.checklist.reset_session_times()
+            self._app.persist_checklist_state()
+            self._app.eval_js("window.setIdleMiniStatus && window.setIdleMiniStatus(false);")
+            self._app.eval_js("window.closeAllTransitionModals && window.closeAllTransitionModals();")
+            self._app.sync_timer_to_js()
         return "ok"
 
     def apply_eyecare_preset(self, focus_min, break_min):
@@ -2557,7 +2762,10 @@ class Api:
 
         self._app._persist_config_fields({k: val})
         if k == "friction_barrier_enabled":
-            self._app.distraction_monitor.barrier_enabled = val
+            with self._app._state_lock:
+                self._app.distraction_monitor.barrier_enabled = (
+                    val if self._app.app_mode == "study" else False
+                )
         elif k == "sound_enabled":
             set_sound_enabled(val)
         elif k == "global_hotkeys_enabled":
@@ -2602,6 +2810,7 @@ class Api:
             in_hardcore_break = (
                 self._app.state == STATE_BREAK
                 and bool(self._app.config.get("hardcore_mode", False))
+                and self._app.enforcement_mode != "lock"
             )
             minimize_to_tray = bool(self._app.config.get("minimize_to_tray", True))
 
@@ -2609,10 +2818,7 @@ class Api:
             return "in_break"
 
         if minimize_to_tray and self._app._tray_icon is not None:
-            def _hide_ui(nf):
-                nf.Hide()
-
-            if self._app._run_on_ui_thread(_hide_ui):
+            if self._app._hide_window_to_tray():
                 return "minimized_to_tray"
 
         self._app._force_quit = True
@@ -2643,6 +2849,13 @@ class Api:
     def extend_eyecare_work(self, minutes=5):
         m = max(1, int(minutes or 5))
         with self._app._state_lock:
+            if self._app.app_mode != "eyecare":
+                return "not_eyecare"
+            prev_elapsed = int(getattr(self._app, "_eyecare_last_total_sec", 0) or 0)
+            if prev_elapsed <= 0:
+                prev_elapsed = max(0, int(self._app.total_target_seconds or 0))
+            self._app._eyecare_accumulated_sec = prev_elapsed
+            self._app._eyecare_last_total_sec = 0
             self._app._reflection_pending = False
             self._app._idle_pending = False
             self._app._idle_modal_shown = False
@@ -2658,8 +2871,6 @@ class Api:
 
         self._app.eval_js("window.setIdleMiniStatus && window.setIdleMiniStatus(false);")
         self._app.eval_js("window.closeAllTransitionModals && window.closeAllTransitionModals();")
-        self._app.distraction_monitor.reset_current_session()
-        self._app.distraction_monitor.start_monitoring()
         self._app.sync_timer_to_js()
         return "ok"
 
@@ -2724,6 +2935,12 @@ class Api:
         return "ok"
 
     def test_sound(self):
+        with self._app._state_lock:
+            enabled = bool(self._app.config.get("sound_enabled", True))
+            vol_raw = self._app.config.get("sound_volume", 80)
+            vol = int(vol_raw if vol_raw is not None else 80)
+        if not enabled or vol <= 0:
+            return "muted"
         play_focus_sound()
         return "ok"
 

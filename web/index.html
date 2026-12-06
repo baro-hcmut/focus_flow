@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Focus Flow • Pomodoro 50/10 Pro</title>
+  <title>Focus Flow • Pomodoro Pro</title>
   <link rel="icon" type="image/x-icon" href="app_icon.ico">
   <link rel="icon" type="image/png" href="app_icon.png">
   <script>
@@ -57,10 +57,22 @@
       --text-muted: #94a3b8;
       --text-dim: #94a3b8;
 
+      /* Fixed Semantic Status Tokens (Never overridden by decorative theme accents) */
+      --sem-focus: #10b981;
+      --sem-focus-light: #34d399;
+      --sem-focus-dark: #059669;
+      --sem-focus-glow: rgba(16, 185, 129, 0.28);
+      --sem-online: #06b6d4;
+      --sem-online-light: #22d3ee;
+      --sem-distract: #f43f5e;
+      --sem-distract-light: #fb7185;
+      --sem-warn: #f59e0b;
+      --sem-warn-light: #fbbf24;
+
       --emerald: #10b981;
       --emerald-light: #34d399;
       --emerald-dark: #059669;
-      --emerald-glow: rgba(16, 185, 129, 0.25);
+      --emerald-glow: rgba(16, 185, 129, 0.28);
       --amber: #f59e0b;
       --amber-dark: #d97706;
       --amber-glow: rgba(245, 158, 11, 0.25);
@@ -208,9 +220,10 @@
       flex-direction: column;
       justify-content: center;
       gap: 2px;
-      min-width: 95px !important;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
       cursor: grab;
-      flex-shrink: 0;
     }
 
     .mini-digits-row {
@@ -362,38 +375,137 @@
       transition: width 0.3s ease;
     }
 
+    /* Mini HUD Inline Alert Strip (Pre-break +5p & Subtle Distraction Notice) */
+    .mini-hud-alert-strip {
+      position: relative;
+      z-index: 4;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.2;
+      -webkit-app-region: no-drag;
+      cursor: default;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+    .mini-hud-alert-strip.active {
+      display: flex;
+    }
+    .mini-hud-alert-strip.prebreak {
+      background: rgba(14, 165, 233, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+    }
+    .mini-hud-alert-strip.distract {
+      background: rgba(244, 63, 94, 0.22);
+      border: 1px solid rgba(251, 113, 133, 0.55);
+      color: #ffe4e6;
+    }
+    .mini-hud-alert-text {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .mini-hud-alert-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .mini-hud-alert-pill-btn {
+      background: rgba(56, 189, 248, 0.26);
+      border: 1px solid rgba(125, 211, 252, 0.6);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      -webkit-app-region: no-drag;
+    }
+    .mini-hud-alert-pill-btn:hover {
+      background: rgba(56, 189, 248, 0.45);
+    }
+    .mini-hud-alert-close {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 10px;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+      -webkit-app-region: no-drag;
+    }
+    .mini-hud-alert-close:hover {
+      color: #ffffff;
+    }
+
     /* Mini HUD Theme Variations */
     body.mini-mode.fx-twilight {
       border-color: rgba(56, 189, 248, 0.4) !important;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.88), 0 0 20px rgba(56, 189, 248, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
     }
+    body.mini-mode.fx-twilight .mini-hud-widget {
+      background: radial-gradient(circle at 82% 18%, rgba(12, 42, 86, 0.92) 0%, rgba(3, 8, 22, 0.98) 80%) !important;
+    }
     body.mini-mode.fx-sakura {
       border-color: rgba(244, 114, 182, 0.45) !important;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.88), 0 0 20px rgba(244, 114, 182, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+    }
+    body.mini-mode.fx-sakura .mini-hud-widget {
+      background: radial-gradient(circle at 82% 18%, rgba(44, 30, 74, 0.92) 0%, rgba(13, 15, 32, 0.98) 80%) !important;
     }
     body.mini-mode.fx-cyber {
       border-color: rgba(0, 243, 255, 0.5) !important;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.88), 0 0 22px rgba(0, 243, 255, 0.3), 0 0 10px rgba(255, 0, 128, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
     }
+    body.mini-mode.fx-cyber .mini-hud-widget {
+      background: radial-gradient(circle at 82% 18%, rgba(8, 28, 56, 0.94) 0%, rgba(3, 7, 18, 0.98) 80%) !important;
+    }
     body.mini-mode.fx-fireplace {
       border-color: rgba(245, 158, 11, 0.5) !important;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.88), 0 0 22px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+    }
+    body.mini-mode.fx-fireplace .mini-hud-widget {
+      background: radial-gradient(circle at 82% 18%, rgba(56, 25, 8, 0.94) 0%, rgba(18, 7, 2, 0.98) 80%) !important;
     }
     body.mini-mode.fx-aurora {
       border-color: rgba(16, 185, 129, 0.45) !important;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.88), 0 0 22px rgba(16, 185, 129, 0.3), 0 0 12px rgba(168, 85, 247, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
     }
+    body.mini-mode.fx-aurora .mini-hud-widget {
+      background: radial-gradient(circle at 82% 18%, rgba(6, 46, 33, 0.94) 0%, rgba(2, 15, 11, 0.98) 80%) !important;
+    }
     body.mini-mode.fx-pixel {
       border-color: rgba(168, 85, 247, 0.45) !important;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.88), 0 0 20px rgba(168, 85, 247, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+    }
+    body.mini-mode.fx-pixel .mini-hud-widget {
+      background: radial-gradient(circle at 82% 18%, rgba(40, 20, 72, 0.94) 0%, rgba(13, 6, 24, 0.98) 80%) !important;
     }
     body.mini-mode.fx-lanterns {
       border-color: rgba(245, 158, 11, 0.5) !important;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.88), 0 0 22px rgba(245, 158, 11, 0.35), 0 0 12px rgba(220, 38, 38, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
     }
+    body.mini-mode.fx-lanterns .mini-hud-widget {
+      background: radial-gradient(circle at 82% 18%, rgba(60, 22, 12, 0.94) 0%, rgba(19, 7, 4, 0.98) 80%) !important;
+    }
     body.mini-mode.fx-snow {
       border-color: rgba(186, 230, 253, 0.5) !important;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.88), 0 0 22px rgba(56, 189, 248, 0.35), 0 0 12px rgba(255, 255, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+    }
+    body.mini-mode.fx-snow .mini-hud-widget {
+      background: radial-gradient(circle at 82% 18%, rgba(14, 38, 66, 0.94) 0%, rgba(4, 13, 24, 0.98) 80%) !important;
     }
 
     /* ==========================================================================
@@ -544,8 +656,8 @@
     /* Readable shortcut badge inside Action Buttons */
     body[data-fx] .btn-hero-primary kbd {
       background: rgba(255, 255, 255, 0.16) !important;
-      color: rgba(255, 255, 255, 0.95) !important;
-      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.28) !important;
       font-size: 10px !important;
       padding: 1px 6px !important;
       border-radius: 4px !important;
@@ -960,15 +1072,15 @@
     }
 
     .stat-metric-card.deep {
-      border-left: 3px solid var(--emerald);
+      border-left: 3px solid var(--sem-focus);
     }
 
     .stat-metric-card.online {
-      border-left: 3px solid var(--cyan);
+      border-left: 3px solid var(--sem-online);
     }
 
     .stat-metric-card.distracted {
-      border-left: 3px solid var(--rose);
+      border-left: 3px solid var(--sem-distract);
     }
 
     .stat-metric-title {
@@ -997,17 +1109,17 @@
     }
 
     .prog-seg-deep {
-      background: var(--emerald);
+      background: var(--sem-focus);
       transition: width 0.3s ease;
     }
 
     .prog-seg-online {
-      background: var(--cyan);
+      background: var(--sem-online);
       transition: width 0.3s ease;
     }
 
     .prog-seg-distracted {
-      background: var(--rose);
+      background: var(--sem-distract);
       transition: width 0.3s ease;
     }
 
@@ -1027,19 +1139,19 @@
     .tag-btn-reclassify.study {
       background: rgba(16, 185, 129, 0.12);
       border-color: rgba(16, 185, 129, 0.3);
-      color: var(--emerald-light);
+      color: var(--sem-focus-light);
     }
 
     .tag-btn-reclassify.distraction {
       background: rgba(244, 63, 94, 0.12);
       border-color: rgba(244, 63, 94, 0.3);
-      color: #fb7185;
+      color: var(--sem-distract-light);
     }
 
     .tag-btn-reclassify.online_study {
       background: rgba(6, 182, 212, 0.12);
       border-color: rgba(6, 182, 212, 0.3);
-      color: #38bdf8;
+      color: var(--sem-online-light);
     }
 
     .analytics-scope-bar {
@@ -1180,9 +1292,11 @@
 
     /* 1. TITLEBAR */
     .titlebar {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       padding: 10px 14px 8px 14px;
       background: rgba(9, 10, 15, 0.95);
       backdrop-filter: blur(20px);
@@ -1196,14 +1310,16 @@
     .titlebar-left {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 7px;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .brand-svg {
       width: 18px;
       height: 18px;
       border-radius: 5px;
-      filter: drop-shadow(0 0 6px var(--emerald-glow));
+      filter: drop-shadow(0 0 6px var(--sem-focus-glow));
       flex-shrink: 0;
     }
 
@@ -1215,6 +1331,8 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .brand-tag {
@@ -1246,7 +1364,8 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      flex-shrink: 0;
+      flex-shrink: 1;
+      min-width: 0;
       -webkit-app-region: no-drag;
     }
 
@@ -1277,6 +1396,7 @@
       display: flex;
       align-items: center;
       gap: 2px;
+      flex-shrink: 0;
       -webkit-app-region: no-drag;
     }
 
@@ -1318,6 +1438,7 @@
       height: 36px;
       flex-shrink: 0;
       position: relative;
+      z-index: 10;
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
@@ -1376,6 +1497,8 @@
 
     /* 3. MAIN WORKSPACE CANVAS */
     .main-workspace {
+      position: relative;
+      z-index: 1;
       flex: 1;
       min-height: 0;
       padding: 6px 16px 8px 16px;
@@ -1616,7 +1739,7 @@
       border-radius: 999px;
       margin-top: 5px;
       background: rgba(16, 185, 129, 0.09);
-      color: var(--emerald-light);
+      color: var(--sem-focus-light);
       border: 1px solid rgba(16, 185, 129, 0.25);
     }
 
@@ -2049,15 +2172,26 @@
 
     /* 10. BOTTOM STATUS BAR */
     .bottom-bar {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 6px 16px;
       background: rgba(9, 10, 15, 0.96);
       border-top: 1px solid var(--border);
       font-size: 11px;
       color: var(--text-muted);
       flex-shrink: 0;
+    }
+
+    #footerStatsLabel {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .footer-action-link {
@@ -2070,6 +2204,8 @@
       display: flex;
       align-items: center;
       gap: 4px;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .footer-action-link:hover {
@@ -2081,6 +2217,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
@@ -2257,6 +2395,24 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      transition: opacity 0.2s ease;
+    }
+
+    .settings-item-row > button,
+    .settings-item-row > .btn-hero-ghost,
+    .settings-item-row > .pill-selector {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+
+    .settings-item-row.is-disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    input[type="radio"],
+    input[type="range"] {
+      accent-color: var(--accent);
     }
 
     .settings-label-title {
@@ -2539,8 +2695,8 @@
       width: 72px;
       height: 72px;
       border-radius: 50%;
-      border: 3px solid var(--emerald);
-      box-shadow: 0 0 16px var(--emerald-glow);
+      border: 3px solid var(--sem-focus);
+      box-shadow: 0 0 16px var(--sem-focus-glow);
       flex-shrink: 0;
     }
 
@@ -2554,7 +2710,7 @@
 
     .purity-score-sub {
       font-size: 8px;
-      color: var(--emerald-light);
+      color: var(--sem-focus-light);
       margin-top: 2px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -2570,7 +2726,7 @@
     .purity-status-headline {
       font-size: 12px;
       font-weight: 700;
-      color: var(--emerald-light);
+      color: var(--sem-focus-light);
       letter-spacing: 0.02em;
     }
 
@@ -2601,11 +2757,11 @@
     }
 
     .metric-val.pure {
-      color: var(--emerald-light);
+      color: var(--sem-focus-light);
     }
 
     .metric-val.distracted {
-      color: var(--rose);
+      color: var(--sem-distract);
     }
 
     .report-section-label {
@@ -3161,11 +3317,6 @@
       --text-muted: #a89bb8;
       --text-dim: #a89bb8;
 
-      --emerald: var(--accent, #f6a6b2);
-      --emerald-light: var(--accent-light, #ffc4cd);
-      --emerald-dark: var(--accent-dark, #d88290);
-      --emerald-glow: var(--accent-glow, rgba(246, 166, 178, 0.35));
-
       --amber: #f4d35e;
       --amber-dark: #dbae30;
       --amber-glow: rgba(244, 211, 94, 0.3);
@@ -3188,13 +3339,22 @@
       padding: 2px 7.5px;
       border-radius: 999px;
       white-space: nowrap;
-      flex-shrink: 0;
+      flex-shrink: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
       gap: 4px;
       cursor: pointer;
       transition: all 0.2s ease;
       user-select: none;
+    }
+
+    #themeToggleLabel {
+      max-width: 115px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: inline-block;
     }
 
     .theme-pill-quick:hover {
@@ -4007,7 +4167,7 @@
 
     .ambient-chip.active {
       background: var(--accent);
-      color: var(--accent-contrast);
+      color: #ffffff;
       font-weight: 700;
       border-color: var(--accent);
       box-shadow: 0 0 10px var(--accent-glow);
@@ -4030,12 +4190,12 @@
       box-shadow: 0 2px 10px var(--accent-glow);
     }
 
-    body.theme-lofi .btn-hero-primary,
-    body.theme-pixel .btn-hero-primary,
-    body.theme-nordic .btn-hero-primary,
-    body.theme-cyberpunk .btn-hero-primary {
+    body.theme-lofi .btn-hero-primary:not(.semantic-modal-btn):not(.paused):not(.movie-theme),
+    body.theme-pixel .btn-hero-primary:not(.semantic-modal-btn):not(.paused):not(.movie-theme),
+    body.theme-nordic .btn-hero-primary:not(.semantic-modal-btn):not(.paused):not(.movie-theme),
+    body.theme-cyberpunk .btn-hero-primary:not(.semantic-modal-btn):not(.paused):not(.movie-theme) {
       background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%) !important;
-      color: var(--accent-contrast, #1a1222) !important;
+      color: #ffffff !important;
       border-color: rgba(255, 255, 255, 0.35) !important;
       box-shadow: 0 4px 14px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
     }
@@ -4046,9 +4206,9 @@
       box-shadow: 0 6px 18px var(--accent-glow) !important;
     }
     body.theme-lofi .btn-hero-primary kbd {
-      background: rgba(0, 0, 0, 0.25) !important;
-      color: var(--accent-contrast, #ffffff) !important;
-      border-color: rgba(0, 0, 0, 0.2) !important;
+      background: rgba(255, 255, 255, 0.16) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.28) !important;
     }
 
     body.theme-lofi .hero-active-target-card {
@@ -4331,9 +4491,6 @@
       --border: rgba(6, 182, 212, 0.2);
       --border-highlight: rgba(168, 85, 247, 0.4);
       --text: #f0fdf4;
-      --emerald: #06b6d4;
-      --emerald-light: #67e8f9;
-      --emerald-glow: rgba(6, 182, 212, 0.35);
       background-image: 
         radial-gradient(circle at 50% -10%, rgba(6, 182, 212, 0.15), transparent 55%),
         radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.12), transparent 50%);
@@ -4350,9 +4507,6 @@
       --border: rgba(163, 177, 138, 0.18);
       --border-highlight: rgba(163, 177, 138, 0.38);
       --text: #f4f1de;
-      --emerald: #a3b18a;
-      --emerald-light: #c2d0ab;
-      --emerald-glow: rgba(163, 177, 138, 0.3);
       background-image: 
         radial-gradient(circle at 50% 0%, rgba(163, 177, 138, 0.14), transparent 55%),
         radial-gradient(circle at 100% 100%, rgba(218, 215, 205, 0.06), transparent 50%);
@@ -5033,6 +5187,7 @@ body[data-fx] .btn-hero-primary {
   font-size: 13.5px !important;
   letter-spacing: 0.04em !important;
   text-transform: none !important;
+  color: #ffffff !important;
 }
 body[data-fx] .btn-hero-secondary {
   height: 42px !important;
@@ -5083,13 +5238,13 @@ body[data-fx="twilight"] .turntable-deck::after {
   background: linear-gradient(90deg, transparent, #38bdf8 30%, #818cf8 70%, transparent) !important;
   box-shadow: 0 0 12px #38bdf8 !important;
 }
-body[data-fx="twilight"] .btn-hero-primary {
+body[data-fx="twilight"] .btn-hero-primary:not(.semantic-modal-btn):not(.paused):not(.movie-theme) {
   background: linear-gradient(135deg, #0284c7 0%, #0369a1 40%, #1e40af 100%) !important;
   border: 1px solid rgba(125, 211, 252, 0.5) !important;
   box-shadow: 0 0 25px rgba(56, 189, 248, 0.55) !important;
 }
-body[data-fx="twilight"] .ambient-pill.active {
-  background: rgba(56, 189, 248, 0.25) !important;
+body[data-fx="twilight"] .ambient-chip.active {
+  background: rgba(56, 189, 248, 0.28) !important;
   border: 1px solid #38bdf8 !important;
   color: #ffffff !important;
   box-shadow: 0 0 14px rgba(56, 189, 248, 0.5) !important;
@@ -5112,13 +5267,13 @@ body[data-fx="sakura"] .turntable-deck::after {
   background: linear-gradient(90deg, transparent, rgba(129, 140, 248, 0.5) 30%, rgba(244, 114, 182, 0.45) 70%, transparent) !important;
   box-shadow: 0 0 10px rgba(129, 140, 248, 0.3) !important;
 }
-body[data-fx="sakura"] .btn-hero-primary {
+body[data-fx="sakura"] .btn-hero-primary:not(.semantic-modal-btn):not(.paused):not(.movie-theme) {
   background: linear-gradient(135deg, #2a254d 0%, #1e2246 60%, #161936 100%) !important;
   border: 1px solid rgba(147, 130, 220, 0.45) !important;
   box-shadow: 0 4px 20px rgba(13, 15, 32, 0.7), 0 0 16px rgba(129, 140, 248, 0.25) !important;
   color: #ffffff !important;
 }
-body[data-fx="sakura"] .btn-hero-primary:hover {
+body[data-fx="sakura"] .btn-hero-primary:not(.semantic-modal-btn):not(.paused):not(.movie-theme):hover {
   background: linear-gradient(135deg, #373064 0%, #282d5c 60%, #1c2146 100%) !important;
   border-color: rgba(165, 180, 252, 0.65) !important;
   box-shadow: 0 6px 25px rgba(13, 15, 32, 0.8), 0 0 22px rgba(129, 140, 248, 0.4) !important;
@@ -5133,11 +5288,11 @@ body[data-fx="sakura"] .btn-hero-ghost:hover {
   border-color: rgba(165, 180, 252, 0.45) !important;
   color: #ffffff !important;
 }
-body[data-fx="sakura"] .ambient-pill.active {
-  background: rgba(42, 37, 77, 0.75) !important;
-  border: 1px solid rgba(147, 130, 220, 0.5) !important;
+body[data-fx="sakura"] .ambient-chip.active {
+  background: rgba(129, 140, 248, 0.35) !important;
+  border: 1px solid rgba(165, 180, 252, 0.65) !important;
   color: #ffffff !important;
-  box-shadow: 0 0 14px rgba(129, 140, 248, 0.3) !important;
+  box-shadow: 0 0 14px rgba(129, 140, 248, 0.4) !important;
 }
 body[data-fx="sakura"] input[type="range"] {
   accent-color: #818cf8 !important;
@@ -5166,12 +5321,12 @@ body[data-fx="cyber"] .turntable-deck::after {
   background: linear-gradient(90deg, transparent, #00f3ff 30%, #ff007f 70%, transparent) !important;
   box-shadow: 0 0 12px #00f3ff !important;
 }
-body[data-fx="cyber"] .btn-hero-primary {
-  background: linear-gradient(135deg, #0284c7 0%, #00f3ff 50%, #ff007f 100%) !important;
+body[data-fx="cyber"] .btn-hero-primary:not(.semantic-modal-btn):not(.paused):not(.movie-theme) {
+  background: linear-gradient(135deg, #0284c7 0%, #0891b2 50%, #db2777 100%) !important;
   border: 1px solid rgba(0, 243, 255, 0.6) !important;
   box-shadow: 0 0 25px rgba(0, 243, 255, 0.55) !important;
 }
-body[data-fx="cyber"] .ambient-pill.active {
+body[data-fx="cyber"] .ambient-chip.active {
   background: rgba(0, 243, 255, 0.25) !important;
   border: 1px solid #00f3ff !important;
   color: #ffffff !important;
@@ -5195,13 +5350,13 @@ body[data-fx="lanterns"] .turntable-deck::after {
   background: linear-gradient(90deg, transparent, #f59e0b 30%, #ef4444 70%, transparent) !important;
   box-shadow: 0 0 12px #f59e0b !important;
 }
-body[data-fx="lanterns"] .btn-hero-primary {
+body[data-fx="lanterns"] .btn-hero-primary:not(.semantic-modal-btn):not(.paused):not(.movie-theme) {
   background: linear-gradient(135deg, #dc2626 0%, #b45309 50%, #78350f 100%) !important;
   border: 1px solid rgba(245, 158, 11, 0.5) !important;
   box-shadow: 0 0 25px rgba(245, 158, 11, 0.55) !important;
 }
-body[data-fx="lanterns"] .ambient-pill.active {
-  background: rgba(245, 158, 11, 0.25) !important;
+body[data-fx="lanterns"] .ambient-chip.active {
+  background: rgba(245, 158, 11, 0.28) !important;
   border: 1px solid #f59e0b !important;
   color: #ffffff !important;
   box-shadow: 0 0 14px rgba(245, 158, 11, 0.5) !important;
@@ -5224,13 +5379,13 @@ body[data-fx="aurora"] .turntable-deck::after {
   background: linear-gradient(90deg, transparent, #10b981 30%, #a855f7 70%, transparent) !important;
   box-shadow: 0 0 12px #10b981 !important;
 }
-body[data-fx="aurora"] .btn-hero-primary {
+body[data-fx="aurora"] .btn-hero-primary:not(.semantic-modal-btn):not(.paused):not(.movie-theme) {
   background: linear-gradient(135deg, #059669 0%, #047857 40%, #064e3b 100%) !important;
   border: 1px solid rgba(16, 185, 129, 0.5) !important;
   box-shadow: 0 0 25px rgba(16, 185, 129, 0.55) !important;
 }
-body[data-fx="aurora"] .ambient-pill.active {
-  background: rgba(16, 185, 129, 0.25) !important;
+body[data-fx="aurora"] .ambient-chip.active {
+  background: rgba(16, 185, 129, 0.28) !important;
   border: 1px solid #10b981 !important;
   color: #ffffff !important;
   box-shadow: 0 0 14px rgba(16, 185, 129, 0.5) !important;
@@ -5253,13 +5408,13 @@ body[data-fx="fireplace"] .turntable-deck::after {
   background: linear-gradient(90deg, transparent, #f59e0b 30%, #b45309 70%, transparent) !important;
   box-shadow: 0 0 12px #f59e0b !important;
 }
-body[data-fx="fireplace"] .btn-hero-primary {
+body[data-fx="fireplace"] .btn-hero-primary:not(.semantic-modal-btn):not(.paused):not(.movie-theme) {
   background: linear-gradient(135deg, #b45309 0%, #92400e 40%, #451a03 100%) !important;
   border: 1px solid rgba(245, 158, 11, 0.5) !important;
   box-shadow: 0 0 25px rgba(245, 158, 11, 0.55) !important;
 }
-body[data-fx="fireplace"] .ambient-pill.active {
-  background: rgba(245, 158, 11, 0.25) !important;
+body[data-fx="fireplace"] .ambient-chip.active {
+  background: rgba(245, 158, 11, 0.28) !important;
   border: 1px solid #f59e0b !important;
   color: #ffffff !important;
   box-shadow: 0 0 14px rgba(245, 158, 11, 0.5) !important;
@@ -5282,13 +5437,13 @@ body[data-fx="snow"] .turntable-deck::after {
   background: linear-gradient(90deg, transparent, #7dd3fc 30%, #bae6fd 70%, transparent) !important;
   box-shadow: 0 0 12px #7dd3fc !important;
 }
-body[data-fx="snow"] .btn-hero-primary {
+body[data-fx="snow"] .btn-hero-primary:not(.semantic-modal-btn):not(.paused):not(.movie-theme) {
   background: linear-gradient(135deg, #0284c7 0%, #0369a1 40%, #0c4a6e 100%) !important;
   border: 1px solid rgba(125, 211, 252, 0.5) !important;
   box-shadow: 0 0 25px rgba(125, 211, 252, 0.55) !important;
 }
-body[data-fx="snow"] .ambient-pill.active {
-  background: rgba(125, 211, 252, 0.25) !important;
+body[data-fx="snow"] .ambient-chip.active {
+  background: rgba(56, 189, 248, 0.28) !important;
   border: 1px solid #7dd3fc !important;
   color: #ffffff !important;
   box-shadow: 0 0 14px rgba(125, 211, 252, 0.5) !important;
@@ -5311,13 +5466,13 @@ body[data-fx="pixel"] .turntable-deck::after {
   background: linear-gradient(90deg, transparent, #a855f7 30%, #fbbf24 70%, transparent) !important;
   box-shadow: 0 0 12px #a855f7 !important;
 }
-body[data-fx="pixel"] .btn-hero-primary {
+body[data-fx="pixel"] .btn-hero-primary:not(.semantic-modal-btn):not(.paused):not(.movie-theme) {
   background: linear-gradient(135deg, #7e22ce 0%, #6b21a8 40%, #3b0764 100%) !important;
   border: 1px solid rgba(168, 85, 247, 0.5) !important;
   box-shadow: 0 0 25px rgba(168, 85, 247, 0.55) !important;
 }
-body[data-fx="pixel"] .ambient-pill.active {
-  background: rgba(168, 85, 247, 0.25) !important;
+body[data-fx="pixel"] .ambient-chip.active {
+  background: rgba(168, 85, 247, 0.28) !important;
   border: 1px solid #a855f7 !important;
   color: #ffffff !important;
   box-shadow: 0 0 14px rgba(168, 85, 247, 0.5) !important;
@@ -5555,7 +5710,7 @@ body[data-fx="pixel"] .ambient-pill.active {
 </style>
 </head>
 <body class="theme-lofi preload" data-fx="twilight">
-  <canvas id="lofiAmbientCanvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;width:100%;height:100%;"></canvas>
+  <canvas id="lofiAmbientCanvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;width:100%;height:100%;transition:opacity 0.25s ease;"></canvas>
 
   <!-- SVG DEFS FOR GRADIENTS -->
   <svg style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true">
@@ -5610,6 +5765,7 @@ body[data-fx="pixel"] .ambient-pill.active {
         </button>
       </div>
     </div>
+    <div class="mini-hud-alert-strip" id="miniHudAlertStrip" ondblclick="event.stopPropagation()"></div>
     <div class="mini-progress-track">
       <div class="mini-progress-fill" id="miniProgressFill"></div>
     </div>
@@ -5637,10 +5793,10 @@ body[data-fx="pixel"] .ambient-pill.active {
       </div>
       <span class="brand-title">Focus Flow</span>
       <div class="status-dot" id="headerStatusDot"></div>
-      <span class="badge-app-edition" id="titlebarVersionBadge">v2.3.1</span>
+      <span class="badge-app-edition" id="titlebarVersionBadge">v2.3.2</span>
       <button class="titlebar-update-btn" id="btnTitlebarUpdate" style="display:none;" onclick="openUpdateModal()" title="Nhấp để xem bản cập nhật mới!">
         <span class="update-dot-ping"></span>
-        <span id="titlebarUpdateText">Cập nhật v1.1</span>
+        <span id="titlebarUpdateText">Có bản mới</span>
       </button>
     </div>
 
@@ -5664,7 +5820,7 @@ body[data-fx="pixel"] .ambient-pill.active {
       <button class="tb-btn" onclick="pyCall('minimize_app')" title="Thu nhỏ xuống Taskbar">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </button>
-      <button class="tb-btn close" onclick="pyCall('close_app')" title="Đóng ứng dụng">
+      <button class="tb-btn close" id="btnCloseApp" onclick="pyCall('close_app')" title="Đóng ứng dụng">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
@@ -5683,7 +5839,7 @@ body[data-fx="pixel"] .ambient-pill.active {
     </button>
     <button class="tab-pill" onclick="switchTab('analytics')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
-      <span>Thống Kê Web/App</span>
+      <span>Thống Kê</span>
     </button>
     <button class="tab-pill" onclick="switchTab('settings')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -6003,7 +6159,7 @@ body[data-fx="pixel"] .ambient-pill.active {
         <!-- Multi Progress Ratio Bar -->
         <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; margin-top:2px;">
           <span style="font-weight:600; color:var(--text-secondary);">Tỷ lệ phân bổ thời gian</span>
-          <span style="font-weight:700; color:var(--emerald-light);" id="statPurityBadge">100% Tập trung</span>
+          <span style="font-weight:700; color:var(--sem-focus-light);" id="statPurityBadge">100% Tập trung</span>
         </div>
         <div class="multi-progress-bar">
           <div class="prog-seg-deep" id="progSegDeep" style="width: 100%;"></div>
@@ -6047,7 +6203,7 @@ body[data-fx="pixel"] .ambient-pill.active {
           <div class="settings-item-row">
             <div>
               <div class="settings-label-title">Bộ Sưu Tập Chủ Đề & Bảng Màu</div>
-              <div class="settings-label-desc">5 phong cách nghệ thuật (Lofi, Pixel, Cyber, Nordic, Titanium) & 7 màu nhấn</div>
+              <div class="settings-label-desc">8 chủ đề không gian sống động được tinh chỉnh đồng bộ màu sắc & hiệu ứng</div>
             </div>
             <button class="btn-hero-ghost" style="height:32px; padding:0 12px; font-size:11.5px; border-color:var(--emerald);" onclick="openThemeModal()">
               <span>Mở Bộ Sưu Tập</span>
@@ -6100,6 +6256,7 @@ body[data-fx="pixel"] .ambient-pill.active {
             <div>
               <div class="settings-label-title">Chế độ Kỷ luật thép khi nghỉ</div>
               <div class="settings-label-desc">Khóa toàn màn hình (kể cả màn hình phụ), chặn Alt+F4 và yêu cầu giữ 3s để mở khóa</div>
+              <div id="hardcoreLockNote" style="display:none; font-size:10.5px; color:var(--sem-warn-light); margin-top:3px;">Lưu ý: Khi chọn Khóa Windows (Win+L), chế độ Kỷ luật thép sẽ tự bỏ qua màn hình đen sau khi mở khóa.</div>
             </div>
             <div class="switch-toggle" id="toggle-hardcore_mode" onclick="toggleSetting('hardcore_mode')">
               <div class="switch-knob"></div>
@@ -6139,7 +6296,7 @@ body[data-fx="pixel"] .ambient-pill.active {
             </div>
           </div>
 
-          <div class="settings-item-row">
+          <div class="settings-item-row" id="row-barrier_grace_seconds">
             <div>
               <div class="settings-label-title">Thời gian ân hạn trước khi nhắc</div>
               <div class="settings-label-desc">Chờ vài giây để tránh báo nhầm khi lướt qua tab khác</div>
@@ -6151,7 +6308,7 @@ body[data-fx="pixel"] .ambient-pill.active {
             </div>
           </div>
 
-          <div class="settings-item-row">
+          <div class="settings-item-row" id="row-barrier_auto_focus">
             <div>
               <div class="settings-label-title">Tự bật cửa sổ khi phát hiện xao nhãng</div>
               <div class="settings-label-desc">Đưa cửa sổ nhắc nhở lên trước khi mở nội dung giải trí</div>
@@ -6260,16 +6417,16 @@ body[data-fx="pixel"] .ambient-pill.active {
               <div class="switch-knob"></div>
             </div>
           </div>
-          <div class="settings-item-row">
+          <div class="settings-item-row" id="row-sound_volume">
             <div style="flex:1;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                 <div class="settings-label-title">Âm Lượng Chuông Báo</div>
-                <span style="font-size:12px; color:#38bdf8; font-weight:700;" id="soundVolLabel">80%</span>
+                <span style="font-size:12px; color:var(--accent-light, #38bdf8); font-weight:700;" id="soundVolLabel">80%</span>
               </div>
               <div class="settings-label-desc" style="margin-bottom:8px;">Tùy chỉnh độ to của chuông kết thúc ca học và hết giờ nghỉ</div>
               <div style="display:flex; align-items:center; gap:12px;">
-                <input type="range" min="0" max="100" value="80" id="soundVolRange" style="flex:1; accent-color:#06b6d4; cursor:pointer;" oninput="updateSoundVolume(this.value)">
-                <button class="btn-hero-ghost" style="height:28px; padding:0 12px; font-size:11px;" onclick="testSoundAlert()">
+                <input type="range" min="0" max="100" value="80" id="soundVolRange" style="flex:1; accent-color:var(--accent); cursor:pointer;" oninput="updateSoundVolume(this.value)">
+                <button class="btn-hero-ghost" id="btnTestSound" style="height:28px; padding:0 12px; font-size:11px; pointer-events:auto;" onclick="testSoundAlert()">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> <span>Nghe thử</span>
                 </button>
               </div>
@@ -6283,13 +6440,13 @@ body[data-fx="pixel"] .ambient-pill.active {
           <div class="settings-item-row">
             <div>
               <div class="settings-label-title" style="display:flex; align-items:center; gap:8px;">
-                <span>Focus Flow • Pomodoro 50/10 Pro</span>
-                <span class="badge-app-edition" id="settingsVersionLabel">v2.3.1</span>
+                <span>Focus Flow • Pomodoro Pro</span>
+                <span class="badge-app-edition" id="settingsVersionLabel">v2.3.2</span>
                 <span class="badge-update-alert" id="settingsUpdateAlertBadge" style="display:none; cursor:pointer;" onclick="openUpdateModal()">✨ Có bản mới</span>
               </div>
               <div class="settings-label-desc" id="settingsUpdateStatusText">Tự động kiểm tra bản cập nhật mới từ GitHub Releases</div>
             </div>
-            <button class="btn-hero-ghost" id="btnManualCheckUpdate" style="height:32px; padding:0 12px; font-size:11.5px; border-color:var(--accent-primary); display:inline-flex; align-items:center; gap:6px;" onclick="manualCheckUpdate()">
+            <button class="btn-hero-ghost" id="btnManualCheckUpdate" style="height:32px; padding:0 12px; font-size:11.5px; border-color:var(--accent); display:inline-flex; align-items:center; gap:6px;" onclick="manualCheckUpdate()">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
               <span id="btnCheckUpdateText">Kiểm tra cập nhật</span>
             </button>
@@ -6304,11 +6461,11 @@ body[data-fx="pixel"] .ambient-pill.active {
   <!-- 4. BOTTOM STATUS BAR -->
   <div class="bottom-bar">
     <div id="footerStatsLabel" style="cursor:pointer;" onclick="switchTab('analytics')" title="Bấm để xem thống kê Web/App chi tiết">
-      Hôm nay: 0 ca (0 phút) • 100% Tập trung <span style="text-decoration:underline; color:#38bdf8;">[Xem Thống Kê]</span>
+      Hôm nay: 0 ca (0 phút) • 100% Tập trung <span style="text-decoration:underline; color:#38bdf8;">[Xem chi tiết Web/App]</span>
     </div>
-    <button class="footer-action-link" onclick="switchTab('parking')" title="Nhấn Ctrl+Shift+D để ghi nhanh suy nghĩ">
+    <button class="footer-action-link" onclick="switchTab('parking')" title="Nhấn Ctrl+Alt+D để ghi nhanh suy nghĩ">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-      <span>Sổ Ý Tưởng (Ctrl+Shift+D)</span>
+      <span>Sổ Ý Tưởng (Ctrl+Alt+D)</span>
     </button>
   </div>
 
@@ -6322,8 +6479,8 @@ body[data-fx="pixel"] .ambient-pill.active {
         <div class="modal-title-wrap">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <div>
-            <div class="modal-title-text">TÙY CHỈNH CHU KỲ HỌC TẬP</div>
-            <div class="modal-sub-text">Thiết lập số phút học tập và thời gian nghỉ</div>
+            <div class="modal-title-text" id="customModalTitle">TÙY CHỈNH CHU KỲ HỌC TẬP</div>
+            <div class="modal-sub-text" id="customModalSubtitle">Thiết lập số phút học tập và thời gian nghỉ</div>
           </div>
         </div>
         <button class="btn-close-modal" onclick="closeCustomTimerModal()">✕</button>
@@ -6333,14 +6490,14 @@ body[data-fx="pixel"] .ambient-pill.active {
       <div class="report-section-label">CHU KỲ TẬP TRUNG & NGHỈ NGƠI</div>
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
         <div style="flex:1;">
-          <div style="font-size:11px; color:#94a3b8; margin-bottom:4px; font-weight:600;">Thời gian học</div>
+          <div style="font-size:11px; color:#94a3b8; margin-bottom:4px; font-weight:600;" id="customModalFocusLabel">Thời gian học</div>
           <div class="custom-input-box" style="margin-bottom:0;">
             <input type="number" min="1" max="360" id="customMinutesInput" value="50" class="custom-minutes-input" onkeydown="if(event.key==='Enter') applyCustomTimerMinutes()">
             <span style="font-size:12px; color:var(--text-secondary); font-weight:500;">phút</span>
           </div>
         </div>
         <div style="flex:1;">
-          <div style="font-size:11px; color:#94a3b8; margin-bottom:4px; font-weight:600;">Thời gian nghỉ</div>
+          <div style="font-size:11px; color:#94a3b8; margin-bottom:4px; font-weight:600;" id="customModalBreakLabel">Thời gian nghỉ</div>
           <div class="custom-input-box" style="margin-bottom:0;">
             <input type="number" min="1" max="60" id="customBreakMinutesInput" value="10" class="custom-minutes-input" onkeydown="if(event.key==='Enter') applyCustomTimerMinutes()">
             <span style="font-size:12px; color:var(--text-secondary); font-weight:500;">phút</span>
@@ -6349,20 +6506,22 @@ body[data-fx="pixel"] .ambient-pill.active {
       </div>
 
       <!-- Quick Preset Chips -->
-      <div style="display:flex; gap:6px; margin-bottom:14px;">
+      <div id="customModalPresetsRow" style="display:flex; gap:6px; margin-bottom:14px;">
         <button class="pill-btn" onclick="setPresetCycle(25, 5, this)" style="flex:1; font-size:10.5px;">25/5' (Chuẩn)</button>
         <button class="pill-btn active" onclick="setPresetCycle(50, 10, this)" style="flex:1; font-size:10.5px;">50/10' (Sâu)</button>
         <button class="pill-btn" onclick="setPresetCycle(90, 20, this)" style="flex:1; font-size:10.5px;">90/20' (Dài)</button>
       </div>
 
       <!-- Target Sessions Selector -->
-      <div class="report-section-label">MỤC TIÊU SỐ CA HÔM NAY</div>
-      <div class="pill-selector" style="margin-bottom:14px;">
-        <button class="pill-btn" id="modalTarget1" onclick="setTargetSessions(1)" style="flex:1;">1 ca</button>
-        <button class="pill-btn" id="modalTarget2" onclick="setTargetSessions(2)" style="flex:1;">2 ca</button>
-        <button class="pill-btn active" id="modalTarget3" onclick="setTargetSessions(3)" style="flex:1;">3 ca</button>
-        <button class="pill-btn" id="modalTarget4" onclick="setTargetSessions(4)" style="flex:1;">4 ca</button>
-        <button class="pill-btn" id="modalTarget0" onclick="setTargetSessions(0)" style="flex:1;">Tự do</button>
+      <div id="customModalTargetSection">
+        <div class="report-section-label">MỤC TIÊU SỐ CA HÔM NAY</div>
+        <div class="pill-selector" style="margin-bottom:14px;">
+          <button class="pill-btn" id="modalTarget1" onclick="setTargetSessions(1)" style="flex:1;">1 ca</button>
+          <button class="pill-btn" id="modalTarget2" onclick="setTargetSessions(2)" style="flex:1;">2 ca</button>
+          <button class="pill-btn active" id="modalTarget3" onclick="setTargetSessions(3)" style="flex:1;">3 ca</button>
+          <button class="pill-btn" id="modalTarget4" onclick="setTargetSessions(4)" style="flex:1;">4 ca</button>
+          <button class="pill-btn" id="modalTarget0" onclick="setTargetSessions(0)" style="flex:1;">Tự do</button>
+        </div>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -6414,7 +6573,7 @@ body[data-fx="pixel"] .ambient-pill.active {
           <input type="number" min="5" max="300" id="leisureCustomMinutesInput" value="45" class="custom-minutes-input">
           <span style="font-size:12px; color:var(--text-secondary); font-weight:500;">phút</span>
         </div>
-        <button class="btn-hero-primary" style="height:36px; padding:0 20px; background:linear-gradient(135deg, #f59e0b 0%, #d97706 100%);" onclick="startLeisureTimerFromInput()">Bắt đầu giờ nghỉ</button>
+        <button class="btn-hero-primary semantic-modal-btn" style="height:36px; padding:0 20px; background:linear-gradient(135deg, #f59e0b 0%, #d97706 100%);" onclick="startLeisureTimerFromInput()">Bắt đầu giờ nghỉ</button>
       </div>
     </div>
   </div>
@@ -6510,7 +6669,7 @@ body[data-fx="pixel"] .ambient-pill.active {
 
   <!-- MODAL: PERSONAL GOAL PRESETS -->
   <div class="modal-backdrop" id="goalPresetsModal" onmousedown="if(event.target===this) closeGoalPresetsModal()">
-    <div class="modal-card" style="max-width:410px; border-radius:12px; background:var(--bg-card, #121620); border:1px solid rgba(255,255,255,0.1);">
+    <div class="modal-card" style="max-width:410px; border-radius:12px; background:var(--bg-surface-elevated, #141721); border:1px solid rgba(255,255,255,0.1);">
       <div class="modal-header-row" style="margin-bottom:10px;">
         <div class="modal-title" style="font-size:13.5px;">Mẫu Mục Tiêu Hay Dùng</div>
         <button class="btn-close-modal" onclick="closeGoalPresetsModal()">✕</button>
@@ -6532,7 +6691,7 @@ body[data-fx="pixel"] .ambient-pill.active {
 
   <!-- MODAL: IDLE / AFK RETURN CHOICE -->
   <div class="modal-backdrop" id="idleReturnModal">
-    <div class="modal-card" style="max-width:400px; border-radius:12px; background:var(--bg-card, #121620); border:1px solid rgba(255,255,255,0.12);">
+    <div class="modal-card" style="max-width:400px; border-radius:12px; background:var(--bg-surface-elevated, #141721); border:1px solid rgba(255,255,255,0.12);">
       <div class="modal-header-row" style="margin-bottom:8px;">
         <div class="modal-title" style="font-size:14px;">Bạn vừa tạm rời máy</div>
       </div>
@@ -6564,7 +6723,7 @@ body[data-fx="pixel"] .ambient-pill.active {
 
   <!-- MODAL: BẢN CẬP NHẬT MỚI (UPDATE NOTIFICATION) -->
   <div class="modal-backdrop" id="updateModalBackdrop">
-    <div class="modal-card" style="max-width:440px; border-radius:12px; background:var(--bg-card, #121620); border:1px solid rgba(255, 255, 255, 0.1); box-shadow:0 12px 36px rgba(0,0,0,0.45);">
+    <div class="modal-card" style="max-width:440px; border-radius:12px; background:var(--bg-surface-elevated, #141721); border:1px solid rgba(255, 255, 255, 0.1); box-shadow:0 12px 36px rgba(0,0,0,0.45);">
       <div class="modal-header-row" style="margin-bottom:12px;">
         <div class="modal-title-wrap" style="display:flex; align-items:center; gap:10px;">
           <div style="width:34px; height:34px; border-radius:8px; background:rgba(56, 189, 248, 0.1); border:1px solid rgba(56, 189, 248, 0.25); display:flex; align-items:center; justify-content:center; color:#38bdf8;">
@@ -6587,11 +6746,11 @@ body[data-fx="pixel"] .ambient-pill.active {
         <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255, 255, 255, 0.03); border:1px solid rgba(255, 255, 255, 0.06); padding:8px 12px; border-radius:8px; font-size:12px;">
           <div style="display:flex; align-items:center; gap:6px;">
             <span style="color:#94a3b8;">Phiên bản mới:</span>
-            <span id="updateModalNewVer" style="font-weight:600; color:#38bdf8;">v2.3.1</span>
+            <span id="updateModalNewVer" style="font-weight:600; color:#38bdf8;">v2.3.2</span>
           </div>
           <div style="display:flex; align-items:center; gap:6px; font-size:11.5px; color:#94a3b8;">
             <span>Đang dùng:</span>
-            <span id="updateModalCurVer">v2.3.1</span>
+            <span id="updateModalCurVer">v2.3.2</span>
           </div>
         </div>
 
@@ -6697,7 +6856,7 @@ body[data-fx="pixel"] .ambient-pill.active {
         </button>
         <button class="btn-zen-action primary" id="btnEarlyFinishBreak" onclick="earlyFinishBreak()">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          <span>Vào ca tiếp theo</span>
+          <span id="btnEarlyFinishBreakText">Vào ca tiếp theo</span>
         </button>
       </div>
 
@@ -6706,7 +6865,10 @@ body[data-fx="pixel"] .ambient-pill.active {
         <button class="btn-emergency-unlock" id="btnEmergencyUnlock"
           onpointerdown="handleEmergencyPointerDown(event)"
           onpointerup="handleEmergencyPointerUp(event)"
-          onpointercancel="handleEmergencyPointerUp(event)">
+          onpointercancel="handleEmergencyPointerUp(event)"
+          onkeydown="handleEmergencyKeyDown(event)"
+          onkeyup="handleEmergencyKeyUp(event)"
+          onblur="cancelEmergencyUnlock()">
           <div class="unlock-progress-fill" id="unlockProgressFill"></div>
           <span class="unlock-btn-text" id="unlockBtnText">Mở khóa khẩn cấp (Giữ 3s)</span>
         </button>
@@ -6752,7 +6914,7 @@ body[data-fx="pixel"] .ambient-pill.active {
     <div class="friction-box">
       <div style="display:flex; justify-content:center; margin-bottom:10px; color:#38bdf8;"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
       <div style="font-size:17px; font-weight:700; color:#fff; margin-bottom:6px;" id="eyeCareFinishedTitle">ĐÃ HẾT 50 PHÚT DÙNG MÁY TÍNH!</div>
-      <div style="font-size:12px; color:var(--text-muted); max-width:380px; margin-bottom:14px; line-height:1.5;">
+      <div style="font-size:12px; color:var(--text-muted); max-width:380px; margin-bottom:14px; line-height:1.5;" id="eyeCareFinishedDesc">
         Đã đến giờ nghỉ ngơi 10 phút. Hãy rời mắt khỏi màn hình để bảo vệ thị lực và nạp lại năng lượng cho não bộ.
       </div>
       
@@ -6760,7 +6922,7 @@ body[data-fx="pixel"] .ambient-pill.active {
       <div style="display:flex; align-items:center; justify-content:space-between; width:100%; max-width:380px; background:rgba(255, 255, 255, 0.05); border:1px solid var(--accent); border-radius:8px; padding:8px 14px; margin-bottom:16px;">
         <div style="display:flex; align-items:center; gap:8px;">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          <span style="font-size:11.5px; font-weight:600; color:var(--text-primary);" id="eyeCareAutoEnforceLabel">Tự động kích hoạt giờ nghỉ sau:</span>
+          <span style="font-size:11.5px; font-weight:600; color:var(--text);" id="eyeCareAutoEnforceLabel">Tự động kích hoạt giờ nghỉ sau:</span>
         </div>
         <span style="font-size:13px; font-family:var(--mono); font-weight:700; color:var(--accent);" id="eyeCareCountdownSec">15s</span>
       </div>
@@ -6806,7 +6968,7 @@ body[data-fx="pixel"] .ambient-pill.active {
         Cửa sổ này đang được xếp vào nhóm giải trí. Nếu bạn đang xem video bài giảng hoặc tra cứu tài liệu, hãy chọn xác nhận bên dưới.
       </div>
       <div style="display:flex; flex-direction:column; gap:8px; width:100%; max-width:320px;">
-        <button class="btn-hero-primary" id="btnFrictionAllowVideo" style="padding:0 18px; height:36px; background:#0284c7;" onclick="handleFrictionAction('allow_study', 'video')">Chỉ video / trang này là học bài</button>
+        <button class="btn-hero-primary semantic-modal-btn" id="btnFrictionAllowVideo" style="padding:0 18px; height:36px; background:#0284c7;" onclick="handleFrictionAction('allow_study', 'video')">Chỉ video / trang này là học bài</button>
         <button class="btn-hero-ghost" id="btnFrictionAllowSession" style="padding:0 18px; height:34px; display:none; font-size:11.5px; border-color:rgba(56,189,248,0.35); color:#7dd3fc;" onclick="handleFrictionAction('allow_study', 'session')">Cho phép cả ca này học trên YouTube</button>
         <button class="btn-hero-ghost" id="btnFrictionBackStudy" style="padding:0 18px; height:36px; border-color:rgba(16,185,129,0.4); color:#10b981;" onclick="handleFrictionAction('back_to_study')">Quay lại bàn học ngay</button>
         <div style="display:flex; gap:6px; width:100%;">
@@ -6841,7 +7003,7 @@ body[data-fx="pixel"] .ambient-pill.active {
     let frictionTimer = null;
     let cachedPurityData = null;
     let currentTab = "study";
-    let appVersion = "v2.3.1";
+    let appVersion = "v2.3.2";
     let isSubmittingReflection = false;
     let isEyeCareActionBusy = false;
     let isFrictionActionBusy = false;
@@ -6974,14 +7136,86 @@ body[data-fx="pixel"] .ambient-pill.active {
       });
     };
 
+    let miniHudAlertTimer = null;
+    function hideMiniHudAlert() {
+      clearTimeout(miniHudAlertTimer);
+      miniHudAlertTimer = null;
+      const strip = document.getElementById("miniHudAlertStrip");
+      if (strip) {
+        strip.className = "mini-hud-alert-strip";
+        strip.innerHTML = "";
+      }
+    }
+
+    function showMiniPreBreakAlert(label) {
+      const strip = document.getElementById("miniHudAlertStrip");
+      if (!strip) return;
+      clearTimeout(miniHudAlertTimer);
+      strip.className = "mini-hud-alert-strip prebreak active";
+      strip.innerHTML = `
+        <span class="mini-hud-alert-text">⏳ Còn ${escapeUpdateHtml(label)} trước giờ nghỉ</span>
+        <span class="mini-hud-alert-actions">
+          <button class="mini-hud-alert-pill-btn" id="btnMiniPreBreakExtend5">+5p</button>
+          <button class="mini-hud-alert-close" id="btnMiniPreBreakDismiss" title="Ẩn">✕</button>
+        </span>
+      `;
+      const extBtn = document.getElementById("btnMiniPreBreakExtend5");
+      const disBtn = document.getElementById("btnMiniPreBreakDismiss");
+      if (extBtn) {
+        extBtn.onclick = (e) => {
+          e.stopPropagation();
+          extBtn.disabled = true;
+          pyCall("extend_current_focus", 5).then(() => {
+            hideMiniHudAlert();
+            const t = document.getElementById("preBreakWarningToast");
+            if (t) t.remove();
+            showToast("✓ Đã gia hạn thêm 5 phút cho ca hiện tại!");
+          }).catch(() => {
+            extBtn.disabled = false;
+          });
+        };
+      }
+      if (disBtn) {
+        disBtn.onclick = (e) => {
+          e.stopPropagation();
+          hideMiniHudAlert();
+        };
+      }
+      miniHudAlertTimer = setTimeout(hideMiniHudAlert, 15000);
+    }
+
+    window.showMiniDistractionAlert = function(title) {
+      const strip = document.getElementById("miniHudAlertStrip");
+      if (!strip) return;
+      clearTimeout(miniHudAlertTimer);
+      const shortTitle = title ? String(title).slice(0, 32) : "Trang giải trí";
+      strip.className = "mini-hud-alert-strip distract active";
+      strip.innerHTML = `
+        <span class="mini-hud-alert-text" title="${escapeUpdateHtml(title || '')}">⚠️ Giải trí: ${escapeUpdateHtml(shortTitle)}</span>
+        <span class="mini-hud-alert-actions">
+          <button class="mini-hud-alert-close" id="btnMiniDistractDismiss" title="Ẩn">✕</button>
+        </span>
+      `;
+      const disBtn = document.getElementById("btnMiniDistractDismiss");
+      if (disBtn) {
+        disBtn.onclick = (e) => {
+          e.stopPropagation();
+          hideMiniHudAlert();
+        };
+      }
+      miniHudAlertTimer = setTimeout(hideMiniHudAlert, 5500);
+    };
+
     window.showPreBreakWarning = function(secondsLeft) {
+      const sec = Math.max(1, parseInt(secondsLeft, 10) || 60);
+      const label = sec >= 60 ? `${Math.round(sec / 60)} phút` : `${sec} giây`;
+      showMiniPreBreakAlert(label);
+
       const container = document.getElementById("toastContainer");
       if (!container) return;
       const oldBanner = document.getElementById("preBreakWarningToast");
       if (oldBanner) oldBanner.remove();
 
-      const sec = Math.max(1, parseInt(secondsLeft, 10) || 60);
-      const label = sec >= 60 ? `${Math.round(sec / 60)} phút` : `${sec} giây`;
       const toast = document.createElement("div");
       toast.id = "preBreakWarningToast";
       toast.className = "toast-pill";
@@ -6999,6 +7233,7 @@ body[data-fx="pixel"] .ambient-pill.active {
           extBtn.disabled = true;
           pyCall("extend_current_focus", 5).then(() => {
             toast.remove();
+            hideMiniHudAlert();
             showToast("✓ Đã gia hạn thêm 5 phút cho ca hiện tại!");
           }).catch(() => {
             extBtn.disabled = false;
@@ -7034,7 +7269,7 @@ body[data-fx="pixel"] .ambient-pill.active {
       } else if (e.code === "KeyD" && e.ctrlKey && e.shiftKey) {
         e.preventDefault();
         window.openQuickBrainDump();
-      } else if (e.code === "F8" || (e.code === "KeyM" && (e.ctrlKey || e.altKey))) {
+      } else if (e.code === "F8" || (e.code === "KeyM" && e.ctrlKey && !e.altKey)) {
         e.preventDefault();
         if (appState === "BREAK" || isAnyModalOpenForShortcuts()) return;
         requestToggleMiniMode();
@@ -7078,21 +7313,47 @@ body[data-fx="pixel"] .ambient-pill.active {
       const bInp = document.getElementById("customBreakMinutesInput");
       if (sInp) sInp.value = f;
       if (bInp) bInp.value = b;
-      const modalPresetBtns = document.querySelectorAll("#customTimerModal .pill-btn[onclick*='setPresetCycle']");
-      modalPresetBtns.forEach(btn => btn.classList.remove("active"));
-      if (f === 25 && b === 5 && modalPresetBtns[0]) modalPresetBtns[0].classList.add("active");
-      if (f === 50 && b === 10 && modalPresetBtns[1]) modalPresetBtns[1].classList.add("active");
-      if (f === 90 && b === 20 && modalPresetBtns[2]) modalPresetBtns[2].classList.add("active");
+      const modalPresetBtns = document.querySelectorAll("#customTimerModal .pill-btn[data-f][data-b]");
+      modalPresetBtns.forEach(btn => {
+        const bf = parseInt(btn.dataset.f, 10);
+        const bb = parseInt(btn.dataset.b, 10);
+        btn.classList.toggle("active", bf === f && bb === b);
+      });
     }
 
-    function switchAppMode(mode, silent = false) {
-      if (!silent && mode === currentAppMode) return;
-      if (!silent && (appState === "FOCUS" || appState === "PAUSED")) {
+    function updateFooterStatsUI() {
+      const curStats = window.lastStats || { completed: 0, minutes: 0 };
+      const footerStatsLeft = document.getElementById("footerStatsLabel");
+      if (!footerStatsLeft) return;
+
+      if (currentAppMode === "eyecare") {
+        footerStatsLeft.innerHTML = "Bảo vệ mắt • Không ép mục tiêu, không chặn web";
+        footerStatsLeft.style.cursor = "default";
+        footerStatsLeft.onclick = null;
+        footerStatsLeft.title = "";
+      } else if (currentTab === "analytics") {
+        footerStatsLeft.innerHTML = `Hôm nay: ${curStats.completed || 0} ca (${curStats.minutes || 0} phút) • <span style="color:#94a3b8;">Đang mở báo cáo Web/App</span>`;
+        footerStatsLeft.style.cursor = "default";
+        footerStatsLeft.onclick = null;
+        footerStatsLeft.title = "";
+      } else {
+        footerStatsLeft.innerHTML = `Hôm nay: ${curStats.completed || 0} ca (${curStats.minutes || 0} phút) • <span style="text-decoration:underline; color:#38bdf8;">[Xem chi tiết Web/App]</span>`;
+        footerStatsLeft.style.cursor = "pointer";
+        footerStatsLeft.onclick = () => switchTab("analytics");
+        footerStatsLeft.title = "Bấm để xem thống kê Web/App chi tiết";
+      }
+    }
+
+    function switchAppMode(mode, silent = false, skipConfirm = false) {
+      if (!silent && mode === currentAppMode && currentMode !== "movie") return;
+      if (!silent && !skipConfirm && (appState === "FOCUS" || appState === "PAUSED")) {
         if (!window.confirm("Ca hiện tại đang chạy. Chuyển chế độ sẽ đặt lại đồng hồ về trạng thái sẵn sàng. Bạn có chắc muốn chuyển?")) {
           return;
         }
       }
       currentAppMode = mode;
+      currentMode = "focus";
+      document.body.classList.remove("movie-mode-active");
       document.querySelectorAll(".mode-segment-btn").forEach(b => b.classList.remove("active"));
       if (mode === "eyecare") {
         document.getElementById("btnModeEyeCare").classList.add("active");
@@ -7134,6 +7395,8 @@ body[data-fx="pixel"] .ambient-pill.active {
         syncDurationPillsUI(stFocus, stBreak, "study");
         if (!silent) pyCall("set_app_mode", "study");
       }
+      updateFooterStatsUI();
+      renderParkingList();
     }
 
     window.syncYoutubeStudyBtn = function(enabled) {
@@ -7172,20 +7435,18 @@ body[data-fx="pixel"] .ambient-pill.active {
         document.getElementById(`tab-${tabKey}`).classList.add("active");
       }
 
-      // Dynamic Context-Aware Footer Links
-      const curStats = window.lastStats || { completed: 0, minutes: 0 };
-      const footerStatsLeft = document.getElementById("footerStatsLabel");
-      const footerActionsRight = document.querySelector(".footer-actions-right");
-      if (tabKey === 'analytics') {
-        if (footerStatsLeft) footerStatsLeft.innerHTML = `Hôm nay: ${curStats.completed || 0} ca (${curStats.minutes || 0} phút) • <span style="color:#94a3b8;">Đang mở báo cáo Web/App</span>`;
-        if (footerActionsRight) footerActionsRight.style.display = "flex";
-      } else if (tabKey === 'parking') {
-        if (footerStatsLeft) footerStatsLeft.innerHTML = `Hôm nay: ${curStats.completed || 0} ca (${curStats.minutes || 0} phút) • <span style="text-decoration:underline; color:#38bdf8; cursor:pointer;" onclick="switchTab('analytics')">[Xem chi tiết Web/App]</span>`;
-        if (footerActionsRight) footerActionsRight.style.display = "none";
-      } else {
-        if (footerStatsLeft) footerStatsLeft.innerHTML = `Hôm nay: ${curStats.completed || 0} ca (${curStats.minutes || 0} phút) • <span style="text-decoration:underline; color:#38bdf8; cursor:pointer;" onclick="switchTab('analytics')">[Xem chi tiết Web/App]</span>`;
-        if (footerActionsRight) footerActionsRight.style.display = "flex";
+      // Lower canvas particle opacity outside Study tab so petals never overlap readable text
+      const fxCanvas = document.getElementById("lofiAmbientCanvas");
+      if (fxCanvas) {
+        fxCanvas.style.opacity = (tabKey === "study") ? "1" : "0.22";
       }
+
+      // Dynamic Context-Aware Footer Links
+      const footerActionLink = document.querySelector(".footer-action-link");
+      if (footerActionLink) {
+        footerActionLink.style.display = (tabKey === "parking") ? "none" : "flex";
+      }
+      updateFooterStatsUI();
 
       if (tabKey === "parking") {
         renderParkingList();
@@ -7377,7 +7638,7 @@ body[data-fx="pixel"] .ambient-pill.active {
       const labelSpan = btn ? btn.querySelector("span") : null;
       if (btn && btn.dataset.confirmPending !== "1") {
         btn.dataset.confirmPending = "1";
-        if (labelSpan) labelSpan.innerText = "Bấm lần nữa để xóa hết";
+        if (labelSpan) labelSpan.innerText = "Xác nhận xóa?";
         btn.style.color = "var(--rose)";
         clearTimeout(clearTasksConfirmTimer);
         clearTasksConfirmTimer = setTimeout(() => {
@@ -7463,13 +7724,46 @@ body[data-fx="pixel"] .ambient-pill.active {
 
     function openCustomTimerModal() {
       const modal = document.getElementById("customTimerModal");
+      const isEye = (currentAppMode === "eyecare");
+      const titleEl = document.getElementById("customModalTitle");
+      const subEl = document.getElementById("customModalSubtitle");
+      const focusLbl = document.getElementById("customModalFocusLabel");
+      const breakLbl = document.getElementById("customModalBreakLabel");
+      const presetsRow = document.getElementById("customModalPresetsRow");
+      const targetSec = document.getElementById("customModalTargetSection");
+
+      if (titleEl) titleEl.innerText = isEye ? "TÙY CHỈNH CHU KỲ BẢO VỆ MẮT" : "TÙY CHỈNH CHU KỲ HỌC TẬP";
+      if (subEl) subEl.innerText = isEye ? "Thiết lập thời gian làm việc và nghỉ mắt định kỳ" : "Thiết lập số phút học tập và thời gian nghỉ";
+      if (focusLbl) focusLbl.innerText = isEye ? "Làm việc" : "Thời gian học";
+      if (breakLbl) breakLbl.innerText = isEye ? "Nghỉ mắt" : "Thời gian nghỉ";
+      if (targetSec) targetSec.style.display = isEye ? "none" : "block";
+
+      if (presetsRow) {
+        if (isEye) {
+          presetsRow.innerHTML = `
+            <button class="pill-btn" data-f="50" data-b="10" onclick="setPresetCycle(50, 10, this)" style="flex:1; font-size:10.5px;">50/10'</button>
+            <button class="pill-btn" data-f="45" data-b="5" onclick="setPresetCycle(45, 5, this)" style="flex:1; font-size:10.5px;">45/5'</button>
+            <button class="pill-btn" data-f="60" data-b="10" onclick="setPresetCycle(60, 10, this)" style="flex:1; font-size:10.5px;">60/10'</button>
+            <button class="pill-btn" data-f="30" data-b="5" onclick="setPresetCycle(30, 5, this)" style="flex:1; font-size:10.5px;">30/5'</button>
+          `;
+        } else {
+          presetsRow.innerHTML = `
+            <button class="pill-btn" data-f="25" data-b="5" onclick="setPresetCycle(25, 5, this)" style="flex:1; font-size:10.5px;">25/5' (Chuẩn)</button>
+            <button class="pill-btn" data-f="50" data-b="10" onclick="setPresetCycle(50, 10, this)" style="flex:1; font-size:10.5px;">50/10' (Sâu)</button>
+            <button class="pill-btn" data-f="90" data-b="20" onclick="setPresetCycle(90, 20, this)" style="flex:1; font-size:10.5px;">90/20' (Dài)</button>
+          `;
+        }
+      }
+
       modal.classList.add("active");
-      const curF = Math.round(totalTargetSeconds / 60) || 50;
-      const curB = (currentAppMode === "eyecare")
+      const curF = isEye
+        ? ((currentAppConfig && currentAppConfig.eyecare_focus_minutes) || 50)
+        : ((currentAppConfig && currentAppConfig.focus_minutes) || 50);
+      const curB = isEye
         ? ((currentAppConfig && currentAppConfig.eyecare_break_minutes) || 10)
         : ((currentAppConfig && currentAppConfig.break_minutes) || 10);
       syncDurationPillsUI(curF, curB, currentAppMode);
-      setTargetSessions(targetSessions, true);
+      if (!isEye) setTargetSessions(targetSessions, true);
       setTimeout(() => {
         const inp = document.getElementById("customMinutesInput");
         if (inp) { inp.focus(); inp.select(); }
@@ -7487,7 +7781,7 @@ body[data-fx="pixel"] .ambient-pill.active {
       if (sInp) sInp.value = studyMins;
       if (bInp) bInp.value = breakMins;
       if (btn) {
-        document.querySelectorAll("#customTimerModal .pill-btn[onclick*='setPresetCycle']").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll("#customTimerModal .pill-btn[data-f][data-b]").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
       }
     }
@@ -7604,7 +7898,8 @@ body[data-fx="pixel"] .ambient-pill.active {
         ? ((currentAppConfig && currentAppConfig.eyecare_break_minutes) || 10)
         : ((currentAppConfig && currentAppConfig.break_minutes) || 10);
       syncDurationPillsUI(fMin, bMin, currentAppMode);
-      pyCall("set_custom_timer", fMin, "focus");
+      pyCall("set_custom_timer", fMin, currentAppMode || "study");
+      updateHeroActiveTarget();
     }
 
     function extendMovieTimer(extraMinutes) {
@@ -7730,7 +8025,7 @@ body[data-fx="pixel"] .ambient-pill.active {
       const btn = document.getElementById("btnClearParkingLot");
       if (btn && btn.dataset.confirmPending !== "1") {
         btn.dataset.confirmPending = "1";
-        btn.innerText = "Bấm lần nữa để xóa hết";
+        btn.innerText = "Xác nhận xóa?";
         clearTimeout(clearParkingConfirmTimer);
         clearParkingConfirmTimer = setTimeout(() => {
           btn.dataset.confirmPending = "0";
@@ -7808,22 +8103,33 @@ body[data-fx="pixel"] .ambient-pill.active {
         text.className = "parking-text";
         text.innerText = note.text;
 
-        const promoteBtn = document.createElement("button");
-        promoteBtn.className = "btn-clear-tasks";
-        promoteBtn.style.cssText = "flex-shrink:0; font-size:10.5px; padding:2px 7px; border-color:rgba(16,185,129,0.35); color:var(--emerald-light);";
-        promoteBtn.title = "Chuyển ý tưởng này sang Checklist";
-        promoteBtn.innerText = "→ Checklist";
-        promoteBtn.onclick = (e) => {
-          e.stopPropagation();
-          const targetIdOrIdx = note.id || idx;
-          parkingNotes.splice(idx, 1);
-          renderParkingList();
-          pyCall("promote_parking_to_task", targetIdOrIdx).then(() => {
-            showToast("✓ Đã chuyển sang Checklist!");
-          }).catch(() => {
-            showToast("⚠️ Không thể chuyển sang Checklist.");
-          });
-        };
+        let promoteBtn = null;
+        if (!note.resolved && currentAppMode !== "eyecare") {
+          promoteBtn = document.createElement("button");
+          promoteBtn.className = "btn-clear-tasks";
+          promoteBtn.style.cssText = "flex-shrink:0; font-size:10.5px; padding:2px 7px; border:1px solid rgba(16,185,129,0.35); border-radius:5px; color:var(--sem-focus-light);";
+          promoteBtn.title = "Chuyển ý tưởng này sang Checklist";
+          promoteBtn.innerText = "→ Checklist";
+          promoteBtn.onclick = (e) => {
+            e.stopPropagation();
+            const targetIdOrIdx = note.id || idx;
+            promoteBtn.disabled = true;
+            pyCall("promote_parking_to_task", targetIdOrIdx).then((res) => {
+              if (res === "ok") {
+                const curIdx = note.id ? parkingNotes.findIndex(n => n.id === note.id) : idx;
+                if (curIdx !== -1) parkingNotes.splice(curIdx, 1);
+                renderParkingList();
+                showToast("✓ Đã chuyển sang Checklist!");
+              } else {
+                promoteBtn.disabled = false;
+                showToast("⚠️ Không thể chuyển sang Checklist.");
+              }
+            }).catch(() => {
+              promoteBtn.disabled = false;
+              showToast("⚠️ Không thể chuyển sang Checklist.");
+            });
+          };
+        }
 
         const trash = document.createElement("button");
         trash.className = "btn-trash-parking";
@@ -7839,7 +8145,7 @@ body[data-fx="pixel"] .ambient-pill.active {
         row.appendChild(chk);
         row.appendChild(time);
         row.appendChild(text);
-        row.appendChild(promoteBtn);
+        if (promoteBtn) row.appendChild(promoteBtn);
         row.appendChild(trash);
         container.appendChild(row);
       });
@@ -8082,7 +8388,7 @@ body[data-fx="pixel"] .ambient-pill.active {
       const isDist = (item.category === "entertainment");
       const tagClass = item.category === "deep_work" ? "study" : (item.category === "online_study" ? "online_study" : "distraction");
       const tagLabel = item.category === "deep_work" ? "Học sâu" : (item.category === "online_study" ? "Học online" : "Xao nhãng");
-      const dotColor = isDist ? "var(--rose)" : (item.category === "online_study" ? "var(--cyan)" : "var(--emerald)");
+      const dotColor = isDist ? "var(--sem-distract)" : (item.category === "online_study" ? "var(--sem-online)" : "var(--sem-focus)");
 
       const safeName = escapeUpdateHtml(item.name);
       const safeTitle = item.title ? escapeUpdateHtml(item.title) : '';
@@ -8093,7 +8399,7 @@ body[data-fx="pixel"] .ambient-pill.active {
         <div class="app-info-line">
           <span class="app-name">
             <span style="width:6px; height:6px; border-radius:50%; background:${dotColor}; flex-shrink:0;"></span>
-            <strong style="white-space:nowrap; flex-shrink:0;">${safeName}</strong>
+            <strong style="white-space:nowrap; max-width:140px; overflow:hidden; text-overflow:ellipsis;" title="${safeName}">${safeName}</strong>
             ${safeTitle ? `<span style="font-size:10.5px; color:var(--text-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${safeTitle}">- ${safeTitle}</span>` : ''}
           </span>
           <div style="display:flex; align-items:center; gap:7px; flex-shrink:0;">
@@ -8156,7 +8462,7 @@ body[data-fx="pixel"] .ambient-pill.active {
         const row = document.createElement("div");
         row.className = "app-breakdown-row";
         const safeText = escapeUpdateHtml(g.text || "");
-        const dotColor = g.done ? "var(--emerald)" : "#38bdf8";
+        const dotColor = g.done ? "var(--sem-focus)" : "var(--sem-online)";
         row.innerHTML = `
           <div class="app-info-line">
             <span class="app-name" title="${safeText}">
@@ -8196,7 +8502,11 @@ body[data-fx="pixel"] .ambient-pill.active {
       document.getElementById("statDistractedTime").innerText = data.distracted_str || "0 giây";
 
       const score = data.purity_percent !== undefined ? data.purity_percent : 100;
-      document.getElementById("statPurityBadge").innerText = `${score}% Tập trung`;
+      const purityBadgeEl = document.getElementById("statPurityBadge");
+      if (purityBadgeEl) {
+        purityBadgeEl.innerText = `${score}% Tập trung`;
+        purityBadgeEl.style.color = score >= 90 ? "var(--sem-focus-light)" : (score >= 75 ? "var(--sem-warn-light)" : "var(--sem-distract-light)");
+      }
 
       const total = Math.max(1, (data.deep_work_seconds || 0) + (data.online_study_seconds || 0) + (data.distracted_seconds || 0));
       document.getElementById("progSegDeep").style.width = `${((data.deep_work_seconds || 0) / total) * 100}%`;
@@ -8255,11 +8565,19 @@ body[data-fx="pixel"] .ambient-pill.active {
         appendGroup("Xao nhãng", distItems, "distraction", 2, distTotal);
         appendGroup("Học tập & Làm việc", studyItems, "study", 3, studyTotal);
       } else if (breakdownFilter === "study") {
-        const studyTotal = studyItems.reduce((acc, x) => acc + (x.seconds || 0), 0);
-        appendGroup("Học tập & Làm việc", studyItems, "filtered", 5, studyTotal);
+        if (studyItems.length === 0) {
+          listEl.innerHTML = `<div style="text-align:center; padding:18px; color:var(--text-dim); font-size:11px;">Chưa có mục học tập nào.</div>`;
+        } else {
+          const studyTotal = studyItems.reduce((acc, x) => acc + (x.seconds || 0), 0);
+          appendGroup("Học tập & Làm việc", studyItems, "filtered", 5, studyTotal);
+        }
       } else {
-        const distTotal = distItems.reduce((acc, x) => acc + (x.seconds || 0), 0);
-        appendGroup("Xao nhãng", distItems, "filtered", 5, distTotal);
+        if (distItems.length === 0) {
+          listEl.innerHTML = `<div style="text-align:center; padding:18px; color:var(--text-dim); font-size:11px;">Không có mục xao nhãng nào.</div>`;
+        } else {
+          const distTotal = distItems.reduce((acc, x) => acc + (x.seconds || 0), 0);
+          appendGroup("Xao nhãng", distItems, "filtered", 5, distTotal);
+        }
       }
     }
 
@@ -8360,13 +8678,20 @@ body[data-fx="pixel"] .ambient-pill.active {
         }
         if (sub) sub.innerText = "Nghỉ mắt 20-20-20 • Bấm nhãn trên để bỏ qua";
       } else {
+        if (miniDot) miniDot.style.background = "";
         if (miniText) miniText.style.color = "";
+        if (miniFill) miniFill.style.background = "";
         if (miniRow) {
           miniRow.style.cursor = "";
           miniRow.title = "";
         }
         const badge = document.getElementById("dialPhaseBadge");
+        const dot = document.getElementById("dialPhaseDot");
+        if (dot) dot.style.background = "";
         if (badge) {
+          badge.style.color = "";
+          badge.style.background = "";
+          badge.style.borderColor = "";
           badge.style.cursor = "";
           badge.onclick = null;
         }
@@ -8445,11 +8770,14 @@ body[data-fx="pixel"] .ambient-pill.active {
       if (state === "FOCUS") {
         if (vinylEl) vinylEl.classList.add("spinning");
         if (tonearmEl) tonearmEl.classList.add("playing");
-        // Auto ambient sound whenever user selected a track
-        if (window.ambientSoundEnabled && window.lofiAudio && window.lofiAudio.currentSound && window.lofiAudio.currentSound !== 'none') {
+        // Auto ambient sound whenever user selected a track (and sound_enabled is on)
+        const soundAllowed = !currentAppConfig || currentAppConfig.sound_enabled !== false;
+        if (soundAllowed && window.ambientSoundEnabled && window.lofiAudio && window.lofiAudio.currentSound && window.lofiAudio.currentSound !== 'none') {
           if (!window.lofiAudio.isPlaying) {
             window.lofiAudio.play(window.lofiAudio.currentSound);
           }
+        } else if (!soundAllowed && window.lofiAudio && window.lofiAudio.isPlaying) {
+          window.lofiAudio.stopAll();
         }
       } else {
         if (vinylEl) vinylEl.classList.remove("spinning");
@@ -8474,18 +8802,37 @@ body[data-fx="pixel"] .ambient-pill.active {
 
       if (mode) {
         if (mode === "eyecare" || mode === "study") {
+          const prevAppMode = currentAppMode;
+          const wasMovie = (currentMode === "movie");
           currentAppMode = mode;
-        } else {
-          currentMode = mode;
+          currentMode = "focus";
+          document.body.classList.remove("movie-mode-active");
+          if (prevAppMode !== mode) {
+            switchAppMode(mode, true, true);
+          } else if (wasMovie) {
+            updateHeroActiveTarget();
+          }
+        } else if (mode === "movie") {
+          currentMode = "movie";
+          document.body.classList.add("movie-mode-active");
         }
       }
 
-      const isEyeCare = (currentAppMode === "eyecare");
-      const isMovie = (currentMode === "movie" && !isEyeCare);
+      const isMovie = (mode === "movie") || (currentMode === "movie" && mode !== "study" && mode !== "eyecare");
+      const isEyeCare = !isMovie && (currentAppMode === "eyecare");
       const totalMin = Math.round(total / 60);
+      const ecF = (currentAppConfig && currentAppConfig.eyecare_focus_minutes) || totalMin || 50;
+      const ecB = (currentAppConfig && currentAppConfig.eyecare_break_minutes) || (ecF >= 50 ? 10 : 5);
       const targetSuffix = target > 0 ? `/${target}` : "";
 
-      const cycleStr = isEyeCare ? `${totalMin}' · Nghỉ mắt 50/10` : (isMovie ? `${totalMin}' · Giải lao` : `${totalMin}' · Ca ${session}${targetSuffix}`);
+      const vinylBadge = document.getElementById("vinylPhaseBadge");
+      if (vinylBadge) {
+        if (isMovie) vinylBadge.textContent = "GIẢI LAO TỰ DO";
+        else if (isEyeCare) vinylBadge.textContent = "BẢO VỆ MẮT";
+        else vinylBadge.textContent = "CHILL STUDY";
+      }
+
+      const cycleStr = isEyeCare ? `${totalMin}' · Nghỉ mắt ${ecF}/${ecB}` : (isMovie ? `${totalMin}' · Giải lao` : `${totalMin}' · Ca ${session}${targetSuffix}`);
       document.getElementById("headerCycleInfo").innerText = cycleStr;
 
       if (state === "FOCUS") {
@@ -8500,7 +8847,7 @@ body[data-fx="pixel"] .ambient-pill.active {
           badge.style.background = "rgba(6, 182, 212, 0.12)";
           badge.style.borderColor = "rgba(6, 182, 212, 0.3)";
           dot.style.background = "#38bdf8";
-          sub.innerText = "Chu kỳ 50 phút • Phím Space để tạm dừng";
+          sub.innerText = `Chu kỳ ${totalMin} phút • Phím Space để tạm dừng`;
         } else if (isMovie) {
           label.innerText = `Ca Xem Phim · ${totalMin} phút`;
           arc.style.stroke = "url(#movieGradient)";
@@ -8512,10 +8859,10 @@ body[data-fx="pixel"] .ambient-pill.active {
         } else {
           label.innerText = `Ca ${session} · Tập trung sâu`;
           arc.style.stroke = "url(#dialGradient)";
-          badge.style.color = "var(--emerald-light)";
+          badge.style.color = "var(--sem-focus-light)";
           badge.style.background = "rgba(16, 185, 129, 0.09)";
           badge.style.borderColor = "rgba(16, 185, 129, 0.25)";
-          dot.style.background = "var(--emerald)";
+          dot.style.background = "var(--sem-focus)";
           sub.innerText = "Phím Space để tạm dừng";
         }
 
@@ -8535,13 +8882,13 @@ body[data-fx="pixel"] .ambient-pill.active {
 
         label.innerText = isEyeCare ? `Giờ nghỉ mắt 20-20-20` : `Giờ nghỉ ngơi & hồi phục`;
         arc.style.stroke = "url(#breakGradient)";
-        badge.style.color = isEyeCare ? "var(--emerald-light)" : "var(--amber)";
+        badge.style.color = isEyeCare ? "var(--sem-focus-light)" : "var(--sem-warn)";
         badge.style.background = isEyeCare ? "rgba(16, 185, 129, 0.12)" : "rgba(245, 158, 11, 0.09)";
         badge.style.borderColor = isEyeCare ? "rgba(16, 185, 129, 0.3)" : "rgba(245, 158, 11, 0.25)";
-        dot.style.background = isEyeCare ? "var(--emerald)" : "var(--amber)";
+        dot.style.background = isEyeCare ? "var(--sem-focus)" : "var(--sem-warn)";
         sub.innerText = "Rời mắt khỏi màn hình máy tính, nhìn xa 6 mét";
 
-        mainBtnText.innerText = isEyeCare ? "Xong nghỉ mắt, tiếp tục dùng máy" : "Vào ca tiếp theo";
+        mainBtnText.innerText = isEyeCare ? "Xong nghỉ mắt" : "Vào ca tiếp theo";
         mainBtn.className = "btn-hero-primary";
         if (mainActionIcon) mainActionIcon.innerHTML = `<polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>`;
         mainBtn.onclick = () => pyCall("start_next_session_early");
@@ -8556,10 +8903,10 @@ body[data-fx="pixel"] .ambient-pill.active {
         const skipBtn = document.getElementById("btnSkipAction");
 
         label.innerText = `Đang tạm dừng`;
-        badge.style.color = "#f59e0b";
+        badge.style.color = "var(--sem-warn)";
         badge.style.background = "rgba(245, 158, 11, 0.09)";
         badge.style.borderColor = "rgba(245, 158, 11, 0.25)";
-        dot.style.background = "#f59e0b";
+        dot.style.background = "var(--sem-warn)";
         sub.innerText = "Phím Space để tiếp tục";
 
         mainBtnText.innerText = "Tiếp tục";
@@ -8575,15 +8922,15 @@ body[data-fx="pixel"] .ambient-pill.active {
         const resetBtn = document.getElementById("btnResetAction");
         const skipBtn = document.getElementById("btnSkipAction");
 
-        label.innerText = isEyeCare ? `Chu kỳ 50/10 Sẵn sàng` : (isMovie ? `Sẵn sàng xem phim` : `Sẵn sàng học`);
+        label.innerText = isEyeCare ? `Chu kỳ ${ecF}/${ecB} Sẵn sàng` : (isMovie ? `Sẵn sàng xem phim` : `Sẵn sàng học`);
         arc.style.stroke = isEyeCare ? "url(#dialGradient)" : (isMovie ? "url(#movieGradient)" : "url(#dialGradient)");
         badge.style.color = isEyeCare ? "#38bdf8" : (isMovie ? "#fbbf24" : "var(--text-secondary)");
         badge.style.background = "var(--bg-subtle)";
         badge.style.borderColor = "var(--border)";
-        dot.style.background = isEyeCare ? "#38bdf8" : (isMovie ? "#fbbf24" : "var(--emerald)");
+        dot.style.background = isEyeCare ? "#38bdf8" : (isMovie ? "#fbbf24" : "var(--sem-focus)");
         sub.innerText = "Phím Space để bắt đầu";
 
-        mainBtnText.innerText = isEyeCare ? "Bắt đầu chu kỳ 50/10" : (isMovie ? "Bắt đầu xem phim" : "Bắt đầu ca học");
+        mainBtnText.innerText = isEyeCare ? `Bắt đầu chu kỳ ${ecF}/${ecB}` : (isMovie ? "Bắt đầu xem phim" : "Bắt đầu ca học");
         mainBtn.className = isMovie ? "btn-hero-primary movie-theme" : "btn-hero-primary";
         if (mainActionIcon) mainActionIcon.innerHTML = `<polygon points="5 3 19 12 5 21 5 3"/>`;
         mainBtn.onclick = () => pyCall("start_timer");
@@ -8622,7 +8969,7 @@ body[data-fx="pixel"] .ambient-pill.active {
             if (miniText) miniText.innerText = `Xem phim · Ca ${session}`;
             if (miniFill) miniFill.style.background = "linear-gradient(90deg, #f59e0b, #fbbf24)";
           } else {
-            if (miniDot) miniDot.style.background = "var(--emerald)";
+            if (miniDot) miniDot.style.background = "var(--sem-focus)";
             if (miniText) miniText.innerText = `Tập trung · Ca ${session}`;
             if (miniFill) miniFill.style.background = "linear-gradient(90deg, #10b981, #06b6d4)";
           }
@@ -8630,22 +8977,22 @@ body[data-fx="pixel"] .ambient-pill.active {
             miniPlayIcon.innerHTML = `<rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/>`;
           }
         } else if (state === "BREAK") {
-          if (miniDot) miniDot.style.background = isEyeCare ? "#10b981" : "var(--cyan)";
+          if (miniDot) miniDot.style.background = isEyeCare ? "var(--sem-focus)" : "var(--sem-online)";
           if (miniText) miniText.innerText = isEyeCare ? `Nghỉ mắt · ${mins}:${secs}` : `Nghỉ ngơi · Ca ${session}`;
           if (miniFill) miniFill.style.background = "linear-gradient(90deg, #10b981, #34d399)";
           if (miniPlayIcon) {
             miniPlayIcon.innerHTML = `<polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/>`;
           }
         } else if (state === "PAUSED") {
-          if (miniDot) miniDot.style.background = "#f59e0b";
+          if (miniDot) miniDot.style.background = "var(--sem-warn)";
           if (miniText) miniText.innerText = window.idlePausedFlag ? `Tạm nghỉ · Rời máy` : `Tạm dừng · Ca ${session}`;
-          if (miniFill) miniFill.style.background = "#f59e0b";
+          if (miniFill) miniFill.style.background = "var(--sem-warn)";
           if (miniPlayIcon) {
             miniPlayIcon.innerHTML = `<polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/>`;
           }
         } else { // IDLE
-          if (miniDot) miniDot.style.background = isEyeCare ? "#38bdf8" : (isMovie ? "#fbbf24" : "var(--emerald)");
-          if (miniText) miniText.innerText = isEyeCare ? `Chu kỳ 50/10` : (isMovie ? `Sẵn sàng xem phim` : `Sẵn sàng · Ca ${session}`);
+          if (miniDot) miniDot.style.background = isEyeCare ? "#38bdf8" : (isMovie ? "#fbbf24" : "var(--sem-focus)");
+          if (miniText) miniText.innerText = isEyeCare ? `Chu kỳ ${ecF}/${ecB}` : (isMovie ? `Sẵn sàng xem phim` : `Sẵn sàng · Ca ${session}`);
           if (miniFill) {
             miniFill.style.width = "0%";
             miniFill.style.background = "rgba(255, 255, 255, 0.15)";
@@ -8657,16 +9004,13 @@ body[data-fx="pixel"] .ambient-pill.active {
       }
 
       if (stats) {
-        const footerRightTxt = (typeof currentTab !== "undefined" && currentTab === "analytics")
-          ? `<span style="color:#94a3b8;">Đang mở báo cáo Web/App</span>`
-          : `<span style="text-decoration:underline; color:#38bdf8;">[Xem chi tiết Web/App]</span>`;
-        document.getElementById("footerStatsLabel").innerHTML =
-          `Hôm nay: ${stats.completed || 0} ca (${stats.minutes || 0} phút) • ${footerRightTxt}`;
+        updateFooterStatsUI();
       }
 
       if (state !== "FOCUS") {
         const pbw = document.getElementById("preBreakWarningToast");
         if (pbw) pbw.remove();
+        hideMiniHudAlert();
       }
 
       if (state !== "FOCUS" && eyeMicroBreakRemaining > 0) {
@@ -8720,6 +9064,26 @@ body[data-fx="pixel"] .ambient-pill.active {
       cancelEmergencyUnlock();
     }
 
+    let emergencyUnlockKeyActive = false;
+    function handleEmergencyKeyDown(e) {
+      if (e.code === "Space" || e.code === "Enter") {
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.repeat || emergencyUnlockKeyActive) return;
+        emergencyUnlockKeyActive = true;
+        startEmergencyUnlock();
+      }
+    }
+
+    function handleEmergencyKeyUp(e) {
+      if (e.code === "Space" || e.code === "Enter") {
+        e.preventDefault();
+        e.stopPropagation();
+        emergencyUnlockKeyActive = false;
+        cancelEmergencyUnlock();
+      }
+    }
+
     function startEmergencyUnlock() {
       emergencyStartTime = Date.now();
       const fill = document.getElementById("unlockProgressFill");
@@ -8744,6 +9108,7 @@ body[data-fx="pixel"] .ambient-pill.active {
     }
 
     function cancelEmergencyUnlock() {
+      emergencyUnlockKeyActive = false;
       clearInterval(emergencyUnlockTimer);
       const fill = document.getElementById("unlockProgressFill");
       const text = document.getElementById("unlockBtnText");
@@ -8825,8 +9190,10 @@ body[data-fx="pixel"] .ambient-pill.active {
       const badgeEl = document.getElementById("restModeBadge");
       const titleEl = document.getElementById("restTitleText");
       const subEl = document.getElementById("restSubtitleTip");
+      const earlyBtnText = document.getElementById("btnEarlyFinishBreakText");
 
       if (isEyeCare) {
+        if (earlyBtnText) earlyBtnText.innerText = "Xong nghỉ mắt";
         if (badgeEl) {
           badgeEl.innerHTML = `
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -8836,6 +9203,7 @@ body[data-fx="pixel"] .ambient-pill.active {
         if (titleEl) titleEl.innerText = "Thư Giãn Mắt & Thả Lỏng Cơ Thể";
         if (subEl) subEl.innerText = "Đã hoàn thành thời gian làm việc. Hãy phóng tầm mắt ra xa và để đôi mắt được nghỉ ngơi nhé.";
       } else {
+        if (earlyBtnText) earlyBtnText.innerText = "Vào ca tiếp theo";
         if (badgeEl) {
           badgeEl.innerHTML = `
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/></svg>
@@ -8873,19 +9241,31 @@ body[data-fx="pixel"] .ambient-pill.active {
         pyCall("restore_full_window");
       }
       isSubmittingReflection = false;
+      selectRating("smooth");
+      const trapInp = document.getElementById("reflectionTrapText");
+      if (trapInp) trapInp.value = "";
       const submitBtn = document.getElementById("btnSubmitReflection");
       if (submitBtn) submitBtn.disabled = false;
       cachedPurityData = purityData;
       if (purityData) {
         const pct = purityData.purity_percent !== undefined ? purityData.purity_percent : 100;
+        const cardEl = document.getElementById("reflectionPurityCard");
         const pctEl = document.getElementById("reflectionPurityPct");
         const titleEl = document.getElementById("reflectionPurityTitle");
         const metaEl = document.getElementById("reflectionPurityMeta");
         if (pctEl) pctEl.innerText = `${pct}%`;
-        if (titleEl) {
-          if (pct >= 90) { titleEl.innerText = "Tập trung xuất sắc"; titleEl.style.color = "#34d399"; }
-          else if (pct >= 75) { titleEl.innerText = "Khá tốt, cần giữ vững"; titleEl.style.color = "#fbbf24"; }
-          else { titleEl.innerText = "Bị gián đoạn, cần nỗ lực hơn"; titleEl.style.color = "#f87171"; }
+        if (pct >= 90) {
+          if (cardEl) { cardEl.style.background = "rgba(16,185,129,0.08)"; cardEl.style.borderColor = "rgba(16,185,129,0.22)"; }
+          if (pctEl) pctEl.style.color = "var(--sem-focus-light)";
+          if (titleEl) { titleEl.innerText = "Tập trung xuất sắc"; titleEl.style.color = "var(--sem-focus-light)"; }
+        } else if (pct >= 75) {
+          if (cardEl) { cardEl.style.background = "rgba(245,158,11,0.08)"; cardEl.style.borderColor = "rgba(245,158,11,0.28)"; }
+          if (pctEl) pctEl.style.color = "var(--sem-warn-light)";
+          if (titleEl) { titleEl.innerText = "Khá tốt, cần giữ vững"; titleEl.style.color = "var(--sem-warn-light)"; }
+        } else {
+          if (cardEl) { cardEl.style.background = "rgba(244,63,94,0.1)"; cardEl.style.borderColor = "rgba(244,63,94,0.32)"; }
+          if (pctEl) pctEl.style.color = "var(--sem-distract-light)";
+          if (titleEl) { titleEl.innerText = "Bị gián đoạn, cần nỗ lực hơn"; titleEl.style.color = "var(--sem-distract-light)"; }
         }
         if (metaEl) {
           const pureTime = purityData.pure_str || purityData.productive_str || purityData.deep_work_str || (purityData.deep_work_seconds ? Math.round(purityData.deep_work_seconds / 60) + " phút" : "0 phút");
@@ -8940,7 +9320,7 @@ body[data-fx="pixel"] .ambient-pill.active {
     let eyeCareCountdownTimer = null;
     let eyeCareCountdownSec = 15;
 
-    window.showEyeCareFinishedModal = function(purityData) {
+    window.showEyeCareFinishedModal = function(info) {
       window.closeAllTransitionModals();
       if (document.body.classList.contains("mini-mode")) {
         document.body.classList.remove("mini-mode");
@@ -8954,10 +9334,27 @@ body[data-fx="pixel"] .ambient-pill.active {
       const modal = document.getElementById("eyeCareFinishedModal");
       if (modal) {
         modal.classList.add("active");
-        const usedMins = Math.round(totalTargetSeconds / 60) || 50;
+        let usedMins = Math.round(totalTargetSeconds / 60) || (currentAppConfig && currentAppConfig.eyecare_focus_minutes) || 50;
+        let breakMins = (currentAppConfig && currentAppConfig.eyecare_break_minutes) || (usedMins >= 50 ? 10 : 5);
+        if (typeof info === "number" && !Number.isNaN(info)) {
+          usedMins = Math.max(1, Math.round(info));
+        } else if (info && typeof info === "object") {
+          if (info.actual_minutes !== undefined && !Number.isNaN(Number(info.actual_minutes))) {
+            usedMins = Math.max(1, Math.round(Number(info.actual_minutes)));
+          } else if (info.minutes !== undefined && !Number.isNaN(Number(info.minutes))) {
+            usedMins = Math.max(1, Math.round(Number(info.minutes)));
+          }
+          if (info.break_minutes !== undefined && !Number.isNaN(Number(info.break_minutes))) {
+            breakMins = Math.max(1, Math.round(Number(info.break_minutes)));
+          }
+        }
         const titleEl = document.getElementById("eyeCareFinishedTitle");
         if (titleEl) {
           titleEl.innerText = `ĐÃ HẾT ${usedMins} PHÚT DÙNG MÁY TÍNH!`;
+        }
+        const descEl = document.getElementById("eyeCareFinishedDesc");
+        if (descEl) {
+          descEl.innerText = `Đã đến giờ nghỉ ngơi ${breakMins} phút. Hãy rời mắt khỏi màn hình để bảo vệ thị lực và nạp lại năng lượng cho não bộ.`;
         }
 
         // Detect active enforcement mode to set precise warning
@@ -9141,8 +9538,10 @@ body[data-fx="pixel"] .ambient-pill.active {
       }
       syncDurationPillsUI(focusMin, breakMin, silent ? (currentAppMode || "study") : "study");
       if (!silent) {
+        currentMode = "focus";
+        document.body.classList.remove("movie-mode-active");
         if (currentAppMode === "eyecare") {
-          switchAppMode("study", false);
+          switchAppMode("study", false, true);
         }
         pyCall("apply_preset", focusMin, breakMin);
       }
@@ -9180,11 +9579,47 @@ body[data-fx="pixel"] .ambient-pill.active {
       if (!silent) pyCall("set_barrier_grace_seconds", sec);
     }
 
+    function syncFrictionDependenciesUI(enabled) {
+      const isEnabled = (enabled !== false);
+      ["row-barrier_grace_seconds", "row-barrier_auto_focus"].forEach(id => {
+        const row = document.getElementById(id);
+        if (row) row.classList.toggle("is-disabled", !isEnabled);
+      });
+    }
+
+    function syncCloseBtnTooltip(minimizeToTray) {
+      const tip = minimizeToTray ? "Thu xuống khay hệ thống (System Tray)" : "Đóng ứng dụng";
+      const btn1 = document.getElementById("btnCloseApp");
+      const btn2 = document.getElementById("miniCloseBtn");
+      if (btn1) btn1.title = tip;
+      if (btn2) btn2.title = tip;
+    }
+
+    function syncSoundEnabledUI(enabled) {
+      const isEnabled = (enabled !== false);
+      const volRow = document.getElementById("row-sound_volume");
+      const volRange = document.getElementById("soundVolRange");
+      const ambientBar = document.getElementById("lofiAmbientBar");
+      const ambientSlider = document.getElementById("ambientVolSlider");
+      if (volRow) volRow.style.opacity = isEnabled ? "1" : "0.5";
+      if (volRange) volRange.disabled = !isEnabled;
+      if (ambientBar) ambientBar.style.opacity = isEnabled ? "1" : "0.45";
+      if (ambientSlider) ambientSlider.disabled = !isEnabled;
+      if (!isEnabled && window.lofiAudio && window.lofiAudio.isPlaying) {
+        window.lofiAudio.stopAll();
+      }
+      if (isEnabled && appState === "FOCUS" && window.ambientSoundEnabled && window.lofiAudio && window.lofiAudio.currentSound && window.lofiAudio.currentSound !== "none") {
+        window.lofiAudio.play(window.lofiAudio.currentSound);
+      }
+    }
+
     function setEnforcement(mode, silent = false) {
       if (!silent) pyCall("set_enforcement_mode", mode);
       document.getElementById("enf_overlay").checked = (mode === "overlay");
       document.getElementById("enf_turnoff").checked = (mode === "turnoff" || mode === "screen_off");
       document.getElementById("enf_lock").checked = (mode === "lock");
+      const lockNote = document.getElementById("hardcoreLockNote");
+      if (lockNote) lockNote.style.display = (mode === "lock") ? "block" : "none";
       if (currentAppConfig) currentAppConfig.enforcement_mode = mode;
     }
 
@@ -9195,7 +9630,23 @@ body[data-fx="pixel"] .ambient-pill.active {
       const newState = !isCurrentlyOn;
       toggle.classList.toggle("on", newState);
       if (currentAppConfig) currentAppConfig[key] = newState;
-      pyCall("toggle_feature_config", key, newState);
+
+      if (key === "sound_enabled") syncSoundEnabledUI(newState);
+      if (key === "friction_barrier_enabled") syncFrictionDependenciesUI(newState);
+      if (key === "minimize_to_tray") syncCloseBtnTooltip(newState);
+
+      Promise.resolve(pyCall("toggle_feature_config", key, newState)).then(res => {
+        if (key === "start_with_windows" && res === "failed") {
+          toggle.classList.toggle("on", isCurrentlyOn);
+          if (currentAppConfig) currentAppConfig[key] = isCurrentlyOn;
+          showToast("⚠️ Không thể cập nhật khởi động cùng Windows (lỗi quyền Registry).");
+        }
+      }).catch(() => {
+        if (key === "start_with_windows") {
+          toggle.classList.toggle("on", isCurrentlyOn);
+          if (currentAppConfig) currentAppConfig[key] = isCurrentlyOn;
+        }
+      });
     }
 
     function saveCustomStudyKeywords() {
@@ -9240,8 +9691,15 @@ body[data-fx="pixel"] .ambient-pill.active {
     }
 
     function testSoundAlert() {
-      pyCall("test_sound");
-      showToast("Đang phát thử chuông thông báo...");
+      Promise.resolve(pyCall("test_sound")).then(res => {
+        if (res === "muted" || (currentAppConfig && currentAppConfig.sound_enabled === false)) {
+          showToast("🔇 Âm thanh ứng dụng đang tắt trong Cài đặt");
+        } else {
+          showToast("🔔 Đang phát thử chuông thông báo...");
+        }
+      }).catch(() => {
+        showToast("⚠️ Không thể phát thử chuông thông báo.");
+      });
     }
 
     let customGoalPresets = [];
@@ -9548,6 +10006,10 @@ body[data-fx="pixel"] .ambient-pill.active {
           }
         });
 
+        syncSoundEnabledUI(config.sound_enabled !== false);
+        syncFrictionDependenciesUI(config.friction_barrier_enabled !== false);
+        syncCloseBtnTooltip(config.minimize_to_tray !== false);
+
         customGoalPresets = Array.isArray(config.custom_goal_presets) ? config.custom_goal_presets : [];
 
         const kwInp = document.getElementById("customStudyKeywordsInput");
@@ -9609,6 +10071,10 @@ body[data-fx="pixel"] .ambient-pill.active {
     }
 
     play(soundType) {
+      if (currentAppConfig && currentAppConfig.sound_enabled === false) {
+        this.stopAll();
+        return;
+      }
       this.init();
       if (!this.ctx) return;
       this.stopAll();
@@ -11218,6 +11684,9 @@ body[data-fx="pixel"] .ambient-pill.active {
     }
     window.lofiAudio.play(type);
     persistLofiSettings(type, volPct);
+    if (currentAppConfig && currentAppConfig.sound_enabled === false) {
+      showToast("🔇 Âm thanh ứng dụng đang tắt trong Cài đặt");
+    }
   }
 
   function toggleAmbientMute() {
@@ -11237,7 +11706,9 @@ body[data-fx="pixel"] .ambient-pill.active {
       document.querySelectorAll('.ambient-chip:not(.mute)').forEach(b => b.classList.remove('active'));
       const chip = document.getElementById('chip-' + window.lofiAudio.currentSound);
       if (chip) chip.classList.add('active');
-      if (appState === "FOCUS") {
+      if (currentAppConfig && currentAppConfig.sound_enabled === false) {
+        showToast("🔇 Âm thanh ứng dụng đang tắt trong Cài đặt");
+      } else if (appState === "FOCUS") {
         window.lofiAudio.play(window.lofiAudio.currentSound);
       }
       persistLofiSettings(window.lofiAudio.currentSound, volPct);
@@ -12839,6 +13310,19 @@ start() {
       particleColor2: 'rgba(253, 224, 71, '
     },
     // 3. Sakura Breeze Curated Palette (Hoa Anh Đào)
+    '#818cf8': {
+      accent: '#818cf8',
+      light: '#c7d2fe',
+      dark: '#4f46e5',
+      glow: 'rgba(129, 140, 248, 0.45)',
+      subtle: 'rgba(129, 140, 248, 0.14)',
+      contrast: '#0f1029',
+      label1: '#e0e7ff',
+      labelBorder: '#f472b6',
+      labelText: '#1e1b4b',
+      particleColor1: 'rgba(244, 114, 182, ',
+      particleColor2: 'rgba(129, 140, 248, '
+    },
     '#f472b6': {
       accent: '#f472b6',
       light: '#fbcfe8',
@@ -13052,7 +13536,8 @@ start() {
 
     // Audio behavior
     if (['lofi', 'pixel', 'nordic'].includes(themeName)) {
-      if (appState === "FOCUS" && window.ambientSoundEnabled && window.lofiAudio && window.lofiAudio.currentSound && window.lofiAudio.currentSound !== 'none') {
+      const soundAllowed = !currentAppConfig || currentAppConfig.sound_enabled !== false;
+      if (soundAllowed && appState === "FOCUS" && window.ambientSoundEnabled && window.lofiAudio && window.lofiAudio.currentSound && window.lofiAudio.currentSound !== 'none') {
         window.lofiAudio.play(window.lofiAudio.currentSound);
       }
     }
@@ -13083,12 +13568,6 @@ start() {
     root.style.setProperty('--vinyl-label-2', cfg.accent);
     root.style.setProperty('--vinyl-label-border', cfg.labelBorder);
     root.style.setProperty('--vinyl-label-text', cfg.labelText);
-
-    // Also sync existing variables
-    root.style.setProperty('--emerald', cfg.accent);
-    root.style.setProperty('--emerald-light', cfg.light);
-    root.style.setProperty('--emerald-dark', cfg.dark);
-    root.style.setProperty('--emerald-glow', cfg.glow);
 
     localStorage.setItem('focus_accent_hex', colorHex);
 
@@ -13500,7 +13979,7 @@ start() {
       } else {
         const curVer = escapeUpdateHtml(res.current_version || appVersion);
         if (setDesc) {
-          setDesc.innerHTML = `Tuyệt vời! Bạn đang sử dụng phiên bản mới nhất (${curVer}). <a href="javascript:void(0)" onclick="openUpdateModal(true)" style="color:var(--accent-primary); text-decoration:underline; margin-left:6px; font-weight:600;">Cài lại bản này</a>`;
+          setDesc.innerHTML = `Tuyệt vời! Bạn đang sử dụng phiên bản mới nhất (${curVer}). <a href="javascript:void(0)" onclick="openUpdateModal(true)" style="color:var(--accent); text-decoration:underline; margin-left:6px; font-weight:600;">Cài lại bản này</a>`;
         }
         showToast(`🎉 Bạn đang dùng phiên bản mới nhất (${res.current_version || appVersion})!`);
       }

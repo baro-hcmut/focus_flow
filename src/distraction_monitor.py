@@ -579,84 +579,207 @@ class DistractionMonitor:
             self.allow_youtube_fb_study = bool(enabled)
 
     @staticmethod
-    def _reclassify_store(store, app_key: str, new_category: str) -> bool:
-        if app_key not in store:
-            return False
+    def _dual_platform_info(app_key: str, new_category: str):
         dual_prefixes = ("youtube", "facebook", "reddit", "twitter", "x")
         base_plat = None
         for p in dual_prefixes:
             if app_key in (f"{p}_study", f"{p}_ent"):
                 base_plat = p
                 break
+        if base_plat is None:
+            return None
+        target_is_study = new_category in ("online_study", "deep_work")
+        target_key = f"{base_plat}_study" if target_is_study else f"{base_plat}_ent"
+        plat_label = (
+            "YouTube" if base_plat == "youtube"
+            else ("Facebook" if base_plat == "facebook"
+                  else base_plat.upper() if base_plat == "x" else base_plat.capitalize())
+        )
+        target_name = f"{plat_label} • {'Học tập' if target_is_study else 'Giải trí'}"
+        target_cat = "online_study" if target_is_study else "entertainment"
+        return base_plat, target_key, target_name, target_cat
 
-        if base_plat is not None:
-            target_is_study = new_category in ("online_study", "deep_work")
-            target_key = f"{base_plat}_study" if target_is_study else f"{base_plat}_ent"
+    @classmethod
+    def _reclassify_store(cls, store, app_key: str, new_category: str) -> bool:
+        if app_key not in store:
+            return False
+        dual = cls._dual_platform_info(app_key, new_category)
+        if dual is not None:
+            _base_plat, target_key, target_name, target_cat = dual
             if target_key == app_key:
                 store[app_key]["category"] = new_category
                 return True
-            plat_label = (
-                "YouTube" if base_plat == "youtube"
-                else ("Facebook" if base_plat == "facebook"
-                      else base_plat.upper() if base_plat == "x" else base_plat.capitalize())
-            )
-            target_name = f"{plat_label} • {'Học tập' if target_is_study else 'Giải trí'}"
             old_entry = store.pop(app_key)
             if target_key not in store:
                 old_entry["key"] = target_key
                 old_entry["name"] = target_name
-                old_entry["category"] = "online_study" if target_is_study else "entertainment"
+                old_entry["category"] = target_cat
                 old_entry["manual"] = None
                 store[target_key] = old_entry
             else:
                 store[target_key]["seconds"] = store[target_key].get("seconds", 0) + old_entry.get("seconds", 0)
+                if not store[target_key].get("last_title") and old_entry.get("last_title"):
+                    store[target_key]["last_title"] = old_entry.get("last_title", "")
             return True
 
         store[app_key]["category"] = new_category
         store[app_key]["manual"] = new_category
         return True
 
+    @classmethod
+    def _transfer_dual_store_seconds(cls, store, app_key: str, new_category: str, moved_seconds: int) -> bool:
+        """Transfers moved_seconds of a dual-platform key in store without merging unrelated sessions."""
+        if app_key not in store or moved_seconds <= 0:
+            return False
+        dual = cls._dual_platform_info(app_key, new_category)
+        if dual is None:
+            return False
+        _base_plat, target_key, target_name, target_cat = dual
+        if target_key == app_key:
+            store[app_key]["category"] = new_category
+            return True
+
+        cur_sec = int(store[app_key].get("seconds", 0) or 0)
+        if cur_sec <= moved_seconds:
+            return cls._reclassify_store(store, app_key, new_category)
+
+        store[app_key]["seconds"] = cur_sec - moved_seconds
+        if target_key not in store:
+            store[target_key] = {
+                "key": target_key,
+                "name": target_name,
+                "category": target_cat,
+                "seconds": moved_seconds,
+                "last_title": store[app_key].get("last_title", ""),
+                "manual": None,
+            }
+        else:
+            store[target_key]["seconds"] = int(store[target_key].get("seconds", 0) or 0) + moved_seconds
+        return True
+
+    def _reclassify_session_breakdown(self, sess: dict, app_key: str, new_category: str):
+        """Reclassifies app_key inside a single archived session dict and recalculates totals."""
+        breakdown = sess.get("breakdown")
+        if not isinstance(breakdown, list):
+            return False, 0
+
+        dual = self._dual_platform_info(app_key, new_category)
+        changed = False
+        moved_sec = 0
+
+        if dual is not None:
+            _base_plat, target_key, target_name, target_cat = dual
+            src_idx = next((i for i, it in enumerate(breakdown) if it.get("key") == app_key), None)
+            if src_idx is not None:
+                src_item = breakdown[src_idx]
+                moved_sec = int(src_item.get("seconds", 0) or 0)
+                if target_key == app_key:
+                    src_item["category"] = new_category
+                else:
+                    dst_item = next((it for it in breakdown if it.get("key") == target_key), None)
+                    if dst_item is not None:
+                        new_sec = int(dst_item.get("seconds", 0) or 0) + moved_sec
+                        dst_item["seconds"] = new_sec
+                        m, s = new_sec // 60, new_sec % 60
+                        dst_item["time_str"] = f"{m}p {s}s" if m > 0 else f"{s}s"
+                        breakdown.pop(src_idx)
+                    else:
+                        src_item["key"] = target_key
+                        src_item["name"] = target_name
+                        src_item["category"] = target_cat
+                changed = True
+        else:
+            for item in breakdown:
+                if item.get("key") == app_key:
+                    item["category"] = new_category
+                    moved_sec += int(item.get("seconds", 0) or 0)
+                    changed = True
+
+        if not changed:
+            return False, 0
+
+        deep_s = 0
+        online_s = 0
+        dist_s = 0
+        for item in breakdown:
+            sec = int(item.get("seconds", 0) or 0)
+            cat = item.get("category")
+            if cat == "deep_work":
+                deep_s += sec
+            elif cat == "online_study":
+                online_s += sec
+            else:
+                dist_s += sec
+
+        total_recorded = deep_s + online_s + dist_s
+        total_s = max(1, total_recorded)
+        prod_s = deep_s + online_s
+        for item in breakdown:
+            item["percent"] = min(100, max(0, int((int(item.get("seconds", 0) or 0) / total_s) * 100)))
+        breakdown.sort(key=lambda x: int(x.get("seconds", 0) or 0), reverse=True)
+
+        sess["deep_work_seconds"] = deep_s
+        sess["online_study_seconds"] = online_s
+        sess["distracted_seconds"] = dist_s
+        sess["deep_work_str"] = self._fmt_time(deep_s)
+        sess["online_study_str"] = self._fmt_time(online_s)
+        sess["distracted_str"] = self._fmt_time(dist_s)
+        sess["total_tracked_seconds"] = max(int(sess.get("total_tracked_seconds", 0) or 0), total_recorded)
+        sess["total_tracked_str"] = self._fmt_time(sess["total_tracked_seconds"])
+        sess["purity_percent"] = (
+            max(0, min(100, int((prod_s / total_s) * 100)))
+            if total_recorded > 0 else 100
+        )
+        return True, moved_sec
+
     def reclassify_item(self, app_key: str, new_category: str, scope: str = "daily", session_num=None):
-        """Changes an app's category in daily, current session, or a specific completed session."""
+        """Changes an app's category and keeps daily, current session, and archived sessions in sync."""
         updated = False
+        dual = self._dual_platform_info(app_key, new_category)
         with self._data_lock:
             if scope in ("daily", "current"):
                 for store in (self.usage_records, self.session_records):
                     if self._reclassify_store(store, app_key, new_category):
                         updated = True
-            if scope == "session" and session_num is not None:
                 for sess in self.completed_sessions_today:
-                    if sess.get("session") == int(session_num):
-                        deep_s = 0
-                        online_s = 0
-                        dist_s = 0
-                        for item in sess.get("breakdown", []):
-                            if item.get("key") == app_key:
-                                item["category"] = new_category
-                                updated = True
-                            sec = item.get("seconds", 0)
-                            if item.get("category") == "deep_work":
-                                deep_s += sec
-                            elif item.get("category") == "online_study":
-                                online_s += sec
-                            else:
-                                dist_s += sec
-                        if updated:
-                            total_s = max(1, deep_s + online_s + dist_s)
-                            prod_s = deep_s + online_s
-                            for item in sess.get("breakdown", []):
-                                item["percent"] = min(100, max(0, int((item.get("seconds", 0) / total_s) * 100)))
-                            sess["deep_work_seconds"] = deep_s
-                            sess["online_study_seconds"] = online_s
-                            sess["distracted_seconds"] = dist_s
-                            sess["deep_work_str"] = self._fmt_time(deep_s)
-                            sess["online_study_str"] = self._fmt_time(online_s)
-                            sess["distracted_str"] = self._fmt_time(dist_s)
-                            sess["purity_percent"] = (
-                                max(0, min(100, int((prod_s / total_s) * 100)))
-                                if (deep_s + online_s + dist_s) > 0 else 100
+                    sess_changed, _ = self._reclassify_session_breakdown(sess, app_key, new_category)
+                    if sess_changed:
+                        updated = True
+            elif scope == "session" and session_num is not None:
+                try:
+                    target_sess_num = int(session_num)
+                except (TypeError, ValueError):
+                    target_sess_num = None
+
+                moved_total = 0
+                if target_sess_num is not None:
+                    for sess in self.completed_sessions_today:
+                        if sess.get("session") == target_sess_num:
+                            sess_changed, moved_sec = self._reclassify_session_breakdown(
+                                sess, app_key, new_category
                             )
-                        break
+                            if sess_changed:
+                                updated = True
+                                moved_total = moved_sec
+                            break
+
+                if dual is not None:
+                    if moved_total > 0:
+                        if self._transfer_dual_store_seconds(
+                            self.usage_records, app_key, new_category, moved_total
+                        ):
+                            updated = True
+                else:
+                    for store in (self.usage_records, self.session_records):
+                        if self._reclassify_store(store, app_key, new_category):
+                            updated = True
+                    for sess in self.completed_sessions_today:
+                        if target_sess_num is None or sess.get("session") != target_sess_num:
+                            sess_changed, _ = self._reclassify_session_breakdown(
+                                sess, app_key, new_category
+                            )
+                            if sess_changed:
+                                updated = True
         if updated:
             self.save_daily_stats()
 

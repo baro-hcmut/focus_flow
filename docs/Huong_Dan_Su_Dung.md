@@ -1,4 +1,4 @@
-# 📖 CẨM NANG HƯỚNG DẪN SỬ DỤNG TOÀN DIỆN • FOCUS FLOW v2.3.1
+# 📖 CẨM NANG HƯỚNG DẪN SỬ DỤNG TOÀN DIỆN • FOCUS FLOW v2.3.2
 > **Precision Desktop Study & Eye Care Tool • Chuẩn Thẩm Mỹ Lofi & Khoa Học 50/10**
 
 Chào mừng bạn đến với **Focus Flow**! Đây là công cụ quản trị thời gian tập trung học tập sâu và bảo vệ mắt theo chu kỳ khoa học **Pomodoro 50/10**, thiết kế Native Desktop mượt mà với triết lý tối giản, không quảng cáo, hoạt động hoàn toàn offline và lưu trữ dữ liệu an toàn tại máy cá nhân.
