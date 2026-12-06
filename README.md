@@ -32,8 +32,8 @@
 - ⏱️ **Nhịp Điệu Khoa Học 50/10 & Bảo Vệ Mắt Y Khoa (Eye Rest 20-20-20):**
   - **Tập Trung Học Tập (50 phút):** Đi kèm đĩa đồng hồ Swiss Dial, bảng mục tiêu bước nhỏ và hàng rào kỷ luật thép.
   - **Nghỉ Mắt (10 phút):** Hướng dẫn quy tắc y khoa 20-20-20, chớp mắt uống nước và giãn cơ cổ vai gáy.
-- 💡 **Sổ Bắt Ý Tưởng Tức Thời (<kbd>Ctrl + Shift + D</kbd>):**
-  - Đang tập trung mà nảy ra ý nghĩ hay việc cần làm? Bấm phím tắt mở sổ ghi nhanh trong 2 giây rồi quay lại bài học, không bị đứt mạch tư duy.
+- 💡 **Sổ Ý Tưởng Tức Thời (<kbd>Ctrl + Alt + D</kbd> toàn cục / <kbd>Ctrl + Shift + D</kbd> trong app):**
+  - Đang tập trung mà nảy ra ý nghĩ hay việc cần làm? Bấm phím tắt mở sổ ghi nhanh trong 2 giây rồi quay lại bài học, và đẩy 1-click sang Micro-Checklist cho ca sau.
 - 🎓 **Hỗ Trợ Học Trực Tuyến YouTube / Facebook:**
   - Nút gạt 1-click cho phép xem bài giảng, livestream khóa học trên YouTube/FB mà không bị hệ thống chặn nhầm.
 
@@ -55,20 +55,20 @@ Vào Tab **`Cài Đặt`** ở thanh điều hướng:
 | :--- | :--- | :--- |
 | **Chu kỳ học & nghỉ** | `50/10'`, `25/5'`, `90/20'` | **Nên chọn `50/10'`** cho học đại học, ôn thi, viết code dài. Chọn `25/5'` nếu xử lý việc ngắn. |
 | **Mục tiêu ca trong ngày** | 2 ca, 3 ca, 4 ca, Vô hạn | **Nên chọn `3 ca` hoặc `4 ca`** (tương đương 2.5 - 3.5 giờ học sâu tinh khiết mỗi ngày). |
-| **Cơ chế ép buộc giờ nghỉ** | Rèm đen (Overlay), Khóa máy (Lock), Tắt màn hình | **Nên chọn `Rèm Đen Phủ Màn Hình`** (che dịu mắt đếm ngược 10 phút, có nút xin gia hạn nếu cần lưu bài). |
-| **Hàng rào trì hoãn 3s** | Bật / Tắt | **NÊN BẬT**: Khựng lại 3s để chặn thói quen lướt web vô thức, có nút "Tôi đang học bài" nếu xem YouTube giảng bài. |
+| **Cơ chế giờ nghỉ** | Soft Break (mặc định), Hardcore (tùy chọn), Khóa máy, Tắt màn hình | **Soft Break** cho phép thoát nhanh khi có việc gấp; bật **Kỷ luật thép** nếu muốn giữ 3s và phủ đen đa màn hình. |
+| **Hàng rào xao nhãng** | Bật / Tắt, độ trễ 3s/5s/10s | **NÊN BẬT**: Nhắc nhẹ sau khoảng trễ trước khi chặn thói quen lướt web vô thức, hỗ trợ học trực tuyến YouTube/FB. |
 | **Bảo vệ thị giác 20-20-20** | Bật / Tắt | **NÊN BẬT**: Nhắc nhìn xa 6 mét trong 20s và chớp mắt uống nước khi đến giờ nghỉ. |
 | **Nhắc nhở phút 25 & 47** | Bật / Tắt | **NÊN BẬT**: Phút 25 kiểm tra tiến độ, trước khi hết ca 3 phút đóng gói và lưu mã nguồn/tài liệu. |
 | **Âm lượng chuông báo** | Thanh trượt 0 - 100% | **Nên đặt 70% - 80%**, bấm nút "Nghe thử" để kiểm tra độ to vừa tai. |
 
-### 3. Xem phim & Anime không bị chặn (<kbd>F9</kbd>)
-- Bấm phím <kbd>F9</kbd> để mở menu **Movie Timer**: Chọn 45' (Anime), 90' (Phim vừa) hoặc 120' (Phim bom tấn). Hệ thống sẽ tạm dừng tính năng chặn và chuông sẽ báo khi phim kết thúc.
+### 3. Giải Lao Tự Do (<kbd>F9</kbd>)
+- Bấm phím <kbd>F9</kbd> để mở menu **Giải lao tự do**: Chọn 30' (Giải lao nhanh), 60' (Xem 1 tập phim) hoặc 90' (Xem trọn bộ phim). Chuông sẽ báo nhẹ khi hết giờ mà không tính nhầm vào ca học.
 
 ### 4. Bảng phím tắt tiện ích
-- <kbd>Space</kbd>: Bắt đầu / Tạm dừng ca học.
-- <kbd>F8</kbd> hoặc <kbd>Ctrl + M</kbd>: Bật / Tắt thanh Mini HUD ghim nổi.
-- <kbd>Ctrl + Shift + D</kbd>: Mở nhanh Sổ cất ý tưởng bất chợt (Brain Dump).
-- <kbd>F9</kbd>: Mở menu Hẹn giờ xem phim / Anime.
+- <kbd>Ctrl + Alt + Space</kbd> *(toàn cục)* / <kbd>Space</kbd> *(trong app)*: Bắt đầu / Tạm dừng ca học.
+- <kbd>Ctrl + Alt + M</kbd> *(toàn cục)* / <kbd>F8</kbd> hoặc <kbd>Ctrl + M</kbd> *(trong app)*: Bật / Tắt thanh Mini HUD ghim nổi.
+- <kbd>Ctrl + Alt + D</kbd> *(toàn cục)* / <kbd>Ctrl + Shift + D</kbd> *(trong app)*: Mở nhanh Sổ Ý Tưởng (Brain Dump).
+- <kbd>F9</kbd>: Mở menu Giải lao tự do.
 - <kbd>Enter</kbd>: Tạo nhanh mục tiêu bước nhỏ tiếp theo trong danh sách.
 
 ---
@@ -76,7 +76,7 @@ Vào Tab **`Cài Đặt`** ở thanh điều hướng:
 ## 🚀 TẢI VỀ DÙNG NGAY (WINDOWS PORTABLE - KHÔNG CẦN CÀI PYTHON)
 
 1. Vào mục [**Releases**](https://github.com/baro-hcmut/focus_flow/releases).
-2. Tải file cài đặt **`Focus_Flow_v2.2.1_Setup.exe`** (khuyên dùng, 1-click không cần giải nén) hoặc file nén **`Focus_Flow_v2.2.1_Windows.zip`** về máy.
+2. Tải file cài đặt **`Focus_Flow_v2.3.1_Setup.exe`** (khuyên dùng, 1-click không cần giải nén) hoặc file nén **`Focus_Flow_v2.3.1_Windows.zip`** về máy.
 3. Giải nén tệp zip ➔ Nhấp đúp vào **`Chay_Focus_Flow.bat`**:
    - Tự động gỡ bỏ cảnh báo bảo mật Windows.
    - **Tự động tạo biểu tượng Focus Flow siêu nét ngoài Desktop**.

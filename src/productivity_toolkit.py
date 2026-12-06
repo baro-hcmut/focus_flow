@@ -1,6 +1,20 @@
-import time
 import ctypes
 import threading
+import time
+import uuid
+
+if __package__:
+    from .logger import get_logger
+else:
+    from logger import get_logger
+
+_logger = get_logger("focus_flow.toolkit")
+_MAX_TEXT_LEN = 500
+
+
+def _clean_text(text) -> str:
+    return str(text or "").strip()[:_MAX_TEXT_LEN]
+
 
 def enable_dark_titlebar(window):
     try:
@@ -12,8 +26,8 @@ def enable_dark_titlebar(window):
         res = ctypes.windll.dwmapi.DwmSetWindowAttribute(hwnd, 20, ctypes.byref(val), ctypes.sizeof(val))
         if res != 0:
             ctypes.windll.dwmapi.DwmSetWindowAttribute(hwnd, 19, ctypes.byref(val), ctypes.sizeof(val))
-    except Exception:
-        pass
+    except Exception as exc:
+        _logger.debug("enable_dark_titlebar skipped: %s", exc)
 
 
 class MicroChecklist:
@@ -21,18 +35,28 @@ class MicroChecklist:
 
     def __init__(self, initial_tasks=None, active_index=0):
         self._lock = threading.RLock()
-        self.current_tasks = [self._normalize_task(t) for t in (initial_tasks or []) if isinstance(t, dict) and str(t.get("text", "")).strip()]
+        self.current_tasks = [
+            self._normalize_task(t)
+            for t in (initial_tasks or [])
+            if isinstance(t, dict) and _clean_text(t.get("text", ""))
+        ]
         self.session_history = {}  # session_num -> list of tasks
         self.session_task_times = {}  # task_text -> seconds spent in current active session
         self.active_index = 0
         self._ensure_valid_active_index(preferred=active_index)
 
     @staticmethod
-    def _normalize_task(item):
+    def _normalize_task(item) -> dict:
+        task_id = str(item.get("id") or "").strip() or uuid.uuid4().hex
+        try:
+            spent = max(0, int(item.get("spent_seconds", 0) or 0))
+        except (TypeError, ValueError):
+            spent = 0
         return {
-            "text": str(item.get("text", "")).strip(),
+            "id": task_id,
+            "text": _clean_text(item.get("text", "")),
             "done": bool(item.get("done", False)),
-            "spent_seconds": max(0, int(item.get("spent_seconds", 0) or 0)),
+            "spent_seconds": spent,
         }
 
     def _ensure_valid_active_index(self, preferred=None):
@@ -40,7 +64,10 @@ class MicroChecklist:
         if n == 0:
             self.active_index = 0
             return
-        idx = self.active_index if preferred is None else int(preferred or 0)
+        try:
+            idx = self.active_index if preferred is None else int(preferred or 0)
+        except (TypeError, ValueError):
+            idx = 0
         if 0 <= idx < n and not self.current_tasks[idx]["done"]:
             self.active_index = idx
             return
@@ -49,6 +76,15 @@ class MicroChecklist:
             self.active_index = first_unfinished
         else:
             self.active_index = max(0, min(n - 1, idx))
+
+    def _find_index_by_id(self, task_id) -> int:
+        target = str(task_id or "").strip()
+        if not target:
+            return -1
+        for i, task in enumerate(self.current_tasks):
+            if task.get("id") == target:
+                return i
+        return -1
 
     @property
     def tasks(self):
@@ -59,12 +95,17 @@ class MicroChecklist:
         return self.tasks
 
     def add_task(self, text):
-        clean = str(text or "").strip()
+        clean = _clean_text(text)
         if not clean:
             return False
         with self._lock:
             had_unfinished = any(not t["done"] for t in self.current_tasks)
-            self.current_tasks.append({"text": clean, "done": False, "spent_seconds": 0})
+            self.current_tasks.append({
+                "id": uuid.uuid4().hex,
+                "text": clean,
+                "done": False,
+                "spent_seconds": 0,
+            })
             if not had_unfinished:
                 self.active_index = len(self.current_tasks) - 1
             return True
@@ -79,16 +120,32 @@ class MicroChecklist:
                 return True
             return False
 
+    def delete_task_by_id(self, task_id) -> bool:
+        with self._lock:
+            idx = self._find_index_by_id(task_id)
+            if idx < 0:
+                return False
+            return self.delete_task(idx)
+
     def update_task_text(self, index, text):
         with self._lock:
             if 0 <= index < len(self.current_tasks):
-                clean = str(text or "").strip()
+                clean = _clean_text(text)
                 if clean:
                     old_text = self.current_tasks[index]["text"]
                     self.current_tasks[index]["text"] = clean
                     if old_text != clean and old_text in self.session_task_times:
                         prev_sec = self.session_task_times.pop(old_text)
                         self.session_task_times[clean] = self.session_task_times.get(clean, 0) + prev_sec
+                    return True
+            return False
+
+    def update_task_text_by_id(self, task_id, text) -> bool:
+        with self._lock:
+            idx = self._find_index_by_id(task_id)
+            if idx < 0:
+                return False
+            return bool(self.update_task_text(idx, text))
 
     def set_task_done(self, index, done):
         with self._lock:
@@ -112,6 +169,13 @@ class MicroChecklist:
                 return self.set_task_done(index, new_done)
             return False
 
+    def toggle_task_by_id(self, task_id) -> bool:
+        with self._lock:
+            idx = self._find_index_by_id(task_id)
+            if idx < 0:
+                return False
+            return self.toggle_task(idx)
+
     def set_active_task(self, index):
         with self._lock:
             idx = int(index)
@@ -119,6 +183,13 @@ class MicroChecklist:
                 self.active_index = idx
                 return True
             return False
+
+    def set_active_task_by_id(self, task_id) -> bool:
+        with self._lock:
+            idx = self._find_index_by_id(task_id)
+            if idx < 0:
+                return False
+            return self.set_active_task(idx)
 
     def tick_active_task(self, seconds=1):
         """Adds `seconds` to the current unfinished active focus task and session accumulator."""
@@ -181,9 +252,9 @@ class MicroChecklist:
     def load_custom_tasks(self, task_texts):
         """Replaces current checklist with a user-saved preset list of task strings."""
         with self._lock:
-            cleaned = [str(t or "").strip() for t in (task_texts or []) if str(t or "").strip()]
+            cleaned = [_clean_text(t) for t in (task_texts or []) if _clean_text(t)]
             self.current_tasks = [
-                {"text": t, "done": False, "spent_seconds": 0}
+                {"id": uuid.uuid4().hex, "text": t, "done": False, "spent_seconds": 0}
                 for t in cleaned
             ]
             self.active_index = 0
@@ -196,26 +267,29 @@ class MicroChecklist:
 
     def load_preset(self, preset_name):
         with self._lock:
-            if preset_name == "study":
+            presets = {
+                "study": [
+                    "Đọc lý thuyết & nắm ý chính bài học",
+                    "Giải các bài tập mẫu & ví dụ minh họa",
+                    "Tự làm bài tự luyện & soát lại lỗi",
+                ],
+                "dev": [
+                    "Phân tích yêu cầu & thiết kế logic",
+                    "Code tính năng trọng tâm & unit test",
+                    "Refactor mã nguồn & kiểm tra edge cases",
+                ],
+                "writing": [
+                    "Lập dàn ý chi tiết luận điểm",
+                    "Viết bản thảo liên tục không xóa",
+                    "Biên tập câu từ & hoàn thiện văn bản",
+                ],
+                "empty": [],
+            }
+            if preset_name in presets:
                 self.current_tasks = [
-                    {"text": "Đọc lý thuyết & nắm ý chính bài học", "done": False, "spent_seconds": 0},
-                    {"text": "Giải các bài tập mẫu & ví dụ minh họa", "done": False, "spent_seconds": 0},
-                    {"text": "Tự làm bài tự luyện & soát lại lỗi", "done": False, "spent_seconds": 0},
+                    {"id": uuid.uuid4().hex, "text": t, "done": False, "spent_seconds": 0}
+                    for t in presets[preset_name]
                 ]
-            elif preset_name == "dev":
-                self.current_tasks = [
-                    {"text": "Phân tích yêu cầu & thiết kế logic", "done": False, "spent_seconds": 0},
-                    {"text": "Code tính năng trọng tâm & unit test", "done": False, "spent_seconds": 0},
-                    {"text": "Refactor mã nguồn & kiểm tra edge cases", "done": False, "spent_seconds": 0},
-                ]
-            elif preset_name == "writing":
-                self.current_tasks = [
-                    {"text": "Lập dàn ý chi tiết luận điểm", "done": False, "spent_seconds": 0},
-                    {"text": "Viết bản thảo liên tục không xóa", "done": False, "spent_seconds": 0},
-                    {"text": "Biên tập câu từ & hoàn thiện văn bản", "done": False, "spent_seconds": 0},
-                ]
-            elif preset_name == "empty":
-                self.current_tasks = []
             self.active_index = 0
             return self.tasks
 
@@ -235,65 +309,145 @@ class MicroChecklist:
         with self._lock:
             if not self.current_tasks:
                 self.current_tasks = [
-                    {"text": f"Nhiệm vụ 1 của Ca #{session_num}", "done": False, "spent_seconds": 0},
-                    {"text": f"Nhiệm vụ 2 của Ca #{session_num}", "done": False, "spent_seconds": 0},
+                    {"id": uuid.uuid4().hex, "text": f"Nhiệm vụ 1 của Ca #{session_num}", "done": False, "spent_seconds": 0},
+                    {"id": uuid.uuid4().hex, "text": f"Nhiệm vụ 2 của Ca #{session_num}", "done": False, "spent_seconds": 0},
                 ]
             else:
                 for t in self.current_tasks:
+                    if not t.get("id"):
+                        t["id"] = uuid.uuid4().hex
                     t["done"] = False
             self._ensure_valid_active_index()
 
 
 class BrainDumpManager:
-    """Manages the Distraction Parking Lot: captures distracting thoughts and logged distraction events."""
+    """Thread-safe manager for quick thought capture notes with stable IDs."""
+
     def __init__(self, initial_notes=None):
-        # list of {"time": str, "text": str, "resolved": bool, "type": "manual" | "detected"}
-        self.notes = list(initial_notes) if initial_notes else []
+        self._lock = threading.RLock()
+        self._notes = [
+            self._normalize_note(n)
+            for n in (initial_notes or [])
+            if isinstance(n, dict) and _clean_text(n.get("text", ""))
+        ]
+
+    @staticmethod
+    def _normalize_note(item) -> dict:
+        note_id = str(item.get("id") or "").strip() or uuid.uuid4().hex
+        return {
+            "id": note_id,
+            "time": str(item.get("time") or time.strftime("%H:%M")),
+            "text": _clean_text(item.get("text", "")),
+            "resolved": bool(item.get("resolved", False)),
+            "type": str(item.get("type") or "manual"),
+        }
+
+    @property
+    def notes(self):
+        with self._lock:
+            return [dict(n) for n in self._notes]
+
+    @notes.setter
+    def notes(self, value):
+        with self._lock:
+            self._notes = [
+                self._normalize_note(n)
+                for n in (value or [])
+                if isinstance(n, dict) and _clean_text(n.get("text", ""))
+            ]
+
+    def _find_index_by_id(self, note_id) -> int:
+        target = str(note_id or "").strip()
+        if not target:
+            return -1
+        for i, note in enumerate(self._notes):
+            if note.get("id") == target:
+                return i
+        return -1
 
     def add_note(self, text, note_type="manual"):
-        clean = text.strip()
-        if clean:
-            self.notes.insert(0, {
+        clean = _clean_text(text)
+        if not clean:
+            return False
+        with self._lock:
+            self._notes.insert(0, {
+                "id": uuid.uuid4().hex,
                 "time": time.strftime("%H:%M"),
                 "text": clean,
                 "resolved": False,
-                "type": note_type
+                "type": str(note_type or "manual"),
             })
             return True
-        return False
 
     def delete_note(self, index):
-        if 0 <= index < len(self.notes):
-            del self.notes[index]
+        with self._lock:
+            if 0 <= index < len(self._notes):
+                del self._notes[index]
+                return True
+            return False
+
+    def delete_note_by_id(self, note_id) -> bool:
+        with self._lock:
+            idx = self._find_index_by_id(note_id)
+            if idx < 0:
+                return False
+            del self._notes[idx]
             return True
-        return False
 
     def toggle_resolved(self, index):
-        if 0 <= index < len(self.notes):
-            self.notes[index]["resolved"] = not self.notes[index]["resolved"]
-            return self.notes[index]["resolved"]
-        return False
+        with self._lock:
+            if 0 <= index < len(self._notes):
+                self._notes[index]["resolved"] = not self._notes[index]["resolved"]
+                return self._notes[index]["resolved"]
+            return False
+
+    def toggle_resolved_by_id(self, note_id) -> bool:
+        with self._lock:
+            idx = self._find_index_by_id(note_id)
+            if idx < 0:
+                return False
+            self._notes[idx]["resolved"] = not self._notes[idx]["resolved"]
+            return self._notes[idx]["resolved"]
+
+    def pop_note_text(self, idx_or_id):
+        """Finds a note by id first, then by integer index; removes and returns its text or None."""
+        with self._lock:
+            idx = self._find_index_by_id(idx_or_id)
+            if idx < 0:
+                try:
+                    parsed = int(idx_or_id)
+                    if 0 <= parsed < len(self._notes):
+                        idx = parsed
+                except (TypeError, ValueError):
+                    idx = -1
+            if 0 <= idx < len(self._notes):
+                note = self._notes.pop(idx)
+                return note.get("text", "")
+            return None
 
     def get_notes(self):
-        return self.notes
+        with self._lock:
+            return [dict(n) for n in self._notes]
 
     def clear_all(self):
-        self.notes = []
+        with self._lock:
+            self._notes = []
 
     def clear_resolved(self):
-        self.notes = [n for n in self.notes if not n.get("resolved", False)]
+        with self._lock:
+            self._notes = [n for n in self._notes if not n.get("resolved", False)]
 
     def clear(self):
-        self.notes = []
+        self.clear_all()
 
     def get_stats(self):
-        total = len(self.notes)
-        resolved = sum(1 for n in self.notes if n.get("resolved", False))
-        detected = sum(1 for n in self.notes if n.get("type") == "detected")
-        return {
-            "total": total,
-            "resolved": resolved,
-            "unresolved": total - resolved,
-            "detected": detected
-        }
-
+        with self._lock:
+            total = len(self._notes)
+            resolved = sum(1 for n in self._notes if n.get("resolved", False))
+            detected = sum(1 for n in self._notes if n.get("type") == "detected")
+            return {
+                "total": total,
+                "resolved": resolved,
+                "unresolved": total - resolved,
+                "detected": detected,
+            }

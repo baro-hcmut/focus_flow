@@ -54,8 +54,8 @@
 
       --text: #f8fafc;
       --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --text-dim: #475569;
+      --text-muted: #94a3b8;
+      --text-dim: #94a3b8;
 
       --emerald: #10b981;
       --emerald-light: #34d399;
@@ -258,7 +258,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 115px;
+      max-width: 140px;
       letter-spacing: 0.2px;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
     }
@@ -1377,6 +1377,7 @@
     /* 3. MAIN WORKSPACE CANVAS */
     .main-workspace {
       flex: 1;
+      min-height: 0;
       padding: 6px 16px 8px 16px;
       overflow-y: auto;
       overflow-x: hidden;
@@ -1398,10 +1399,12 @@
       flex-direction: column;
       gap: 8px;
       flex: 1;
+      min-height: 0;
     }
 
     .tab-view.active {
       display: flex;
+      min-height: 0;
     }
 
     /* 4. ACTIVE TARGET HERO CARD (Sleek Borderless Pill) */
@@ -1473,13 +1476,16 @@
     .duration-quick-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 4px;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
       padding: 2px 0;
     }
 
     .duration-pills-group {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 3px;
       align-items: center;
     }
@@ -1571,7 +1577,7 @@
       stroke: url(#dialGradient);
       stroke-width: 3.5;
       stroke-linecap: round;
-      stroke-dasharray: 480;
+      stroke-dasharray: 477.52;
       stroke-dashoffset: 0;
       transition: stroke-dashoffset 0.85s cubic-bezier(0.16, 1, 0.3, 1);
       filter: drop-shadow(0 0 8px var(--emerald-glow));
@@ -2099,6 +2105,7 @@
       flex-direction: column;
       gap: 4px;
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
     }
 
@@ -2140,12 +2147,6 @@
       border: 1px solid rgba(245, 158, 11, 0.25);
     }
 
-    .tag-blocked {
-      background: rgba(244, 63, 94, 0.12);
-      color: #fb7185;
-      border: 1px solid rgba(244, 63, 94, 0.25);
-    }
-
     .parking-timestamp {
       font-size: 10.5px;
       font-family: var(--mono);
@@ -2155,6 +2156,8 @@
 
     .parking-text {
       flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
       font-size: 12px;
       color: var(--text);
       user-select: text;
@@ -2227,6 +2230,7 @@
       flex-direction: column;
       gap: 12px;
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
     }
 
@@ -2338,7 +2342,7 @@
       flex-direction: column;
       gap: 6px;
       align-items: flex-end;
-      z-index: 1000;
+      z-index: 1300;
       pointer-events: none;
     }
 
@@ -2354,6 +2358,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      pointer-events: auto;
       animation: toastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -2368,10 +2373,11 @@
       inset: 0;
       background: rgba(5, 7, 10, 0.94);
       backdrop-filter: blur(20px);
-      z-index: 1100;
+      z-index: 1000;
       display: none;
       align-items: center;
       justify-content: center;
+      overflow-y: auto;
       padding: 20px;
     }
 
@@ -2769,11 +2775,12 @@
       background: radial-gradient(circle at 50% 38%, rgba(15, 23, 42, 0.95) 0%, rgba(3, 7, 18, 0.98) 100%);
       backdrop-filter: blur(28px);
       -webkit-backdrop-filter: blur(28px);
-      z-index: 900;
+      z-index: 1200;
       display: none;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
+      overflow-y: auto;
       padding: 24px;
       text-align: center;
       -webkit-app-region: no-drag !important;
@@ -3070,7 +3077,7 @@
 
     .emergency-hint {
       font-size: 10px;
-      color: #64748b;
+      color: #94a3b8;
     }
 
     /* Reflection Modal */
@@ -3079,11 +3086,12 @@
       inset: 0;
       background: rgba(5, 7, 10, 0.95);
       backdrop-filter: blur(20px);
-      z-index: 950;
+      z-index: 1100;
       display: none;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
+      overflow-y: auto;
       padding: 24px;
     }
 
@@ -3098,6 +3106,7 @@
       padding: 20px;
       width: 100%;
       max-width: 440px;
+      margin: auto 0;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -3110,13 +3119,23 @@
       inset: 0;
       background: rgba(15, 23, 42, 0.97);
       backdrop-filter: blur(25px);
-      z-index: 990;
+      z-index: 1100;
       display: none;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
+      overflow-y: auto;
       padding: 24px;
       text-align: center;
+    }
+
+    .friction-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 420px;
+      margin: auto 0;
     }
 
     .friction-modal.active {
@@ -3139,8 +3158,8 @@
 
       --text: #fef7ee;
       --text-secondary: #c9bed4;
-      --text-muted: #887d96;
-      --text-dim: #5c5369;
+      --text-muted: #a89bb8;
+      --text-dim: #a89bb8;
 
       --emerald: var(--accent, #f6a6b2);
       --emerald-light: var(--accent-light, #ffc4cd);
@@ -4444,13 +4463,15 @@
       transform: translateX(-50%) translateY(-10px);
       width: 93%;
       max-width: 480px;
+      max-height: calc(100vh - 56px);
+      overflow-y: auto;
       background: rgba(18, 14, 26, 0.98);
       border: 1px solid var(--accent-glow);
       border-radius: 16px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 25px var(--accent-glow);
       backdrop-filter: blur(28px);
       padding: 12px 16px 14px 16px;
-      z-index: 1050;
+      z-index: 800;
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -4710,7 +4731,7 @@
     body.timer-running .duration-quick-row,
     body.timer-running .active-target-card,
     body.timer-running .checklist-wrapper {
-      opacity: 0.35;
+      opacity: 0.75;
       transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
     body.timer-running .tab-dock:hover,
@@ -4801,6 +4822,7 @@ body[data-fx] .target-active-text {
 /* Minimalist Floating Duration Bar */
 body[data-fx] .duration-quick-row {
   justify-content: center !important;
+  flex-wrap: wrap !important;
   gap: 6px !important;
   padding: 3px 0 !important;
 }
@@ -4810,6 +4832,8 @@ body[data-fx] .duration-pills-group {
   padding: 3px 6px !important;
   border-radius: 999px !important;
   backdrop-filter: blur(16px) !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
 }
 body[data-fx] .duration-pill {
   background: transparent !important;
@@ -5324,6 +5348,7 @@ body[data-fx="pixel"] .ambient-pill.active {
       justify-content: center;
       max-width: 520px;
       width: 90%;
+      margin: auto 0;
       text-align: center;
       animation: fadeInZen 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -5612,7 +5637,7 @@ body[data-fx="pixel"] .ambient-pill.active {
       </div>
       <span class="brand-title">Focus Flow</span>
       <div class="status-dot" id="headerStatusDot"></div>
-      <span class="badge-app-edition" id="titlebarVersionBadge">v2.2.1</span>
+      <span class="badge-app-edition" id="titlebarVersionBadge">v2.3.1</span>
       <button class="titlebar-update-btn" id="btnTitlebarUpdate" style="display:none;" onclick="openUpdateModal()" title="Nhấp để xem bản cập nhật mới!">
         <span class="update-dot-ping"></span>
         <span id="titlebarUpdateText">Cập nhật v1.1</span>
@@ -5838,7 +5863,7 @@ body[data-fx="pixel"] .ambient-pill.active {
         <!-- Seamless Add Task Input -->
         <div class="add-task-ghost-row">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <input type="text" class="add-task-ghost-input" id="newTaskInput" placeholder="Thêm mục tiêu ca này... (nhấn Enter)" onkeydown="handleNewTaskKeydown(event)">
+          <input type="text" class="add-task-ghost-input" id="newTaskInput" maxlength="500" placeholder="Thêm mục tiêu ca này... (nhấn Enter)" onkeydown="handleNewTaskKeydown(event)">
         </div>
       </div>
 
@@ -5890,13 +5915,13 @@ body[data-fx="pixel"] .ambient-pill.active {
         </div>
         <div style="display:flex; gap:6px;">
           <button class="btn-hero-ghost" style="height:28px; padding:0 8px; font-size:10.5px;" onclick="pyCall('clear_resolved_parking')">Xóa việc đã xong</button>
-          <button class="btn-hero-ghost" style="height:28px; padding:0 8px; font-size:10.5px; color:var(--rose);" onclick="pyCall('clear_parking_lot')">Xóa hết</button>
+          <button class="btn-hero-ghost" id="btnClearParkingLot" style="height:28px; padding:0 8px; font-size:10.5px; color:var(--rose);" onclick="clearParkingLotWithConfirm()">Xóa hết</button>
         </div>
       </div>
 
       <div class="quick-capture-bar" style="margin-top:2px;">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        <input type="text" class="quick-capture-input" id="tab2CaptureInput" placeholder="Ghi nhanh suy nghĩ hoặc việc cần làm sau ca học... (Enter)" onkeydown="if(event.key==='Enter') submitTab2Capture()">
+        <input type="text" class="quick-capture-input" id="tab2CaptureInput" maxlength="500" placeholder="Ghi nhanh suy nghĩ hoặc việc cần làm sau ca học... (Enter)" onkeydown="if(event.key==='Enter') submitTab2Capture()">
         <button class="btn-quick-capture-submit" onclick="submitTab2Capture()">Lưu lại</button>
       </div>
 
@@ -6047,7 +6072,7 @@ body[data-fx="pixel"] .ambient-pill.active {
           </div>
         </div>
 
-        <!-- Cơ Chế Nhắc Nghỉ -->
+        <!-- Cơ Chế Nhắc Nghỉ & Kỷ Luật -->
         <div class="settings-group">
           <div class="settings-group-title">Cơ Chế Nhắc Nghỉ Khi Hết Giờ</div>
           <div class="settings-item-row">
@@ -6071,6 +6096,33 @@ body[data-fx="pixel"] .ambient-pill.active {
             </div>
             <input type="radio" name="enforce_mode" id="enf_lock" onchange="setEnforcement('lock')">
           </div>
+          <div class="settings-item-row">
+            <div>
+              <div class="settings-label-title">Chế độ Kỷ luật thép khi nghỉ</div>
+              <div class="settings-label-desc">Khóa toàn màn hình (kể cả màn hình phụ), chặn Alt+F4 và yêu cầu giữ 3s để mở khóa</div>
+            </div>
+            <div class="switch-toggle" id="toggle-hardcore_mode" onclick="toggleSetting('hardcore_mode')">
+              <div class="switch-knob"></div>
+            </div>
+          </div>
+          <div class="settings-item-row">
+            <div>
+              <div class="settings-label-title">Tự động vào ca mới sau khi nghỉ</div>
+              <div class="settings-label-desc">Hết giờ nghỉ tự chuyển sang chạy ca tập trung tiếp theo</div>
+            </div>
+            <div class="switch-toggle" id="toggle-auto_loop" onclick="toggleSetting('auto_loop')">
+              <div class="switch-knob"></div>
+            </div>
+          </div>
+          <div class="settings-item-row">
+            <div>
+              <div class="settings-label-title">Hiện bảng đúc kết cuối ca</div>
+              <div class="settings-label-desc">Mở bảng đánh giá 20s trước khi bước vào giờ nghỉ</div>
+            </div>
+            <div class="switch-toggle" id="toggle-reflection_enabled" onclick="toggleSetting('reflection_enabled')">
+              <div class="switch-knob"></div>
+            </div>
+          </div>
         </div>
 
         <!-- Trợ Năng Tập Trung -->
@@ -6079,10 +6131,32 @@ body[data-fx="pixel"] .ambient-pill.active {
 
           <div class="settings-item-row">
             <div>
-              <div class="settings-label-title">Nhắc Nhở Giữ Tập Trung (3 giây)</div>
-              <div class="settings-label-desc">Hiển thị nhắc nhở nhẹ 3 giây khi mở trang web xao nhãng</div>
+              <div class="settings-label-title">Hàng rào giữ tập trung</div>
+              <div class="settings-label-desc">Hiển thị nhắc nhở 3 giây khi mở trang web/ứng dụng giải trí</div>
             </div>
             <div class="switch-toggle on" id="toggle-friction_barrier_enabled" onclick="toggleSetting('friction_barrier_enabled')">
+              <div class="switch-knob"></div>
+            </div>
+          </div>
+
+          <div class="settings-item-row">
+            <div>
+              <div class="settings-label-title">Thời gian ân hạn trước khi nhắc</div>
+              <div class="settings-label-desc">Chờ vài giây để tránh báo nhầm khi lướt qua tab khác</div>
+            </div>
+            <div class="pill-selector">
+              <button class="pill-btn" id="btnGrace3" onclick="setBarrierGraceSeconds(3)">3s</button>
+              <button class="pill-btn active" id="btnGrace5" onclick="setBarrierGraceSeconds(5)">5s</button>
+              <button class="pill-btn" id="btnGrace10" onclick="setBarrierGraceSeconds(10)">10s</button>
+            </div>
+          </div>
+
+          <div class="settings-item-row">
+            <div>
+              <div class="settings-label-title">Tự bật cửa sổ khi phát hiện xao nhãng</div>
+              <div class="settings-label-desc">Đưa cửa sổ nhắc nhở lên trước khi mở nội dung giải trí</div>
+            </div>
+            <div class="switch-toggle on" id="toggle-barrier_auto_focus" onclick="toggleSetting('barrier_auto_focus')">
               <div class="switch-knob"></div>
             </div>
           </div>
@@ -6139,9 +6213,53 @@ body[data-fx="pixel"] .ambient-pill.active {
           </div>
         </div>
 
+        <!-- Hệ Thống & Phím Tắt -->
+        <div class="settings-group">
+          <div class="settings-group-title">Hệ Thống & Phím Tắt Windows</div>
+
+          <div class="settings-item-row">
+            <div>
+              <div class="settings-label-title">Thu xuống khay hệ thống khi đóng</div>
+              <div class="settings-label-desc">Bấm nút X sẽ ẩn vào System Tray thay vì thoát hẳn ứng dụng</div>
+            </div>
+            <div class="switch-toggle on" id="toggle-minimize_to_tray" onclick="toggleSetting('minimize_to_tray')">
+              <div class="switch-knob"></div>
+            </div>
+          </div>
+
+          <div class="settings-item-row">
+            <div>
+              <div class="settings-label-title">Khởi động cùng Windows</div>
+              <div class="settings-label-desc">Tự mở Focus Flow khi đăng nhập vào máy tính</div>
+            </div>
+            <div class="switch-toggle" id="toggle-start_with_windows" onclick="toggleSetting('start_with_windows')">
+              <div class="switch-knob"></div>
+            </div>
+          </div>
+
+          <div class="settings-item-row">
+            <div>
+              <div class="settings-label-title">Phím tắt toàn cục Windows (Ctrl+Alt+Space/M/D)</div>
+              <div class="settings-label-desc">Bắt đầu/Tạm dừng, bật Mini HUD và ghi nhanh Sổ Ý Tưởng từ bất kỳ app nào</div>
+            </div>
+            <div class="switch-toggle on" id="toggle-global_hotkeys_enabled" onclick="toggleSetting('global_hotkeys_enabled')">
+              <div class="switch-knob"></div>
+            </div>
+          </div>
+        </div>
+
         <!-- Âm Lượng & Chuông Báo -->
         <div class="settings-group">
           <div class="settings-group-title">Âm Thanh & Chuông Báo</div>
+          <div class="settings-item-row">
+            <div>
+              <div class="settings-label-title">Bật âm thanh ứng dụng</div>
+              <div class="settings-label-desc">Bật/tắt toàn bộ chuông chuyển pha và âm thanh nhắc nhở</div>
+            </div>
+            <div class="switch-toggle on" id="toggle-sound_enabled" onclick="toggleSetting('sound_enabled')">
+              <div class="switch-knob"></div>
+            </div>
+          </div>
           <div class="settings-item-row">
             <div style="flex:1;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
@@ -6166,7 +6284,7 @@ body[data-fx="pixel"] .ambient-pill.active {
             <div>
               <div class="settings-label-title" style="display:flex; align-items:center; gap:8px;">
                 <span>Focus Flow • Pomodoro 50/10 Pro</span>
-                <span class="badge-app-edition" id="settingsVersionLabel">v2.2.1</span>
+                <span class="badge-app-edition" id="settingsVersionLabel">v2.3.1</span>
                 <span class="badge-update-alert" id="settingsUpdateAlertBadge" style="display:none; cursor:pointer;" onclick="openUpdateModal()">✨ Có bản mới</span>
               </div>
               <div class="settings-label-desc" id="settingsUpdateStatusText">Tự động kiểm tra bản cập nhật mới từ GitHub Releases</div>
@@ -6196,63 +6314,6 @@ body[data-fx="pixel"] .ambient-pill.active {
 
   <!-- TOAST NOTIFICATIONS -->
   <div class="toast-container" id="toastContainer"></div>
-
-  <!-- MODAL 1: PURITY & APP TRACKING REPORT -->
-  <div class="modal-backdrop" id="purityReportModal">
-    <div class="modal-card">
-      <div class="modal-header-row">
-        <div class="modal-title-wrap">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
-          <div>
-            <div class="modal-title-text">BÁO CÁO NĂNG SUẤT & THỜI GIAN SỬ DỤNG WEB/APP</div>
-            <div class="modal-sub-text">Đo lường thời gian tập trung thực tế vs thời gian dùng các trang web ngoài lề</div>
-          </div>
-        </div>
-        <button class="btn-close-modal" onclick="closePurityReportModal()">✕</button>
-      </div>
-
-      <!-- Hero Purity Score Banner -->
-      <div class="purity-hero-banner">
-        <div class="purity-radial-dial">
-          <div class="purity-score-digit" id="reportPurityScore">100%</div>
-          <div class="purity-score-sub">Độ tinh khiết</div>
-        </div>
-        <div class="purity-summary-col">
-          <div class="purity-status-headline" id="reportPurityHeadline">TẬP TRUNG XUẤT SẮC</div>
-          <div class="purity-metrics-row">
-            <div class="metric-box">
-              <div class="metric-label">Thời gian học sâu</div>
-              <div class="metric-val pure" id="reportPureTime">50 phút 00 giây</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-label">Thời gian ngoài lề</div>
-              <div class="metric-val distracted" id="reportDistractedTime">0 giây</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- App & Website Breakdown Section -->
-      <div class="report-section-label">CHI TIẾT THỜI GIAN MỞ TRANG WEB / ỨNG DỤNG</div>
-      <div class="app-breakdown-list" id="reportAppBreakdownList">
-        <div style="text-align:center; padding:14px; color:var(--text-dim); font-size:11px;">
-          Chưa có hoạt động xao nhãng nào được ghi nhận trong ca này!
-        </div>
-      </div>
-
-      <!-- Incident Timeline -->
-      <div class="report-section-label" style="margin-top:6px;">LỊCH SỬ CÁC LẦN MỞ NGOÀI LỀ</div>
-      <div class="timeline-list" id="reportIncidentTimeline">
-        <div style="color:var(--text-dim); font-size:11px; padding:4px 0;">Không có vi phạm ngoài lề.</div>
-      </div>
-
-      <!-- Modal Footer -->
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
-        <button class="btn-hero-ghost" style="height:32px; padding:0 12px; font-size:11px; display:inline-flex; align-items:center; gap:5px;" onclick="copyPuritySummary()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Sao chép báo cáo</span></button>
-        <button class="btn-hero-primary" style="height:32px; padding:0 18px; font-size:11px;" onclick="closePurityReportModal()">Đóng</button>
-      </div>
-    </div>
-  </div>
 
   <!-- MODAL 2: CUSTOM TIMER & MOVIE MODE -->
   <div class="modal-backdrop" id="customTimerModal">
@@ -6288,10 +6349,20 @@ body[data-fx="pixel"] .ambient-pill.active {
       </div>
 
       <!-- Quick Preset Chips -->
-      <div style="display:flex; gap:6px; margin-bottom:16px;">
+      <div style="display:flex; gap:6px; margin-bottom:14px;">
         <button class="pill-btn" onclick="setPresetCycle(25, 5, this)" style="flex:1; font-size:10.5px;">25/5' (Chuẩn)</button>
         <button class="pill-btn active" onclick="setPresetCycle(50, 10, this)" style="flex:1; font-size:10.5px;">50/10' (Sâu)</button>
         <button class="pill-btn" onclick="setPresetCycle(90, 20, this)" style="flex:1; font-size:10.5px;">90/20' (Dài)</button>
+      </div>
+
+      <!-- Target Sessions Selector -->
+      <div class="report-section-label">MỤC TIÊU SỐ CA HÔM NAY</div>
+      <div class="pill-selector" style="margin-bottom:14px;">
+        <button class="pill-btn" id="modalTarget1" onclick="setTargetSessions(1)" style="flex:1;">1 ca</button>
+        <button class="pill-btn" id="modalTarget2" onclick="setTargetSessions(2)" style="flex:1;">2 ca</button>
+        <button class="pill-btn active" id="modalTarget3" onclick="setTargetSessions(3)" style="flex:1;">3 ca</button>
+        <button class="pill-btn" id="modalTarget4" onclick="setTargetSessions(4)" style="flex:1;">4 ca</button>
+        <button class="pill-btn" id="modalTarget0" onclick="setTargetSessions(0)" style="flex:1;">Tự do</button>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -6480,13 +6551,13 @@ body[data-fx="pixel"] .ambient-pill.active {
   <div class="modal-backdrop" id="movieFinishedModal">
     <div class="modal-card" style="text-align:center; align-items:center;">
       <div style="font-size:32px; margin-bottom:4px; display:flex; justify-content:center; color:#fbbf24;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div>
-      <div style="font-size:16px; font-weight:700; color:#fbbf24; margin-bottom:4px;">BUỔI XEM PHIM ĐÃ KẾT THÚC!</div>
+      <div style="font-size:16px; font-weight:700; color:#fbbf24; margin-bottom:4px;">GIỜ GIẢI LAO ĐÃ KẾT THÚC!</div>
       <div style="font-size:12px; color:#cbd5e1; max-width:360px; margin-bottom:16px;" id="movieFinishedNotice">
-        Bạn đã thưởng thức trọn vẹn bộ phim. Hãy tắt màn hình, chớp mắt và đi lại thả lỏng cơ thể để bảo vệ thị giác và giấc ngủ nhé!
+        Bạn đã hoàn thành giờ giải lao tự do. Hãy tắt bớt tab giải trí, chớp mắt và chuẩn bị quay lại nhịp tập trung nhé!
       </div>
       <div style="display:flex; gap:10px;">
-        <button class="btn-hero-primary" style="padding:0 20px;" onclick="closeMovieFinishedModal()">Đã xem xong, đi nghỉ ngơi</button>
-        <button class="btn-hero-ghost" style="padding:0 14px;" onclick="extendMovieTimer(15)">Xem thêm 15'</button>
+        <button class="btn-hero-primary" style="padding:0 20px;" onclick="closeMovieFinishedModal()">Quay lại chế độ học</button>
+        <button class="btn-hero-ghost" style="padding:0 14px;" onclick="extendMovieTimer(15)">Giải lao thêm 15'</button>
       </div>
     </div>
   </div>
@@ -6516,11 +6587,11 @@ body[data-fx="pixel"] .ambient-pill.active {
         <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255, 255, 255, 0.03); border:1px solid rgba(255, 255, 255, 0.06); padding:8px 12px; border-radius:8px; font-size:12px;">
           <div style="display:flex; align-items:center; gap:6px;">
             <span style="color:#94a3b8;">Phiên bản mới:</span>
-            <span id="updateModalNewVer" style="font-weight:600; color:#38bdf8;">v2.2.1</span>
+            <span id="updateModalNewVer" style="font-weight:600; color:#38bdf8;">v2.3.1</span>
           </div>
-          <div style="display:flex; align-items:center; gap:6px; font-size:11.5px; color:#64748b;">
+          <div style="display:flex; align-items:center; gap:6px; font-size:11.5px; color:#94a3b8;">
             <span>Đang dùng:</span>
-            <span id="updateModalCurVer">v2.0.0</span>
+            <span id="updateModalCurVer">v2.3.1</span>
           </div>
         </div>
 
@@ -6540,7 +6611,7 @@ body[data-fx="pixel"] .ambient-pill.active {
           <div style="width:100%; height:5px; background:rgba(255, 255, 255, 0.1); border-radius:3px; overflow:hidden;">
             <div id="updateProgressBarFill" style="width:0%; height:100%; background:#0284c7; transition:width 0.15s ease-out; border-radius:3px;"></div>
           </div>
-          <div style="display:flex; justify-content:space-between; font-size:11px; color:#64748b;">
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:#94a3b8;">
             <span id="updateProgressDetail">Đang chuẩn bị...</span>
             <span>Tự khởi động lại khi hoàn tất</span>
           </div>
@@ -6620,18 +6691,18 @@ body[data-fx="pixel"] .ambient-pill.active {
 
       <!-- Action Buttons Row -->
       <div class="zen-actions-row" id="restActionsRow">
-        <button class="btn-zen-action ghost" onclick="addBreakMinutes(5)">
+        <button class="btn-zen-action ghost" id="btnAddBreak5" onclick="addBreakMinutes(5)">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
           <span>Nghỉ thêm 5 phút</span>
         </button>
-        <button class="btn-zen-action primary" onclick="earlyFinishBreak()">
+        <button class="btn-zen-action primary" id="btnEarlyFinishBreak" onclick="earlyFinishBreak()">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           <span>Vào ca tiếp theo</span>
         </button>
       </div>
 
       <!-- Emergency Friction Unlock Box (3.0s Pointer Captured) -->
-      <div class="emergency-unlock-box" style="margin-top:18px;">
+      <div class="emergency-unlock-box" id="emergencyUnlockBox" style="margin-top:18px; display:none;">
         <button class="btn-emergency-unlock" id="btnEmergencyUnlock"
           onpointerdown="handleEmergencyPointerDown(event)"
           onpointerup="handleEmergencyPointerUp(event)"
@@ -6671,71 +6742,78 @@ body[data-fx="pixel"] .ambient-pill.active {
 
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <span style="font-size:11px; color:var(--text-dim);" id="reflectionCountdown">Tự động vào giờ nghỉ sau: 20s</span>
-        <button class="btn-hero-primary" style="padding:0 16px; height:32px;" onclick="submitSessionReflection()">Lưu & Nghỉ ngơi</button>
+        <button class="btn-hero-primary" id="btnSubmitReflection" style="padding:0 16px; height:32px;" onclick="submitSessionReflection()">Lưu & Nghỉ ngơi</button>
       </div>
     </div>
   </div>
 
   <!-- EYE CARE 50/10 FINISHED MODAL (Screen Time Ended) -->
   <div class="friction-modal" id="eyeCareFinishedModal" style="background:var(--bg-surface-elevated, rgba(14, 20, 32, 0.98)); border:1px solid var(--border); box-shadow:0 20px 60px rgba(0,0,0,0.85);">
-    <div style="display:flex; justify-content:center; margin-bottom:10px; color:#38bdf8;"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
-    <div style="font-size:17px; font-weight:700; color:#fff; margin-bottom:6px;" id="eyeCareFinishedTitle">ĐÃ HẾT 50 PHÚT DÙNG MÁY TÍNH!</div>
-    <div style="font-size:12px; color:var(--text-muted); max-width:380px; margin-bottom:14px; line-height:1.5;">
-      Đã đến giờ nghỉ ngơi 10 phút. Hãy rời mắt khỏi màn hình để bảo vệ thị lực và nạp lại năng lượng cho não bộ.
-    </div>
-    
-    <!-- Auto Enforcement Countdown Pill -->
-    <div style="display:flex; align-items:center; justify-content:space-between; width:100%; max-width:380px; background:rgba(255, 255, 255, 0.05); border:1px solid var(--accent); border-radius:8px; padding:8px 14px; margin-bottom:16px;">
-      <div style="display:flex; align-items:center; gap:8px;">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        <span style="font-size:11.5px; font-weight:600; color:var(--text-primary);" id="eyeCareAutoEnforceLabel">Tự động kích hoạt giờ nghỉ sau:</span>
+    <div class="friction-box">
+      <div style="display:flex; justify-content:center; margin-bottom:10px; color:#38bdf8;"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <div style="font-size:17px; font-weight:700; color:#fff; margin-bottom:6px;" id="eyeCareFinishedTitle">ĐÃ HẾT 50 PHÚT DÙNG MÁY TÍNH!</div>
+      <div style="font-size:12px; color:var(--text-muted); max-width:380px; margin-bottom:14px; line-height:1.5;">
+        Đã đến giờ nghỉ ngơi 10 phút. Hãy rời mắt khỏi màn hình để bảo vệ thị lực và nạp lại năng lượng cho não bộ.
       </div>
-      <span style="font-size:13px; font-family:var(--mono); font-weight:700; color:var(--accent);" id="eyeCareCountdownSec">15s</span>
-    </div>
+      
+      <!-- Auto Enforcement Countdown Pill -->
+      <div style="display:flex; align-items:center; justify-content:space-between; width:100%; max-width:380px; background:rgba(255, 255, 255, 0.05); border:1px solid var(--accent); border-radius:8px; padding:8px 14px; margin-bottom:16px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span style="font-size:11.5px; font-weight:600; color:var(--text-primary);" id="eyeCareAutoEnforceLabel">Tự động kích hoạt giờ nghỉ sau:</span>
+        </div>
+        <span style="font-size:13px; font-family:var(--mono); font-weight:700; color:var(--accent);" id="eyeCareCountdownSec">15s</span>
+      </div>
 
-    <div style="display:flex; flex-direction:column; gap:8px; width:100%; max-width:380px; margin-bottom:20px; text-align:left;">
-      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:10px 14px; display:flex; align-items:center; gap:12px;">
-        <div style="color:#38bdf8; display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M3 12h3m12 0h3M12 3v3m0 12v3"/><circle cx="12" cy="12" r="9"/></svg></div>
-        <div>
-          <div style="font-size:12px; font-weight:600; color:#e2e8f0;">Quy tắc 20-20-20</div>
-          <div style="font-size:11px; color:#94a3b8;">Nhìn xa 6 mét (ngoài cửa sổ) trong ít nhất 20 giây</div>
+      <div style="display:flex; flex-direction:column; gap:8px; width:100%; max-width:380px; margin-bottom:20px; text-align:left;">
+        <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:10px 14px; display:flex; align-items:center; gap:12px;">
+          <div style="color:#38bdf8; display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M3 12h3m12 0h3M12 3v3m0 12v3"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <div>
+            <div style="font-size:12px; font-weight:600; color:#e2e8f0;">Quy tắc 20-20-20</div>
+            <div style="font-size:11px; color:#94a3b8;">Nhìn xa 6 mét (ngoài cửa sổ) trong ít nhất 20 giây</div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:10px 14px; display:flex; align-items:center; gap:12px;">
+          <div style="color:#38bdf8; display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+          <div>
+            <div style="font-size:12px; font-weight:600; color:#e2e8f0;">Chớp mắt & Uống nước</div>
+            <div style="font-size:11px; color:#94a3b8;">Uống 1 cốc nước ấm và chớp mắt chậm để giữ ẩm cho mắt</div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:10px 14px; display:flex; align-items:center; gap:12px;">
+          <div style="color:#38bdf8; display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+          <div>
+            <div style="font-size:12px; font-weight:600; color:#e2e8f0;">Đứng dậy vươn vai</div>
+            <div style="font-size:11px; color:#94a3b8;">Rời ghế, xoay nhẹ khớp cổ vai gáy để thả lỏng cơ thể</div>
+          </div>
         </div>
       </div>
-      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:10px 14px; display:flex; align-items:center; gap:12px;">
-        <div style="color:#38bdf8; display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
-        <div>
-          <div style="font-size:12px; font-weight:600; color:#e2e8f0;">Chớp mắt & Uống nước</div>
-          <div style="font-size:11px; color:#94a3b8;">Uống 1 cốc nước ấm và chớp mắt chậm để giữ ẩm cho mắt</div>
-        </div>
-      </div>
-      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:10px 14px; display:flex; align-items:center; gap:12px;">
-        <div style="color:#38bdf8; display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
-        <div>
-          <div style="font-size:12px; font-weight:600; color:#e2e8f0;">Đứng dậy vươn vai</div>
-          <div style="font-size:11px; color:#94a3b8;">Rời ghế, xoay nhẹ khớp cổ vai gáy để thả lỏng cơ thể</div>
-        </div>
-      </div>
-    </div>
 
-    <div style="display:flex; gap:10px;">
-      <button class="btn-hero-primary" style="padding:0 22px; height:38px; font-weight:600;" onclick="startEyeCareBreak()">Nghỉ mắt ngay</button>
-      <button class="btn-hero-ghost" style="padding:0 16px; height:38px;" onclick="extendEyeCareWork()">Dùng thêm 5 phút</button>
+      <div style="display:flex; gap:10px;">
+        <button class="btn-hero-primary" id="btnStartEyeCareBreak" style="padding:0 22px; height:38px; font-weight:600;" onclick="startEyeCareBreak()">Nghỉ mắt ngay</button>
+        <button class="btn-hero-ghost" id="btnExtendEyeCareWork" style="padding:0 16px; height:38px;" onclick="extendEyeCareWork()">Dùng thêm 5 phút</button>
+      </div>
     </div>
   </div>
 
   <!-- FRICTION BARRIER MODAL (When Distraction Detected) -->
   <div class="friction-modal" id="frictionModal">
-    <div style="display:flex; justify-content:center; margin-bottom:8px; color:#f59e0b;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-    <div style="font-size:15.5px; font-weight:700; color:#fff; margin-bottom:4px;">Dừng lại một chút</div>
-    <div style="font-size:11.5px; color:#38bdf8; font-weight:600; margin-bottom:10px; max-width:380px; word-break:break-word; background:rgba(6,182,212,0.1); border:1px solid rgba(6,182,212,0.22); border-radius:6px; padding:5px 12px;" id="frictionDetectedTitle">Phát hiện: Trang web / Ứng dụng giải trí</div>
-    <div style="font-size:12px; color:#94a3b8; max-width:380px; margin-bottom:16px; line-height:1.5;">
-      Cửa sổ này đang được xếp vào nhóm giải trí. Nếu bạn đang xem video bài giảng hoặc tra cứu tài liệu, hãy chọn xác nhận bên dưới.
-    </div>
-    <div style="display:flex; flex-direction:column; gap:8px; width:100%; max-width:320px;">
-      <button class="btn-hero-primary" style="padding:0 18px; height:36px; background:#0284c7;" onclick="pyCall('friction_allow_as_study', 'video')">Chỉ video / trang này là học bài</button>
-      <button class="btn-hero-ghost" id="btnFrictionAllowSession" style="padding:0 18px; height:34px; display:none; font-size:11.5px; border-color:rgba(56,189,248,0.35); color:#7dd3fc;" onclick="pyCall('friction_allow_as_study', 'session')">Cho phép cả ca này học trên YouTube</button>
-      <button class="btn-hero-ghost" style="padding:0 18px; height:36px; border-color:rgba(16,185,129,0.4); color:#10b981;" onclick="pyCall('friction_back_to_study')">Quay lại bàn học ngay</button>
-      <button class="btn-hero-ghost" style="padding:0 16px; height:34px; font-size:11.5px; color:#94a3b8;" id="btnFrictionAllow" onclick="pyCall('friction_allow_distraction')">Mở giải trí tạm (2 phút)</button>
+    <div class="friction-box">
+      <div style="display:flex; justify-content:center; margin-bottom:8px; color:#f59e0b;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <div style="font-size:15.5px; font-weight:700; color:#fff; margin-bottom:4px;">Dừng lại một chút</div>
+      <div style="font-size:11.5px; color:#38bdf8; font-weight:600; margin-bottom:10px; max-width:380px; word-break:break-word; background:rgba(6,182,212,0.1); border:1px solid rgba(6,182,212,0.22); border-radius:6px; padding:5px 12px;" id="frictionDetectedTitle">Phát hiện: Trang web / Ứng dụng giải trí</div>
+      <div style="font-size:12px; color:#94a3b8; max-width:380px; margin-bottom:16px; line-height:1.5;">
+        Cửa sổ này đang được xếp vào nhóm giải trí. Nếu bạn đang xem video bài giảng hoặc tra cứu tài liệu, hãy chọn xác nhận bên dưới.
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; width:100%; max-width:320px;">
+        <button class="btn-hero-primary" id="btnFrictionAllowVideo" style="padding:0 18px; height:36px; background:#0284c7;" onclick="handleFrictionAction('allow_study', 'video')">Chỉ video / trang này là học bài</button>
+        <button class="btn-hero-ghost" id="btnFrictionAllowSession" style="padding:0 18px; height:34px; display:none; font-size:11.5px; border-color:rgba(56,189,248,0.35); color:#7dd3fc;" onclick="handleFrictionAction('allow_study', 'session')">Cho phép cả ca này học trên YouTube</button>
+        <button class="btn-hero-ghost" id="btnFrictionBackStudy" style="padding:0 18px; height:36px; border-color:rgba(16,185,129,0.4); color:#10b981;" onclick="handleFrictionAction('back_to_study')">Quay lại bàn học ngay</button>
+        <div style="display:flex; gap:6px; width:100%;">
+          <button class="btn-hero-ghost" style="flex:1; padding:0 10px; height:34px; font-size:11.5px; color:#94a3b8;" id="btnFrictionAllow" onclick="handleFrictionAction('allow_distraction', 2)">Mở giải trí tạm (2 phút)</button>
+          <button class="btn-hero-ghost" style="padding:0 12px; height:34px; font-size:11.5px; color:#94a3b8; white-space:nowrap;" id="btnFrictionAllow5" onclick="handleFrictionAction('allow_distraction', 5)">Mở tạm 5 phút</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -6762,6 +6840,14 @@ body[data-fx="pixel"] .ambient-pill.active {
     let frictionCountSec = 3;
     let frictionTimer = null;
     let cachedPurityData = null;
+    let currentTab = "study";
+    let appVersion = "v2.3.1";
+    let isSubmittingReflection = false;
+    let isEyeCareActionBusy = false;
+    let isFrictionActionBusy = false;
+    let isBreakActionBusy = false;
+    let clearTasksConfirmTimer = null;
+    let clearParkingConfirmTimer = null;
 
     // =========================================================================
     // SWISS DIAL TICKS (60 Precision Minute Marks)
@@ -6804,9 +6890,18 @@ body[data-fx="pixel"] .ambient-pill.active {
     }
 
     let lastMiniToggleTime = 0;
+    function isAnyModalOpenForShortcuts() {
+      return !!document.querySelector(
+        "#reflectionModal.active, #eyeCareFinishedModal.active, #frictionModal.active, #restModalOverlay.active, .modal-backdrop.active"
+      );
+    }
+
     function requestToggleMiniMode(e) {
       if (e) {
         e.stopPropagation();
+      }
+      if (appState === "BREAK" || isAnyModalOpenForShortcuts()) {
+        return;
       }
       const now = Date.now();
       if (now - lastMiniToggleTime < 400) {
@@ -6840,16 +6935,97 @@ body[data-fx="pixel"] .ambient-pill.active {
       }
     }
 
+    window.openQuickBrainDump = function() {
+      if (document.body.classList.contains("mini-mode")) {
+        document.body.classList.remove("mini-mode");
+        pyCall("restore_full_window");
+      }
+      switchTab('parking');
+      setTimeout(() => {
+        const inp = document.getElementById("tab2CaptureInput");
+        if (inp) { inp.focus(); inp.select(); }
+      }, 50);
+    };
+
+    window.closeAllTransitionModals = function() {
+      ["reflectionModal", "eyeCareFinishedModal", "frictionModal", "themePopover"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("active");
+      });
+      document.querySelectorAll(".modal-backdrop.active").forEach(m => m.classList.remove("active"));
+      clearInterval(reflTimer);
+      reflTimer = null;
+      clearInterval(eyeCareCountdownTimer);
+      eyeCareCountdownTimer = null;
+      clearInterval(frictionTimer);
+      frictionTimer = null;
+      isSubmittingReflection = false;
+      isEyeCareActionBusy = false;
+      isFrictionActionBusy = false;
+      const submitReflBtn = document.getElementById("btnSubmitReflection");
+      if (submitReflBtn) submitReflBtn.disabled = false;
+      const eyeStartBtn = document.getElementById("btnStartEyeCareBreak");
+      const eyeExtBtn = document.getElementById("btnExtendEyeCareWork");
+      if (eyeStartBtn) eyeStartBtn.disabled = false;
+      if (eyeExtBtn) eyeExtBtn.disabled = false;
+      ["btnFrictionAllowVideo", "btnFrictionAllowSession", "btnFrictionBackStudy", "btnFrictionAllow", "btnFrictionAllow5"].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.disabled = false;
+      });
+    };
+
+    window.showPreBreakWarning = function(secondsLeft) {
+      const container = document.getElementById("toastContainer");
+      if (!container) return;
+      const oldBanner = document.getElementById("preBreakWarningToast");
+      if (oldBanner) oldBanner.remove();
+
+      const sec = Math.max(1, parseInt(secondsLeft, 10) || 60);
+      const label = sec >= 60 ? `${Math.round(sec / 60)} phút` : `${sec} giây`;
+      const toast = document.createElement("div");
+      toast.id = "preBreakWarningToast";
+      toast.className = "toast-pill";
+      toast.style.cssText = "border-color: rgba(56, 189, 248, 0.45); background: rgba(15, 23, 42, 0.96); gap: 8px;";
+      toast.innerHTML = `
+        <span>⏳ Sắp đến giờ nghỉ sau ${label}</span>
+        <button id="btnPreBreakExtend5" style="background:rgba(56,189,248,0.18); border:1px solid rgba(56,189,248,0.45); color:#7dd3fc; border-radius:999px; padding:2px 8px; font-size:11px; font-weight:600; cursor:pointer;">+5 phút</button>
+        <button id="btnPreBreakDismiss" style="background:none; border:none; color:#94a3b8; cursor:pointer; font-size:11px; padding:0 2px;">✕</button>
+      `;
+      container.appendChild(toast);
+      const extBtn = document.getElementById("btnPreBreakExtend5");
+      const disBtn = document.getElementById("btnPreBreakDismiss");
+      if (extBtn) {
+        extBtn.onclick = () => {
+          extBtn.disabled = true;
+          pyCall("extend_current_focus", 5).then(() => {
+            toast.remove();
+            showToast("✓ Đã gia hạn thêm 5 phút cho ca hiện tại!");
+          }).catch(() => {
+            extBtn.disabled = false;
+          });
+        };
+      }
+      if (disBtn) {
+        disBtn.onclick = () => toast.remove();
+      }
+      setTimeout(() => {
+        if (toast && toast.parentNode) toast.remove();
+      }, 15000);
+    };
+
     // Spacebar, Escape & Global Hotkeys
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeThemeModal();
         closeCustomTimerModal();
         closeGoalPresetsModal();
-        closePurityReportModal();
-        closeMovieFinishedModal();
+        closeLeisureModal();
         if (typeof closeUpdateModal === "function") closeUpdateModal();
-      } else if (e.code === "Space" && e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
+      } else if (e.code === "Space" && e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA" && !e.target.isContentEditable) {
+        if (e.repeat) {
+          e.preventDefault();
+          return;
+        }
         if (document.querySelector(".modal.active, .modal-backdrop.active, .rest-modal-overlay.active, .reflection-modal.active, .friction-modal.active")) return;
         e.preventDefault();
         if (appState !== "BREAK") {
@@ -6857,16 +7033,14 @@ body[data-fx="pixel"] .ambient-pill.active {
         }
       } else if (e.code === "KeyD" && e.ctrlKey && e.shiftKey) {
         e.preventDefault();
-        switchTab('parking');
-        setTimeout(() => {
-          const inp = document.getElementById("tab2CaptureInput");
-          if (inp) { inp.focus(); inp.select(); }
-        }, 50);
+        window.openQuickBrainDump();
       } else if (e.code === "F8" || (e.code === "KeyM" && (e.ctrlKey || e.altKey))) {
         e.preventDefault();
+        if (appState === "BREAK" || isAnyModalOpenForShortcuts()) return;
         requestToggleMiniMode();
       } else if (e.code === "F9") {
         e.preventDefault();
+        if (appState === "BREAK" || isAnyModalOpenForShortcuts()) return;
         openLeisureModal();
       }
     });
@@ -6877,7 +7051,47 @@ body[data-fx="pixel"] .ambient-pill.active {
     let currentAppMode = "study"; // "study" or "eyecare"
     let isYoutubeFbStudyAllowed = false;
 
-    function switchAppMode(mode) {
+    function syncDurationPillsUI(focusMin, breakMin, mode) {
+      const activeMode = mode || currentAppMode || "study";
+      const f = parseInt(focusMin, 10) || 50;
+      const b = parseInt(breakMin, 10) || 10;
+
+      document.querySelectorAll("#studyDurationGroup .duration-pill").forEach(p => p.classList.remove("active"));
+      const tab1Pill = document.getElementById(`durPill${f}`);
+      if (tab1Pill) {
+        if (activeMode === "eyecare") {
+          const expectedBreak = (f === 50 || f === 60) ? 10 : 5;
+          if (b === expectedBreak) tab1Pill.classList.add("active");
+        } else {
+          tab1Pill.classList.add("active");
+        }
+      }
+
+      if (activeMode === "study") {
+        document.querySelectorAll("#btnPreset5010, #btnPreset2505, #btnPreset9020").forEach(btn => btn.classList.remove("active"));
+        if (f === 50 && b === 10) document.getElementById("btnPreset5010")?.classList.add("active");
+        if (f === 25 && b === 5) document.getElementById("btnPreset2505")?.classList.add("active");
+        if (f === 90 && b === 20) document.getElementById("btnPreset9020")?.classList.add("active");
+      }
+
+      const sInp = document.getElementById("customMinutesInput");
+      const bInp = document.getElementById("customBreakMinutesInput");
+      if (sInp) sInp.value = f;
+      if (bInp) bInp.value = b;
+      const modalPresetBtns = document.querySelectorAll("#customTimerModal .pill-btn[onclick*='setPresetCycle']");
+      modalPresetBtns.forEach(btn => btn.classList.remove("active"));
+      if (f === 25 && b === 5 && modalPresetBtns[0]) modalPresetBtns[0].classList.add("active");
+      if (f === 50 && b === 10 && modalPresetBtns[1]) modalPresetBtns[1].classList.add("active");
+      if (f === 90 && b === 20 && modalPresetBtns[2]) modalPresetBtns[2].classList.add("active");
+    }
+
+    function switchAppMode(mode, silent = false) {
+      if (!silent && mode === currentAppMode) return;
+      if (!silent && (appState === "FOCUS" || appState === "PAUSED")) {
+        if (!window.confirm("Ca hiện tại đang chạy. Chuyển chế độ sẽ đặt lại đồng hồ về trạng thái sẵn sàng. Bạn có chắc muốn chuyển?")) {
+          return;
+        }
+      }
       currentAppMode = mode;
       document.querySelectorAll(".mode-segment-btn").forEach(b => b.classList.remove("active"));
       if (mode === "eyecare") {
@@ -6887,8 +7101,7 @@ body[data-fx="pixel"] .ambient-pill.active {
         document.getElementById("eyeCareGuideWrapper").style.display = "flex";
         document.getElementById("tab1TitleText").innerText = "Bảo Vệ Mắt";
         document.getElementById("btnToggleYtbStudy").style.display = "none";
-        
-        // Setup Eye Care durations: 50, 45, 60, 30 + Custom
+
         document.getElementById("studyDurationGroup").innerHTML = `
           <button class="duration-pill active" id="durPill50" onclick="quickSetTimer(50)">50/10'</button>
           <button class="duration-pill" id="durPill45" onclick="quickSetTimer(45)">45/5'</button>
@@ -6896,8 +7109,10 @@ body[data-fx="pixel"] .ambient-pill.active {
           <button class="duration-pill" id="durPill30" onclick="quickSetTimer(30)">30/5'</button>
           <button class="duration-pill custom-btn" onclick="openCustomTimerModal()">Tùy chỉnh...</button>
         `;
-        pyCall("set_app_mode", "eyecare");
-        // toast removed
+        const ecFocus = (currentAppConfig && currentAppConfig.eyecare_focus_minutes) || 50;
+        const ecBreak = (currentAppConfig && currentAppConfig.eyecare_break_minutes) || 10;
+        syncDurationPillsUI(ecFocus, ecBreak, "eyecare");
+        if (!silent) pyCall("set_app_mode", "eyecare");
       } else {
         document.getElementById("btnModeStudy").classList.add("active");
         document.getElementById("studyChecklistWrapper").style.display = "flex";
@@ -6906,7 +7121,6 @@ body[data-fx="pixel"] .ambient-pill.active {
         document.getElementById("tab1TitleText").innerText = "Bàn Học";
         document.getElementById("btnToggleYtbStudy").style.display = "inline-flex";
 
-        // Setup Study durations: 25, 45, 50, 90, 120 + Custom
         document.getElementById("studyDurationGroup").innerHTML = `
           <button class="duration-pill" id="durPill25" onclick="quickSetTimer(25)">25'</button>
           <button class="duration-pill" id="durPill45" onclick="quickSetTimer(45)">45'</button>
@@ -6915,37 +7129,39 @@ body[data-fx="pixel"] .ambient-pill.active {
           <button class="duration-pill" id="durPill120" onclick="quickSetTimer(120)">120'</button>
           <button class="duration-pill custom-btn" onclick="openCustomTimerModal()">Tùy chỉnh...</button>
         `;
-        pyCall("set_app_mode", "study");
-        // toast removed
+        const stFocus = (currentAppConfig && currentAppConfig.focus_minutes) || 50;
+        const stBreak = (currentAppConfig && currentAppConfig.break_minutes) || 10;
+        syncDurationPillsUI(stFocus, stBreak, "study");
+        if (!silent) pyCall("set_app_mode", "study");
       }
     }
 
-    function toggleYoutubeFbStudy() {
-      isYoutubeFbStudyAllowed = !isYoutubeFbStudyAllowed;
+    window.syncYoutubeStudyBtn = function(enabled) {
+      isYoutubeFbStudyAllowed = !!enabled;
       const btn1 = document.getElementById("btnToggleYtbStudy");
       const btn2 = document.getElementById("tab3ToggleYtbStudy");
       [btn1, btn2].forEach(b => {
         if (!b) return;
         if (isYoutubeFbStudyAllowed) {
           b.classList.add("active");
-          b.innerHTML = `<span>✓ Đang cho phép YouTube/FB học bài</span>`;
+          b.innerHTML = `<span>✓ YouTube/FB: Học</span>`;
         } else {
           b.classList.remove("active");
           b.innerHTML = `<span>YouTube/FB học bài</span>`;
         }
       });
+    };
+
+    function toggleYoutubeFbStudy() {
+      window.syncYoutubeStudyBtn(!isYoutubeFbStudyAllowed);
       pyCall("set_youtube_fb_study", isYoutubeFbStudyAllowed);
-      if (isYoutubeFbStudyAllowed) {
-        // toast removed
-      } else {
-        // toast removed
-      }
     }
 
     // =========================================================================
     // TAB NAVIGATION
     // =========================================================================
     function switchTab(tabKey) {
+      currentTab = tabKey;
       document.querySelectorAll(".tab-pill").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
 
@@ -7029,7 +7245,8 @@ body[data-fx="pixel"] .ambient-pill.active {
         chk.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>`;
         chk.onclick = (e) => {
           e.stopPropagation();
-          pyCall("toggle_task", idx);
+          if (task.id) pyCall("toggle_task_by_id", task.id);
+          else pyCall("toggle_task", idx);
           task.done = !task.done;
           // Auto-promote next unfinished task if current active focus task was just completed
           if (task.done && idx === activeTaskIndex) {
@@ -7045,20 +7262,24 @@ body[data-fx="pixel"] .ambient-pill.active {
         // Text Input (Clicking/Focusing selects as active focus goal)
         const input = document.createElement("input");
         input.className = "task-input-field";
+        input.maxLength = 500;
         input.value = task.text;
         input.title = "Nhấp để chỉnh sửa hoặc chọn làm mục tiêu trọng tâm";
         input.onfocus = () => {
           if (activeTaskIndex !== idx) {
             activeTaskIndex = idx;
-            pyCall("set_active_task", idx);
+            if (task.id) pyCall("set_active_task_by_id", task.id);
+            else pyCall("set_active_task", idx);
             renderTasksList();
             updateHeroActiveTarget();
-            // toast removed
           }
         };
         input.onchange = () => {
-          task.text = input.value;
-          pyCall("update_task_text", idx, input.value);
+          const cleanText = input.value.slice(0, 500);
+          input.value = cleanText;
+          task.text = cleanText;
+          if (task.id) pyCall("update_task_text_by_id", task.id, cleanText);
+          else pyCall("update_task_text", idx, cleanText);
           updateHeroActiveTarget();
         };
         input.onkeydown = (e) => {
@@ -7093,7 +7314,8 @@ body[data-fx="pixel"] .ambient-pill.active {
         trash.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
         trash.onclick = (e) => {
           e.stopPropagation();
-          pyCall("delete_task", idx);
+          if (task.id) pyCall("delete_task_by_id", task.id);
+          else pyCall("delete_task", idx);
           tasks.splice(idx, 1);
           if (idx < activeTaskIndex) activeTaskIndex--;
           if (activeTaskIndex >= tasks.length) activeTaskIndex = Math.max(0, tasks.length - 1);
@@ -7138,7 +7360,7 @@ body[data-fx="pixel"] .ambient-pill.active {
       if (e.key === "Enter") {
         e.preventDefault();
         const input = document.getElementById("newTaskInput");
-        const val = input.value.trim();
+        const val = input.value.trim().slice(0, 500);
         if (val) {
           const hadUnfinished = tasks.some(t => !t.done);
           pyCall("add_task", val);
@@ -7146,17 +7368,35 @@ body[data-fx="pixel"] .ambient-pill.active {
           if (!hadUnfinished) activeTaskIndex = tasks.length - 1;
           input.value = "";
           renderTasksList();
-          // toast removed
         }
       }
     }
 
     function clearAllTasks() {
+      const btn = document.getElementById("btnClearTasksList");
+      const labelSpan = btn ? btn.querySelector("span") : null;
+      if (btn && btn.dataset.confirmPending !== "1") {
+        btn.dataset.confirmPending = "1";
+        if (labelSpan) labelSpan.innerText = "Bấm lần nữa để xóa hết";
+        btn.style.color = "var(--rose)";
+        clearTimeout(clearTasksConfirmTimer);
+        clearTasksConfirmTimer = setTimeout(() => {
+          btn.dataset.confirmPending = "0";
+          if (labelSpan) labelSpan.innerText = "Xóa hết";
+          btn.style.color = "";
+        }, 3000);
+        return;
+      }
+      clearTimeout(clearTasksConfirmTimer);
+      if (btn) {
+        btn.dataset.confirmPending = "0";
+        if (labelSpan) labelSpan.innerText = "Xóa hết";
+        btn.style.color = "";
+      }
       pyCall("clear_all_tasks");
       tasks = [];
       activeTaskIndex = 0;
       renderTasksList();
-      // toast removed
     }
 
     function focusChecklistInput() {
@@ -7195,34 +7435,41 @@ body[data-fx="pixel"] .ambient-pill.active {
     // =========================================================================
     function quickSetTimer(minutes) {
       if (appState === "FOCUS" || appState === "PAUSED") {
-        showToast("⏳ Ca học đang diễn ra. Vui lòng bấm 'Đặt lại' trước nếu muốn đổi thời lượng!");
-        return;
+        if (!window.confirm("Ca hiện tại đang chạy. Đổi thời lượng sẽ đặt lại đồng hồ về trạng thái sẵn sàng. Bạn có chắc muốn đổi?")) {
+          return;
+        }
       }
-      document.querySelectorAll(".duration-pill").forEach(p => p.classList.remove("active"));
-      const pill = document.getElementById(`durPill${minutes}`);
-      if (pill) pill.classList.add("active");
-
       currentMode = "focus";
       document.body.classList.remove("movie-mode-active");
 
       if (currentAppMode === "eyecare") {
         const breakM = (minutes >= 50) ? 10 : 5;
-        pyCall("apply_preset", minutes, breakM);
-        // toast removed
+        if (currentAppConfig) {
+          currentAppConfig.eyecare_focus_minutes = minutes;
+          currentAppConfig.eyecare_break_minutes = breakM;
+        }
+        syncDurationPillsUI(minutes, breakM, "eyecare");
+        pyCall("apply_eyecare_preset", minutes, breakM);
       } else {
-        pyCall("set_custom_timer", minutes, "focus");
-        // toast removed
+        const breakM = (minutes >= 90) ? 20 : ((minutes <= 30) ? 5 : 10);
+        if (currentAppConfig) {
+          currentAppConfig.focus_minutes = minutes;
+          currentAppConfig.break_minutes = breakM;
+        }
+        syncDurationPillsUI(minutes, breakM, "study");
+        pyCall("apply_preset", minutes, breakM);
       }
     }
 
     function openCustomTimerModal() {
       const modal = document.getElementById("customTimerModal");
       modal.classList.add("active");
-      document.getElementById("customMinutesInput").value = Math.round(totalTargetSeconds / 60) || 50;
-      const breakInput = document.getElementById("customBreakMinutesInput");
-      if (breakInput) {
-        breakInput.value = (currentAppConfig && currentAppConfig.break_minutes) || 10;
-      }
+      const curF = Math.round(totalTargetSeconds / 60) || 50;
+      const curB = (currentAppMode === "eyecare")
+        ? ((currentAppConfig && currentAppConfig.eyecare_break_minutes) || 10)
+        : ((currentAppConfig && currentAppConfig.break_minutes) || 10);
+      syncDurationPillsUI(curF, curB, currentAppMode);
+      setTargetSessions(targetSessions, true);
       setTimeout(() => {
         const inp = document.getElementById("customMinutesInput");
         if (inp) { inp.focus(); inp.select(); }
@@ -7240,12 +7487,15 @@ body[data-fx="pixel"] .ambient-pill.active {
       if (sInp) sInp.value = studyMins;
       if (bInp) bInp.value = breakMins;
       if (btn) {
-        document.querySelectorAll("#customTimerModal .pill-btn").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll("#customTimerModal .pill-btn[onclick*='setPresetCycle']").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
       }
     }
 
     function openLeisureModal() {
+      if (appState === "BREAK" || isAnyModalOpenForShortcuts()) {
+        return;
+      }
       const modal = document.getElementById("leisureTimerModal");
       if (modal) {
         modal.classList.add("active");
@@ -7262,6 +7512,11 @@ body[data-fx="pixel"] .ambient-pill.active {
     }
 
     function startLeisureTimer(minutes) {
+      if (appState === "FOCUS" || appState === "PAUSED") {
+        if (!window.confirm("Ca hiện tại đang chạy. Bắt đầu hẹn giờ giải lao sẽ kết thúc ca hiện tại. Bạn có chắc muốn chuyển?")) {
+          return;
+        }
+      }
       closeLeisureModal();
       document.querySelectorAll(".duration-pill").forEach(p => p.classList.remove("active"));
       currentMode = "movie";
@@ -7278,15 +7533,32 @@ body[data-fx="pixel"] .ambient-pill.active {
     }
 
     function applyCustomTimerMinutes() {
-      const focusM = parseInt(document.getElementById("customMinutesInput").value) || 50;
+      const focusM = Math.max(1, Math.min(360, parseInt(document.getElementById("customMinutesInput").value, 10) || 50));
       const breakInput = document.getElementById("customBreakMinutesInput");
-      const breakM = breakInput ? (parseInt(breakInput.value) || 10) : 10;
+      const breakM = Math.max(1, Math.min(60, breakInput ? (parseInt(breakInput.value, 10) || 10) : 10));
+      if (appState === "FOCUS" || appState === "PAUSED") {
+        if (!window.confirm("Ca hiện tại đang chạy. Áp dụng chu kỳ mới sẽ đặt lại đồng hồ về trạng thái sẵn sàng. Bạn có chắc muốn áp dụng?")) {
+          return;
+        }
+      }
       closeCustomTimerModal();
-      document.querySelectorAll(".duration-pill").forEach(p => p.classList.remove("active"));
       currentMode = "focus";
       document.body.classList.remove("movie-mode-active");
-      pyCall("apply_preset", focusM, breakM);
-      // toast removed
+      if (currentAppMode === "eyecare") {
+        if (currentAppConfig) {
+          currentAppConfig.eyecare_focus_minutes = focusM;
+          currentAppConfig.eyecare_break_minutes = breakM;
+        }
+        syncDurationPillsUI(focusM, breakM, "eyecare");
+        pyCall("apply_eyecare_preset", focusM, breakM);
+      } else {
+        if (currentAppConfig) {
+          currentAppConfig.focus_minutes = focusM;
+          currentAppConfig.break_minutes = breakM;
+        }
+        syncDurationPillsUI(focusM, breakM, "study");
+        pyCall("apply_preset", focusM, breakM);
+      }
     }
 
     function startMovieTimer(minutes) {
@@ -7295,119 +7567,57 @@ body[data-fx="pixel"] .ambient-pill.active {
       currentMode = "movie";
       document.body.classList.add("movie-mode-active");
       pyCall("set_custom_timer", minutes, "movie");
-      showToast(`Đã hẹn giờ xem phim: ${minutes} phút`);
+      showToast(`Đã hẹn giờ giải lao: ${minutes} phút`);
       updateHeroActiveTarget();
     }
 
-    window.showMovieFinishedModal = function(purityData) {
-      cachedPurityData = purityData;
+    window.showMovieFinishedModal = function(minutesOrData) {
+      window.closeAllTransitionModals();
+      if (document.body.classList.contains("mini-mode")) {
+        document.body.classList.remove("mini-mode");
+        pyCall("restore_full_window");
+      }
+      let mins = Math.round(totalTargetSeconds / 60) || 30;
+      if (typeof minutesOrData === "number" && !Number.isNaN(minutesOrData)) {
+        mins = Math.max(1, Math.round(minutesOrData));
+      } else if (minutesOrData && typeof minutesOrData === "object") {
+        cachedPurityData = minutesOrData;
+        if (minutesOrData.minutes) mins = minutesOrData.minutes;
+      }
       const modal = document.getElementById("movieFinishedModal");
-      modal.classList.add("active");
-      const mins = Math.round(totalTargetSeconds / 60);
-      document.getElementById("movieFinishedNotice").innerText = 
-        `Bạn đã xem trọn vẹn ${mins} phút. Hãy tắt màn hình, chớp mắt và đi lại thả lỏng cơ thể để bảo vệ thị giác và giấc ngủ nhé!`;
+      if (modal) modal.classList.add("active");
+      const notice = document.getElementById("movieFinishedNotice");
+      if (notice) {
+        notice.innerText = `Bạn đã hoàn thành ${mins} phút giải lao tự do. Hãy tắt bớt tab giải trí, chớp mắt và quay lại nhịp tập trung nhé!`;
+      }
     };
 
     function closeMovieFinishedModal() {
-      document.getElementById("movieFinishedModal").classList.remove("active");
+      const modal = document.getElementById("movieFinishedModal");
+      if (modal) modal.classList.remove("active");
       currentMode = "focus";
       document.body.classList.remove("movie-mode-active");
-      quickSetTimer(50);
+      const fMin = (currentAppMode === "eyecare")
+        ? ((currentAppConfig && currentAppConfig.eyecare_focus_minutes) || 50)
+        : ((currentAppConfig && currentAppConfig.focus_minutes) || 50);
+      const bMin = (currentAppMode === "eyecare")
+        ? ((currentAppConfig && currentAppConfig.eyecare_break_minutes) || 10)
+        : ((currentAppConfig && currentAppConfig.break_minutes) || 10);
+      syncDurationPillsUI(fMin, bMin, currentAppMode);
+      pyCall("set_custom_timer", fMin, "focus");
     }
 
     function extendMovieTimer(extraMinutes) {
-      document.getElementById("movieFinishedModal").classList.remove("active");
+      const modal = document.getElementById("movieFinishedModal");
+      if (modal) modal.classList.remove("active");
       startMovieTimer(extraMinutes);
     }
 
     // =========================================================================
-    // PURITY REPORT & APP USAGE MODAL
+    // PURITY REPORT REDIRECT (Tab 3 Analytics)
     // =========================================================================
     function openPurityReportModal() {
       switchTab('analytics');
-    }
-
-    function closePurityReportModal() {
-      const m = document.getElementById("purityReportModal");
-      if (m) m.classList.remove("active");
-    }
-
-    window.showPurityReportModal = function(data) {
-      renderPurityModalContent(data);
-      document.getElementById("purityReportModal").classList.add("active");
-    };
-
-    function renderPurityModalContent(data) {
-      if (!data) return;
-      cachedPurityData = data;
-
-      const score = data.purity_percent !== undefined ? data.purity_percent : 100;
-      document.getElementById("reportPurityScore").innerText = `${score}%`;
-      
-      const headline = document.getElementById("reportPurityHeadline");
-      if (score >= 90) {
-        headline.innerText = "XUẤT SẮC • TRẠNG THÁI DÒNG CHẢY SÂU";
-        headline.style.color = "var(--emerald-light)";
-      } else if (score >= 75) {
-        headline.innerText = "KHÁ TỐT • CẦN GIẢM MỞ TAB NGOÀI";
-        headline.style.color = "var(--amber)";
-      } else {
-        headline.innerText = "CẦN CẢI THIỆN ĐỘ TẬP TRUNG";
-        headline.style.color = "var(--rose)";
-      }
-
-      document.getElementById("reportPureTime").innerText = data.pure_str || "50 phút";
-      document.getElementById("reportDistractedTime").innerText = data.distracted_str || "0 giây";
-
-      // Render App Breakdown
-      const breakdownContainer = document.getElementById("reportAppBreakdownList");
-      breakdownContainer.innerHTML = "";
-
-      if (data.breakdown && data.breakdown.length > 0) {
-        data.breakdown.forEach(item => {
-          const row = document.createElement("div");
-          row.className = "app-breakdown-row";
-          row.innerHTML = `
-            <div class="app-info-line">
-              <span class="app-name">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg>
-                ${item.app}
-              </span>
-              <span class="app-duration-tag">${item.time_str} (${item.percent}%)</span>
-            </div>
-            <div class="app-bar-track">
-              <div class="app-bar-fill" style="width: ${item.percent}%;"></div>
-            </div>
-          `;
-          breakdownContainer.appendChild(row);
-        });
-      } else {
-        breakdownContainer.innerHTML = `
-          <div style="text-align:center; padding:12px; color:var(--text-muted); font-size:11px;">
-            ✓ Không phát hiện trang web hoặc ứng dụng xao nhãng nào trong ca này!
-          </div>
-        `;
-      }
-
-      // Render Incident Timeline
-      const timelineContainer = document.getElementById("reportIncidentTimeline");
-      timelineContainer.innerHTML = "";
-
-      if (data.events && data.events.length > 0) {
-        data.events.forEach(ev => {
-          const item = document.createElement("div");
-          item.className = "timeline-item";
-          item.innerHTML = `
-            <span class="timeline-time">${ev.time}</span>
-            <span style="color:var(--rose);">[${ev.keyword}]</span>
-            <span style="flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${ev.title}</span>
-            <span style="font-family:var(--mono); color:var(--text-dim);">${ev.duration}s</span>
-          `;
-          timelineContainer.appendChild(item);
-        });
-      } else {
-        timelineContainer.innerHTML = `<div style="color:var(--text-dim); font-size:11px;">Không có sự kiện vi phạm ngoài lề.</div>`;
-      }
     }
 
     
@@ -7455,15 +7665,51 @@ body[data-fx="pixel"] .ambient-pill.active {
       return lines.join("\n");
     }
 
+    function getScopedAnalyticsData() {
+      if (analyticsScope === "daily") {
+        if (selectedHistoryDate && historyDateReport) return historyDateReport;
+        if (analyticsBundle && analyticsBundle.daily) return analyticsBundle.daily;
+      } else if (analyticsScope === "sessions" && analyticsBundle) {
+        const sessions = analyticsBundle.sessions || [];
+        const curSess = analyticsBundle.current_session || {};
+        const allSessChoices = [...sessions];
+        if (curSess.total_tracked_seconds > 0 || curSess.is_active) {
+          allSessChoices.push({ ...curSess, is_live: true });
+        }
+        const chosen = allSessChoices.find(s => s.session === selectedSessionNum);
+        if (chosen) return chosen;
+      } else if (analyticsScope === "current" && analyticsBundle && analyticsBundle.current_session) {
+        return analyticsBundle.current_session;
+      }
+      return cachedPurityData;
+    }
+
     function copyPuritySummary() {
-      if (!cachedPurityData) {
-        pyCall("get_purity_report").then(data => {
-          cachedPurityData = data;
-          copyPuritySummary();
-        });
+      const scopedData = getScopedAnalyticsData();
+      if (!scopedData) {
+        if (analyticsScope === "daily" && selectedHistoryDate) {
+          pyCall("get_date_analytics", selectedHistoryDate).then(rep => {
+            if (rep) {
+              historyDateReport = rep;
+              cachedPurityData = rep;
+              copyPuritySummary();
+            }
+          }).catch(() => showToast("⚠️ Không thể tải dữ liệu để sao chép."));
+          return;
+        }
+        pyCall("get_analytics_bundle").then(bundle => {
+          if (bundle) {
+            analyticsBundle = bundle;
+            const d = getScopedAnalyticsData();
+            if (d) {
+              cachedPurityData = d;
+              copyPuritySummary();
+            }
+          }
+        }).catch(() => showToast("⚠️ Không thể tải dữ liệu để sao chép."));
         return;
       }
-      const text = buildPuritySummaryText(cachedPurityData);
+      const text = buildPuritySummaryText(scopedData);
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(() => {
@@ -7478,32 +7724,33 @@ body[data-fx="pixel"] .ambient-pill.active {
     }
 
     // =========================================================================
-    // QUICK DISTRACTION CAPTURE (Sổ Xao Nhãng)
+    // BRAIN DUMP (Sổ Ý Tưởng)
     // =========================================================================
-    function handleQuickCaptureKeydown(e) {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        submitQuickCapture();
+    function clearParkingLotWithConfirm() {
+      const btn = document.getElementById("btnClearParkingLot");
+      if (btn && btn.dataset.confirmPending !== "1") {
+        btn.dataset.confirmPending = "1";
+        btn.innerText = "Bấm lần nữa để xóa hết";
+        clearTimeout(clearParkingConfirmTimer);
+        clearParkingConfirmTimer = setTimeout(() => {
+          btn.dataset.confirmPending = "0";
+          btn.innerText = "Xóa hết";
+        }, 3000);
+        return;
       }
-    }
-
-    function submitQuickCapture() {
-      const input = document.getElementById("quickCaptureInput") || document.getElementById("tab2CaptureInput");
-      if (!input) return;
-      const val = input.value.trim();
-      if (!val) return;
-      pyCall("save_quick_dump", val);
-      const now = new Date();
-      const timeStr = `${now.getHours().toString().padStart(2, "0")}:${now.getMinutes().toString().padStart(2, "0")}`;
-      parkingNotes.unshift({ time: timeStr, text: val, resolved: false, type: "manual" });
-      input.value = "";
+      clearTimeout(clearParkingConfirmTimer);
+      if (btn) {
+        btn.dataset.confirmPending = "0";
+        btn.innerText = "Xóa hết";
+      }
+      parkingNotes = [];
       renderParkingList();
-      showToast("✓ Đã cất vào Sổ Xao Nhãng. Tiếp tục nhé!");
+      pyCall("clear_parking_lot");
     }
 
     function submitTab2Capture() {
       const input = document.getElementById("tab2CaptureInput");
-      const val = input.value.trim();
+      const val = input.value.trim().slice(0, 500);
       if (!val) return;
       pyCall("save_quick_dump", val);
       const now = new Date();
@@ -7548,13 +7795,10 @@ body[data-fx="pixel"] .ambient-pill.active {
         chk.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>`;
         chk.onclick = () => {
           note.resolved = !note.resolved;
-          pyCall("toggle_parking_resolved", idx);
+          if (note.id) pyCall("toggle_parking_resolved_by_id", note.id);
+          else pyCall("toggle_parking_resolved", idx);
           renderParkingList();
         };
-
-        const tag = document.createElement("span");
-        tag.className = `tag-badge ${note.type === 'detected' ? 'tag-blocked' : 'tag-manual'}`;
-        tag.innerText = note.type === 'detected' ? 'Bị chặn' : 'Tự ghi';
 
         const time = document.createElement("span");
         time.className = "parking-timestamp";
@@ -7564,20 +7808,38 @@ body[data-fx="pixel"] .ambient-pill.active {
         text.className = "parking-text";
         text.innerText = note.text;
 
+        const promoteBtn = document.createElement("button");
+        promoteBtn.className = "btn-clear-tasks";
+        promoteBtn.style.cssText = "flex-shrink:0; font-size:10.5px; padding:2px 7px; border-color:rgba(16,185,129,0.35); color:var(--emerald-light);";
+        promoteBtn.title = "Chuyển ý tưởng này sang Checklist";
+        promoteBtn.innerText = "→ Checklist";
+        promoteBtn.onclick = (e) => {
+          e.stopPropagation();
+          const targetIdOrIdx = note.id || idx;
+          parkingNotes.splice(idx, 1);
+          renderParkingList();
+          pyCall("promote_parking_to_task", targetIdOrIdx).then(() => {
+            showToast("✓ Đã chuyển sang Checklist!");
+          }).catch(() => {
+            showToast("⚠️ Không thể chuyển sang Checklist.");
+          });
+        };
+
         const trash = document.createElement("button");
         trash.className = "btn-trash-parking";
         trash.title = "Xóa";
         trash.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
         trash.onclick = () => {
           parkingNotes.splice(idx, 1);
-          pyCall("delete_parking_note", idx);
+          if (note.id) pyCall("delete_parking_note_by_id", note.id);
+          else pyCall("delete_parking_note", idx);
           renderParkingList();
         };
 
         row.appendChild(chk);
-        row.appendChild(tag);
         row.appendChild(time);
         row.appendChild(text);
+        row.appendChild(promoteBtn);
         row.appendChild(trash);
         container.appendChild(row);
       });
@@ -7625,24 +7887,43 @@ body[data-fx="pixel"] .ambient-pill.active {
       renderAnalyticsView();
     }
 
+    let isHistoryLoading = false;
+    let historyLoadError = null;
+
     function selectHistoryDate(dateKey) {
       const todayKey = getLocalTodayKey();
       if (!dateKey || dateKey === todayKey || dateKey === selectedHistoryDate) {
         selectedHistoryDate = null;
         historyDateReport = null;
+        isHistoryLoading = false;
+        historyLoadError = null;
         renderWeeklyHistory(lastWeeklyHistory);
         renderAnalyticsView();
         return;
       }
       selectedHistoryDate = dateKey;
       historyDateReport = null;
+      isHistoryLoading = true;
+      historyLoadError = null;
       expandedGroups = { distraction: false, study: false, filtered: false, goals: false };
       renderWeeklyHistory(lastWeeklyHistory);
+      renderAnalyticsView();
       pyCall("get_date_analytics", dateKey).then(rep => {
-        if (rep && selectedHistoryDate === dateKey) {
+        if (selectedHistoryDate !== dateKey) return;
+        isHistoryLoading = false;
+        if (rep) {
           historyDateReport = rep;
-          renderAnalyticsView();
+          historyLoadError = null;
+        } else {
+          historyLoadError = "Không có dữ liệu cho ngày này.";
         }
+        renderAnalyticsView();
+      }).catch(() => {
+        if (selectedHistoryDate !== dateKey) return;
+        isHistoryLoading = false;
+        historyLoadError = "Không thể tải dữ liệu ngày đã chọn.";
+        renderAnalyticsView();
+        showToast("⚠️ Lỗi tải dữ liệu thống kê ngày cũ.");
       });
     }
 
@@ -7673,10 +7954,12 @@ body[data-fx="pixel"] .ambient-pill.active {
           analyticsBundle = bundle;
           renderAnalyticsView();
         }
+      }).catch(() => {
+        showToast("⚠️ Không thể tải dữ liệu thống kê.");
       });
       pyCall("get_daily_history").then(hist => {
         if (hist) renderWeeklyHistory(hist);
-      });
+      }).catch(() => {});
     }
 
     function formatShortSec(sec) {
@@ -7725,7 +8008,7 @@ body[data-fx="pixel"] .ambient-pill.active {
         if (chipsEl) {
           chipsEl.innerHTML = "";
           if (allSessChoices.length === 0) {
-            chipsEl.innerHTML = `<span style="font-size:11px; color:#64748b; padding:3px 2px;">Chưa có ca nào hoàn thành hôm nay.</span>`;
+            chipsEl.innerHTML = `<span style="font-size:11px; color:#94a3b8; padding:3px 2px;">Chưa có ca nào hoàn thành hôm nay.</span>`;
           } else {
             allSessChoices.forEach(s => {
               const chip = document.createElement("button");
@@ -7752,12 +8035,34 @@ body[data-fx="pixel"] .ambient-pill.active {
           }
         }
       } else {
+        if (analyticsScope === "daily" && selectedHistoryDate && (isHistoryLoading || historyLoadError)) {
+          if (ctxStrip) ctxStrip.style.display = "flex";
+          if (ctxLeft) ctxLeft.innerText = isHistoryLoading
+            ? `Đang tải dữ liệu ngày ${selectedHistoryDate}...`
+            : `Ngày ${selectedHistoryDate} • ${historyLoadError}`;
+          if (ctxRight) {
+            ctxRight.innerHTML = `<button onclick="selectHistoryDate(null)" style="background:none;border:none;color:#38bdf8;font-size:10.5px;font-weight:600;cursor:pointer;padding:0;">← Xem hôm nay</button>`;
+          }
+          const emptyData = {
+            deep_work_seconds: 0, online_study_seconds: 0, distracted_seconds: 0,
+            deep_work_str: isHistoryLoading ? "..." : "0 giây",
+            online_study_str: isHistoryLoading ? "..." : "0 giây",
+            distracted_str: isHistoryLoading ? "..." : "0 giây",
+            purity_percent: 100, breakdown: [], tasks_breakdown: []
+          };
+          renderAnalyticsContent(emptyData, true);
+          const listEl = document.getElementById("tab3AppBreakdownList");
+          if (listEl) {
+            listEl.innerHTML = `<div style="text-align:center; padding:18px; color:#94a3b8; font-size:11px;">${isHistoryLoading ? '⏳ Đang tải dữ liệu lịch sử...' : escapeUpdateHtml(historyLoadError)}</div>`;
+          }
+          return;
+        }
         const isPastDay = !!(selectedHistoryDate && historyDateReport);
         activeData = isPastDay ? historyDateReport : daily;
         if (ctxStrip) ctxStrip.style.display = "flex";
         if (isPastDay) {
           const cnt = historyDateReport.sessions_count || 0;
-          if (ctxLeft) ctxLeft.innerText = `Ngày ${selectedHistoryDate} • ${cnt} ca đã hoàn thành`;
+          if (ctxLeft) ctxLeft.innerText = `Ngày ${escapeUpdateHtml(selectedHistoryDate)} • ${cnt} ca đã hoàn thành`;
           if (ctxRight) {
             ctxRight.innerHTML = `<button onclick="selectHistoryDate(null)" style="background:none;border:none;color:#38bdf8;font-size:10.5px;font-weight:600;cursor:pointer;padding:0;">← Xem hôm nay</button>`;
           }
@@ -7781,6 +8086,8 @@ body[data-fx="pixel"] .ambient-pill.active {
 
       const safeName = escapeUpdateHtml(item.name);
       const safeTitle = item.title ? escapeUpdateHtml(item.title) : '';
+      const safeTimeStr = escapeUpdateHtml(item.time_str || "0s");
+      const safePct = Math.max(0, Math.min(100, Number(item.percent) || 0));
 
       row.innerHTML = `
         <div class="app-info-line">
@@ -7790,12 +8097,12 @@ body[data-fx="pixel"] .ambient-pill.active {
             ${safeTitle ? `<span style="font-size:10.5px; color:var(--text-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${safeTitle}">- ${safeTitle}</span>` : ''}
           </span>
           <div style="display:flex; align-items:center; gap:7px; flex-shrink:0;">
-            <span class="app-duration-tag">${item.time_str} · ${item.percent}%</span>
+            <span class="app-duration-tag">${safeTimeStr} · ${safePct}%</span>
             <span class="tag-btn-reclassify ${tagClass}" style="${readOnly ? 'cursor:default; opacity:0.85;' : ''}" title="${readOnly ? 'Dữ liệu lịch sử ngày trước' : 'Đổi phân loại: Học bài / Xao nhãng'}">${tagLabel}${readOnly ? '' : ' ⇄'}</span>
           </div>
         </div>
         <div class="app-bar-track">
-          <div class="app-bar-fill" style="width: ${item.percent}%; background: ${dotColor};"></div>
+          <div class="app-bar-fill" style="width: ${safePct}%; background: ${dotColor};"></div>
         </div>
       `;
       const reclassifyBtn = row.querySelector(".tag-btn-reclassify");
@@ -7978,6 +8285,8 @@ body[data-fx="pixel"] .ambient-pill.active {
       pyCall("reclassify_usage_item", key, newCat, scopeArg, sessArg).then(() => {
         loadAnalyticsTab();
         showToast("Đã cập nhật phân loại");
+      }).catch(() => {
+        showToast("⚠️ Không thể cập nhật phân loại.");
       });
     }
 
@@ -7989,6 +8298,7 @@ body[data-fx="pixel"] .ambient-pill.active {
     let eyeMicroBreakTimer = null;
 
     function playGentleEyeChime(isEnd = false) {
+      if (currentAppConfig && currentAppConfig.sound_enabled === false) return;
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
@@ -8135,10 +8445,10 @@ body[data-fx="pixel"] .ambient-pill.active {
       if (state === "FOCUS") {
         if (vinylEl) vinylEl.classList.add("spinning");
         if (tonearmEl) tonearmEl.classList.add("playing");
-        // Auto ambient sound
-        if (window.ambientSoundEnabled && window.lofiAudio && ['lofi', 'pixel', 'nordic'].includes(window.currentTheme)) {
+        // Auto ambient sound whenever user selected a track
+        if (window.ambientSoundEnabled && window.lofiAudio && window.lofiAudio.currentSound && window.lofiAudio.currentSound !== 'none') {
           if (!window.lofiAudio.isPlaying) {
-            window.lofiAudio.play(window.lofiAudio.currentSound || 'rain');
+            window.lofiAudio.play(window.lofiAudio.currentSound);
           }
         }
       } else {
@@ -8151,7 +8461,7 @@ body[data-fx="pixel"] .ambient-pill.active {
 
       // Progress Arc Calculation
       const arc = document.getElementById("dialProgressArc");
-      const circumference = 480; // 2 * PI * 76 ~= 480
+      const circumference = 477.52; // 2 * Math.PI * 76
       const offset = circumference * (1 - ratio);
       arc.style.strokeDashoffset = offset;
 
@@ -8173,8 +8483,9 @@ body[data-fx="pixel"] .ambient-pill.active {
       const isEyeCare = (currentAppMode === "eyecare");
       const isMovie = (currentMode === "movie" && !isEyeCare);
       const totalMin = Math.round(total / 60);
+      const targetSuffix = target > 0 ? `/${target}` : "";
 
-      const cycleStr = isEyeCare ? `${totalMin}' · Nghỉ mắt 50/10` : (isMovie ? `${totalMin}' · Xem phim` : `${totalMin}' · Ca ${session}`);
+      const cycleStr = isEyeCare ? `${totalMin}' · Nghỉ mắt 50/10` : (isMovie ? `${totalMin}' · Giải lao` : `${totalMin}' · Ca ${session}${targetSuffix}`);
       document.getElementById("headerCycleInfo").innerText = cycleStr;
 
       if (state === "FOCUS") {
@@ -8353,6 +8664,11 @@ body[data-fx="pixel"] .ambient-pill.active {
           `Hôm nay: ${stats.completed || 0} ca (${stats.minutes || 0} phút) • ${footerRightTxt}`;
       }
 
+      if (state !== "FOCUS") {
+        const pbw = document.getElementById("preBreakWarningToast");
+        if (pbw) pbw.remove();
+      }
+
       if (state !== "FOCUS" && eyeMicroBreakRemaining > 0) {
         clearInterval(eyeMicroBreakTimer);
         eyeMicroBreakTimer = null;
@@ -8436,18 +8752,52 @@ body[data-fx="pixel"] .ambient-pill.active {
     }
 
     function addBreakMinutes(mins) {
-      pyCall("add_break_time", mins).then(() => {
-        showToast(`🌿 Đã cộng thêm ${mins} phút nghỉ ngơi thư giãn!`);
+      const btn = document.getElementById("btnAddBreak5");
+      if (btn && btn.disabled) return;
+      if (btn) btn.disabled = true;
+      pyCall("add_break_time", mins).then((res) => {
+        if (res === "ok") {
+          showToast(`🌿 Đã cộng thêm ${mins} phút nghỉ ngơi thư giãn!`);
+        } else {
+          showToast("⚠️ Không thể cộng thêm giờ nghỉ lúc này.");
+        }
+      }).catch(() => {
+        showToast("⚠️ Lỗi khi cộng thêm giờ nghỉ.");
+      }).finally(() => {
+        if (btn) btn.disabled = false;
       });
     }
 
     function earlyFinishBreak() {
-      pyCall("start_next_session_early");
+      if (isBreakActionBusy) return;
+      isBreakActionBusy = true;
+      const btn = document.getElementById("btnEarlyFinishBreak");
+      if (btn) btn.disabled = true;
+      pyCall("start_next_session_early").finally(() => {
+        isBreakActionBusy = false;
+        if (btn) btn.disabled = false;
+      });
     }
 
-    function showRestModal(remaining) {
+    window.showRestModal = function(arg1, arg2) {
       const modal = document.getElementById("restModalOverlay");
       if (!modal) return;
+      let remaining = remainingSeconds;
+      let isHardcore = Boolean(currentAppConfig && currentAppConfig.hardcore_mode);
+      if (typeof arg1 === "boolean") {
+        isHardcore = arg1;
+        if (currentAppConfig) currentAppConfig.hardcore_mode = isHardcore;
+      } else if (typeof arg1 === "number") {
+        remaining = arg1;
+        if (typeof arg2 === "boolean") {
+          isHardcore = arg2;
+          if (currentAppConfig) currentAppConfig.hardcore_mode = isHardcore;
+        }
+      }
+
+      if (!modal.classList.contains("active")) {
+        window.closeAllTransitionModals();
+      }
       document.body.classList.add("in-break-lockout");
       modal.classList.add("active");
 
@@ -8458,6 +8808,19 @@ body[data-fx="pixel"] .ambient-pill.active {
 
       const isEyeCare = (currentAppMode === "eyecare");
       modal.className = `rest-modal-overlay active ${isEyeCare ? 'mode-eyecare' : 'mode-study'}`;
+
+      const restActionsRow = document.getElementById("restActionsRow");
+      const emergencyBox = document.getElementById("emergencyUnlockBox");
+      const emergencyBtn = document.getElementById("btnEmergencyUnlock");
+      if (isHardcore) {
+        if (restActionsRow) restActionsRow.style.display = "none";
+        if (emergencyBox) emergencyBox.style.display = "flex";
+        if (emergencyBtn) emergencyBtn.style.display = "inline-block";
+      } else {
+        if (restActionsRow) restActionsRow.style.display = "flex";
+        if (emergencyBox) emergencyBox.style.display = "none";
+        if (emergencyBtn) emergencyBtn.style.display = "none";
+      }
 
       const badgeEl = document.getElementById("restModeBadge");
       const titleEl = document.getElementById("restTitleText");
@@ -8491,6 +8854,11 @@ body[data-fx="pixel"] .ambient-pill.active {
         const guidesEl = document.getElementById("restGuidanceCards");
         if (guidesEl) guidesEl.removeAttribute("data-mode-set");
       }
+      isBreakActionBusy = false;
+      const earlyBtn = document.getElementById("btnEarlyFinishBreak");
+      if (earlyBtn) earlyBtn.disabled = false;
+      const addBtn = document.getElementById("btnAddBreak5");
+      if (addBtn) addBtn.disabled = false;
       document.body.classList.remove("in-break-lockout");
       clearInterval(breathingPhaseTimer);
       breathingPhaseTimer = null;
@@ -8499,10 +8867,14 @@ body[data-fx="pixel"] .ambient-pill.active {
     window.hideRestModal = hideRestModal;
 
     window.showReflectionModal = function(sessionNum, purityData) {
+      window.closeAllTransitionModals();
       if (document.body.classList.contains("mini-mode")) {
         document.body.classList.remove("mini-mode");
         pyCall("restore_full_window");
       }
+      isSubmittingReflection = false;
+      const submitBtn = document.getElementById("btnSubmitReflection");
+      if (submitBtn) submitBtn.disabled = false;
       cachedPurityData = purityData;
       if (purityData) {
         const pct = purityData.purity_percent !== undefined ? purityData.purity_percent : 100;
@@ -8546,12 +8918,20 @@ body[data-fx="pixel"] .ambient-pill.active {
     }
 
     function submitSessionReflection() {
+      if (isSubmittingReflection) return;
+      isSubmittingReflection = true;
+      const submitBtn = document.getElementById("btnSubmitReflection");
+      if (submitBtn) submitBtn.disabled = true;
       clearInterval(reflTimer);
+      reflTimer = null;
       const modal = document.getElementById("reflectionModal");
-      modal.classList.remove("active");
+      if (modal) modal.classList.remove("active");
       const txt = document.getElementById("reflectionTrapText").value.trim();
-      pyCall("submit_reflection", selectedRating, txt);
       document.getElementById("reflectionTrapText").value = "";
+      pyCall("submit_reflection", selectedRating, txt).finally(() => {
+        isSubmittingReflection = false;
+        if (submitBtn) submitBtn.disabled = false;
+      });
     }
 
     // =========================================================================
@@ -8561,10 +8941,16 @@ body[data-fx="pixel"] .ambient-pill.active {
     let eyeCareCountdownSec = 15;
 
     window.showEyeCareFinishedModal = function(purityData) {
+      window.closeAllTransitionModals();
       if (document.body.classList.contains("mini-mode")) {
         document.body.classList.remove("mini-mode");
         pyCall("restore_full_window");
       }
+      isEyeCareActionBusy = false;
+      const eyeStartBtn = document.getElementById("btnStartEyeCareBreak");
+      const eyeExtBtn = document.getElementById("btnExtendEyeCareWork");
+      if (eyeStartBtn) eyeStartBtn.disabled = false;
+      if (eyeExtBtn) eyeExtBtn.disabled = false;
       const modal = document.getElementById("eyeCareFinishedModal");
       if (modal) {
         modal.classList.add("active");
@@ -8607,28 +8993,85 @@ body[data-fx="pixel"] .ambient-pill.active {
     };
 
     function startEyeCareBreak() {
+      if (isEyeCareActionBusy) return;
+      isEyeCareActionBusy = true;
+      const eyeStartBtn = document.getElementById("btnStartEyeCareBreak");
+      const eyeExtBtn = document.getElementById("btnExtendEyeCareWork");
+      if (eyeStartBtn) eyeStartBtn.disabled = true;
+      if (eyeExtBtn) eyeExtBtn.disabled = true;
       clearInterval(eyeCareCountdownTimer);
+      eyeCareCountdownTimer = null;
       const modal = document.getElementById("eyeCareFinishedModal");
       if (modal) modal.classList.remove("active");
-      pyCall("enter_break_mode");
+      pyCall("enter_break_mode").finally(() => {
+        isEyeCareActionBusy = false;
+        if (eyeStartBtn) eyeStartBtn.disabled = false;
+        if (eyeExtBtn) eyeExtBtn.disabled = false;
+      });
     }
 
     function extendEyeCareWork() {
+      if (isEyeCareActionBusy) return;
+      isEyeCareActionBusy = true;
+      const eyeStartBtn = document.getElementById("btnStartEyeCareBreak");
+      const eyeExtBtn = document.getElementById("btnExtendEyeCareWork");
+      if (eyeStartBtn) eyeStartBtn.disabled = true;
+      if (eyeExtBtn) eyeExtBtn.disabled = true;
       clearInterval(eyeCareCountdownTimer);
+      eyeCareCountdownTimer = null;
       const modal = document.getElementById("eyeCareFinishedModal");
       if (modal) modal.classList.remove("active");
-      pyCall("extend_eyecare_work", 5);
-      showToast("Đã gia hạn thêm 5 phút dùng máy!");
+      pyCall("extend_eyecare_work", 5).then(() => {
+        showToast("Đã gia hạn thêm 5 phút dùng máy!");
+      }).finally(() => {
+        isEyeCareActionBusy = false;
+        if (eyeStartBtn) eyeStartBtn.disabled = false;
+        if (eyeExtBtn) eyeExtBtn.disabled = false;
+      });
     }
 
     // =========================================================================
     // FRICTION BARRIER MODAL
     // =========================================================================
+    function handleFrictionAction(action, arg) {
+      if (isFrictionActionBusy) return;
+      isFrictionActionBusy = true;
+      ["btnFrictionAllowVideo", "btnFrictionAllowSession", "btnFrictionBackStudy", "btnFrictionAllow", "btnFrictionAllow5"].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.disabled = true;
+      });
+
+      let p;
+      if (action === "allow_study") {
+        if (arg === "session") {
+          window.syncYoutubeStudyBtn(true);
+        }
+        p = pyCall("friction_allow_as_study", arg);
+      } else if (action === "back_to_study") {
+        p = pyCall("friction_back_to_study");
+      } else if (action === "allow_distraction") {
+        p = pyCall("friction_allow_distraction", arg || 2);
+      } else {
+        p = Promise.resolve();
+      }
+
+      Promise.resolve(p).finally(() => {
+        isFrictionActionBusy = false;
+        window.hideFrictionBarrier();
+      });
+    }
+
     window.showFrictionBarrier = function(distractedTitle, isFlexible) {
+      window.closeAllTransitionModals();
       if (document.body.classList.contains("mini-mode")) {
         document.body.classList.remove("mini-mode");
         pyCall("restore_full_window");
       }
+      isFrictionActionBusy = false;
+      ["btnFrictionAllowVideo", "btnFrictionAllowSession", "btnFrictionBackStudy"].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.disabled = false;
+      });
       const modal = document.getElementById("frictionModal");
       modal.classList.add("active");
       const titleSpan = document.getElementById("frictionDetectedTitle");
@@ -8640,73 +9083,119 @@ body[data-fx="pixel"] .ambient-pill.active {
         sessBtn.style.display = isFlexible ? "block" : "none";
       }
       frictionCountSec = 3;
-      const btn = document.getElementById("btnFrictionAllow");
-      btn.innerText = `Mở giải trí tạm (${frictionCountSec}s)`;
-      btn.disabled = true;
-      btn.style.opacity = "0.5";
+      const btn2 = document.getElementById("btnFrictionAllow");
+      const btn5 = document.getElementById("btnFrictionAllow5");
+      if (btn2) {
+        btn2.innerText = `Mở giải trí tạm (${frictionCountSec}s)`;
+        btn2.disabled = true;
+        btn2.style.opacity = "0.5";
+      }
+      if (btn5) {
+        btn5.innerText = `Mở tạm 5p (${frictionCountSec}s)`;
+        btn5.disabled = true;
+        btn5.style.opacity = "0.5";
+      }
       clearInterval(frictionTimer);
       frictionTimer = setInterval(() => {
         frictionCountSec--;
         if (frictionCountSec <= 0) {
           clearInterval(frictionTimer);
-          btn.innerText = "Mở giải trí tạm (2 phút)";
-          btn.disabled = false;
-          btn.style.opacity = "1";
+          frictionTimer = null;
+          if (btn2) {
+            btn2.innerText = "Mở giải trí tạm (2 phút)";
+            btn2.disabled = false;
+            btn2.style.opacity = "1";
+          }
+          if (btn5) {
+            btn5.innerText = "Mở tạm 5 phút";
+            btn5.disabled = false;
+            btn5.style.opacity = "1";
+          }
         } else {
-          btn.innerText = `Mở giải trí tạm (${frictionCountSec}s)`;
+          if (btn2) btn2.innerText = `Mở giải trí tạm (${frictionCountSec}s)`;
+          if (btn5) btn5.innerText = `Mở tạm 5p (${frictionCountSec}s)`;
         }
       }, 1000);
     };
 
     window.hideFrictionBarrier = function() {
       const modal = document.getElementById("frictionModal");
-      modal.classList.remove("active");
+      if (modal) modal.classList.remove("active");
       clearInterval(frictionTimer);
+      frictionTimer = null;
+      isFrictionActionBusy = false;
     };
 
     // =========================================================================
     // SETTINGS ACTIONS
     // =========================================================================
     function applyPreset(focusMin, breakMin, silent = false) {
-      document.querySelectorAll("#btnPreset5010, #btnPreset2505, #btnPreset9020").forEach(b => b.classList.remove("active"));
-      if (focusMin === 50) document.getElementById("btnPreset5010").classList.add("active");
-      if (focusMin === 25) document.getElementById("btnPreset2505").classList.add("active");
-      if (focusMin === 90) document.getElementById("btnPreset9020").classList.add("active");
-      pyCall("apply_preset", focusMin, breakMin);
-      // toast removed
+      if (!silent && (appState === "FOCUS" || appState === "PAUSED")) {
+        if (!window.confirm("Ca hiện tại đang chạy. Đổi preset sẽ đặt lại đồng hồ về trạng thái sẵn sàng. Bạn có chắc muốn đổi?")) {
+          return;
+        }
+      }
+      if (currentAppConfig && !silent) {
+        currentAppConfig.focus_minutes = focusMin;
+        currentAppConfig.break_minutes = breakMin;
+      }
+      syncDurationPillsUI(focusMin, breakMin, silent ? (currentAppMode || "study") : "study");
+      if (!silent) {
+        if (currentAppMode === "eyecare") {
+          switchAppMode("study", false);
+        }
+        pyCall("apply_preset", focusMin, breakMin);
+      }
     }
 
     function setTargetSessions(target, silent = false) {
+      targetSessions = parseInt(target, 10);
+      if (Number.isNaN(targetSessions)) targetSessions = 3;
       document.querySelectorAll("#btnTarget1, #btnTarget2, #btnTarget3, #btnTarget4, #btnTarget0, #modalTarget1, #modalTarget2, #modalTarget3, #modalTarget4, #modalTarget0").forEach(b => b.classList.remove("active"));
       [1, 2, 3, 4, 0].forEach(val => {
-        if (target === val) {
+        if (targetSessions === val) {
           const b1 = document.getElementById(`btnTarget${val}`);
           if (b1) b1.classList.add("active");
           const b2 = document.getElementById(`modalTarget${val}`);
           if (b2) b2.classList.add("active");
         }
       });
-      pyCall("set_target_sessions", target);
-      // toast removed
+      if (currentAppConfig) currentAppConfig.target_sessions = targetSessions;
+      const cycleEl = document.getElementById("headerCycleInfo");
+      if (cycleEl && currentAppMode !== "eyecare" && currentMode !== "movie") {
+        const totalMin = Math.round(totalTargetSeconds / 60) || 50;
+        const suffix = targetSessions > 0 ? `/${targetSessions}` : "";
+        cycleEl.innerText = `${totalMin}' · Ca ${currentSession}${suffix}`;
+      }
+      if (!silent) pyCall("set_target_sessions", targetSessions);
+    }
+
+    function setBarrierGraceSeconds(val, silent = false) {
+      const sec = [3, 5, 10].includes(parseInt(val, 10)) ? parseInt(val, 10) : 5;
+      [3, 5, 10].forEach(s => {
+        const b = document.getElementById(`btnGrace${s}`);
+        if (b) b.classList.toggle("active", s === sec);
+      });
+      if (currentAppConfig) currentAppConfig.barrier_grace_seconds = sec;
+      if (!silent) pyCall("set_barrier_grace_seconds", sec);
     }
 
     function setEnforcement(mode, silent = false) {
-      pyCall("set_enforcement_mode", mode);
+      if (!silent) pyCall("set_enforcement_mode", mode);
       document.getElementById("enf_overlay").checked = (mode === "overlay");
       document.getElementById("enf_turnoff").checked = (mode === "turnoff" || mode === "screen_off");
       document.getElementById("enf_lock").checked = (mode === "lock");
       if (currentAppConfig) currentAppConfig.enforcement_mode = mode;
-      // toast removed
     }
 
     function toggleSetting(key) {
       const toggle = document.getElementById(`toggle-${key}`);
+      if (!toggle) return;
       const isCurrentlyOn = toggle.classList.contains("on");
       const newState = !isCurrentlyOn;
-      if (newState) toggle.classList.add("on");
-      else toggle.classList.remove("on");
+      toggle.classList.toggle("on", newState);
+      if (currentAppConfig) currentAppConfig[key] = newState;
       pyCall("toggle_feature_config", key, newState);
-      // toast removed
     }
 
     function saveCustomStudyKeywords() {
@@ -8726,7 +9215,7 @@ body[data-fx="pixel"] .ambient-pill.active {
     window.showToast = function(msg) {
       const container = document.getElementById("toastContainer");
       if (!container) return;
-      container.innerHTML = ""; // Dismiss previous toasts to avoid stacking
+      container.querySelectorAll(".toast-pill:not(#preBreakWarningToast)").forEach(t => t.remove());
       const toast = document.createElement("div");
       toast.className = "toast-pill";
       toast.innerText = msg;
@@ -8769,15 +9258,17 @@ body[data-fx="pixel"] .ambient-pill.active {
     window.showIdleReturnModal = function(totalAwaySec, flaggedPreSec) {
       const modal = document.getElementById("idleReturnModal");
       if (!modal) return;
-      const awayMin = Math.max(1, Math.round((totalAwaySec || 0) / 60));
-      const dedMin = Math.max(1, Math.round((flaggedPreSec || 0) / 60));
+      const awaySec = Math.max(0, Math.round(totalAwaySec || 0));
+      const preSec = Math.max(0, Math.round(flaggedPreSec || 0));
+      const awayLabel = awaySec < 60 ? `${awaySec} giây` : `${Math.round(awaySec / 60)} phút`;
+      const dedLabel = preSec < 60 ? `${preSec} giây` : `${Math.round(preSec / 60)} phút`;
       const sumEl = document.getElementById("idleReturnSummaryText");
       const dedBtn = document.getElementById("btnIdleDeductResume");
       if (sumEl) {
-        sumEl.innerText = `Bạn vừa tạm rời máy khoảng ${awayMin} phút. Có ${dedMin} phút trước lúc tự tạm dừng đang được tính vào ca học & mục tiêu trọng tâm.`;
+        sumEl.innerText = `Bạn vừa tạm rời máy khoảng ${awayLabel}. Có ${dedLabel} trước lúc tự tạm dừng đang được tính vào ca học & mục tiêu trọng tâm.`;
       }
       if (dedBtn) {
-        dedBtn.innerText = `Trừ ${dedMin} phút vừa rồi & Tiếp tục`;
+        dedBtn.innerText = `Trừ ${dedLabel} vừa rồi & Tiếp tục`;
       }
       modal.classList.add("active");
     };
@@ -8805,7 +9296,7 @@ body[data-fx="pixel"] .ambient-pill.active {
       if (!box) return;
       box.innerHTML = "";
       if (!customGoalPresets || customGoalPresets.length === 0) {
-        box.innerHTML = `<div style="font-size:11px; color:#64748b; padding:6px 4px;">Chưa có mẫu cá nhân nào. Nhập tên bên dưới để lưu danh sách mục tiêu hiện tại.</div>`;
+        box.innerHTML = `<div style="font-size:11px; color:#94a3b8; padding:6px 4px;">Chưa có mẫu cá nhân nào. Nhập tên bên dưới để lưu danh sách mục tiêu hiện tại.</div>`;
         return;
       }
       customGoalPresets.forEach((p, idx) => {
@@ -8930,6 +9421,15 @@ body[data-fx="pixel"] .ambient-pill.active {
       if (totalLbl) {
         totalLbl.innerText = totalH > 0 ? `${totalH} giờ ${totalM} phút` : `${totalM} phút`;
       }
+      const oldEmpty = document.getElementById("weeklyEmptyHint");
+      if (oldEmpty) oldEmpty.remove();
+      if (totalWeekMins === 0 && container.parentElement) {
+        const emptyHint = document.createElement("div");
+        emptyHint.id = "weeklyEmptyHint";
+        emptyHint.style.cssText = "font-size:10.5px; color:#94a3b8; text-align:center; margin-top:6px;";
+        emptyHint.innerText = "Chưa có dữ liệu tập trung trong 7 ngày qua.";
+        container.parentElement.appendChild(emptyHint);
+      }
     }
 
     // =========================================================================
@@ -8955,18 +9455,64 @@ body[data-fx="pixel"] .ambient-pill.active {
 
       if (config) {
         currentAppConfig = config;
+        if (config.app_version) {
+          const v = String(config.app_version);
+          appVersion = v.startsWith("v") ? v : `v${v}`;
+          const tbVer = document.getElementById("titlebarVersionBadge");
+          const setVer = document.getElementById("settingsVersionLabel");
+          if (tbVer) tbVer.innerText = appVersion;
+          if (setVer) setVer.innerText = appVersion;
+        }
+
+        if (config.app_mode === "eyecare" || config.app_mode === "study") {
+          switchAppMode(config.app_mode, true);
+        }
+
         targetSessions = config.target_sessions !== undefined ? config.target_sessions : 3;
         const focusMin = config.focus_minutes || 50;
         const breakMin = config.break_minutes || 10;
         applyPreset(focusMin, breakMin, true);
+        if (currentAppMode === "eyecare") {
+          syncDurationPillsUI(config.eyecare_focus_minutes || 50, config.eyecare_break_minutes || 10, "eyecare");
+        }
         setTargetSessions(targetSessions, true);
 
+        window.syncYoutubeStudyBtn(!!config.youtube_fb_study_active);
+
         if (config.sound_volume !== undefined) {
-          const vol = parseInt(config.sound_volume);
+          const vol = parseInt(config.sound_volume, 10);
           const range = document.getElementById("soundVolRange");
           const lbl = document.getElementById("soundVolLabel");
           if (range) range.value = vol;
           if (lbl) lbl.innerText = `${vol}%`;
+        }
+
+        // Restore Lofi track & volume
+        if (config.lofi_volume !== undefined) {
+          const lofiVol = Math.max(0, Math.min(100, parseInt(config.lofi_volume, 10) || 35));
+          const slider = document.getElementById("ambientVolSlider");
+          if (slider) slider.value = lofiVol;
+          if (window.lofiAudio) window.lofiAudio.setVolume(lofiVol / 100);
+        }
+        if (config.lofi_track !== undefined) {
+          const track = config.lofi_track || "none";
+          document.querySelectorAll('.ambient-chip:not(.mute)').forEach(b => b.classList.remove('active'));
+          const muteBtn = document.getElementById('btnAmbientMute');
+          if (track && track !== "none") {
+            window.ambientSoundEnabled = true;
+            if (window.lofiAudio) window.lofiAudio.currentSound = track;
+            const chip = document.getElementById(`chip-${track}`);
+            if (chip) chip.classList.add('active');
+            if (muteBtn) {
+              muteBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+            }
+          } else {
+            window.ambientSoundEnabled = false;
+            if (window.lofiAudio) window.lofiAudio.currentSound = "none";
+            if (muteBtn) {
+              muteBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/></svg>';
+            }
+          }
         }
 
         if (config.daily_history) {
@@ -8976,12 +9522,28 @@ body[data-fx="pixel"] .ambient-pill.active {
         if (config.enforcement_mode) {
           setEnforcement(config.enforcement_mode, true);
         }
-        ["friction_barrier_enabled", "eye_care_enabled", "halfway_nudge_enabled", "wrapup_nudge_enabled", "idle_detection_enabled"].forEach(key => {
+        if (config.barrier_grace_seconds !== undefined) {
+          setBarrierGraceSeconds(config.barrier_grace_seconds, true);
+        }
+        [
+          "friction_barrier_enabled",
+          "eye_care_enabled",
+          "halfway_nudge_enabled",
+          "wrapup_nudge_enabled",
+          "idle_detection_enabled",
+          "hardcore_mode",
+          "reflection_enabled",
+          "auto_loop",
+          "sound_enabled",
+          "minimize_to_tray",
+          "start_with_windows",
+          "global_hotkeys_enabled",
+          "barrier_auto_focus"
+        ].forEach(key => {
           if (config[key] !== undefined) {
             const toggle = document.getElementById(`toggle-${key}`);
             if (toggle) {
-              if (config[key]) toggle.classList.add("on");
-              else toggle.classList.remove("on");
+              toggle.classList.toggle("on", !!config[key]);
             }
           }
         });
@@ -9025,7 +9587,7 @@ body[data-fx="pixel"] .ambient-pill.active {
         }
       }
       if (this.ctx && this.ctx.state === 'suspended') {
-        this.ctx.resume();
+        this.ctx.resume().catch(() => {});
       }
     }
 
@@ -10620,39 +11182,30 @@ body[data-fx="pixel"] .ambient-pill.active {
   window.lofiAudio = new LofiAudioEngine();
   window.ambientSoundEnabled = true;
 
-  function toggleTheme() {
-    const isLofi = document.body.classList.contains('theme-lofi');
-    if (isLofi) {
-      document.body.classList.remove('theme-lofi');
-      document.body.classList.add('theme-titanium');
-      localStorage.setItem('focus_theme', 'titanium');
-      document.getElementById('themeToggleLabel').textContent = 'Titanium';
-      if (window.lofiAudio) window.lofiAudio.stopAll();
-    } else {
-      document.body.classList.remove('theme-titanium');
-      document.body.classList.add('theme-lofi');
-      localStorage.setItem('focus_theme', 'lofi');
-      document.getElementById('themeToggleLabel').textContent = 'Lofi';
-      if (window.lastStatus && window.lastStatus.state === 'running' && window.ambientSoundEnabled) {
-        window.lofiAudio.play(window.lofiAudio.currentSound);
-      }
-    }
+  let lofiPersistTimer = null;
+  function persistLofiSettings(track, volumePct) {
+    clearTimeout(lofiPersistTimer);
+    lofiPersistTimer = setTimeout(() => {
+      pyCall("set_lofi_settings", track, volumePct);
+    }, 150);
   }
 
   function selectAmbientSound(type) {
     const btn = document.getElementById('chip-' + type);
     const wasActive = btn && btn.classList.contains('active') && window.ambientSoundEnabled;
+    const slider = document.getElementById('ambientVolSlider');
+    const volPct = slider ? parseInt(slider.value, 10) : Math.round((window.lofiAudio.volume || 0.35) * 100);
 
     if (wasActive) {
-      // Toggle sound off when clicking already active sound chip
       btn.classList.remove('active');
       window.lofiAudio.stopAll();
+      window.lofiAudio.currentSound = 'none';
       window.ambientSoundEnabled = false;
       const muteBtn = document.getElementById('btnAmbientMute');
       if (muteBtn) {
         muteBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/></svg>';
       }
-      // toast removed
+      persistLofiSettings('none', volPct);
       return;
     }
 
@@ -10664,28 +11217,42 @@ body[data-fx="pixel"] .ambient-pill.active {
       muteBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
     }
     window.lofiAudio.play(type);
-    const soundNames = { 'rain': 'Mưa rào Lofi', 'vinyl': 'Tiếng xước đĩa than', 'fire': 'Lò sưởi ấm cúng' };
-    // toast removed
+    persistLofiSettings(type, volPct);
   }
 
   function toggleAmbientMute() {
     window.ambientSoundEnabled = !window.ambientSoundEnabled;
     const btn = document.getElementById('btnAmbientMute');
+    const slider = document.getElementById('ambientVolSlider');
+    const volPct = slider ? parseInt(slider.value, 10) : Math.round((window.lofiAudio.volume || 0.35) * 100);
     if (!window.ambientSoundEnabled) {
-      btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/></svg>';
+      if (btn) btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/></svg>';
       window.lofiAudio.stopAll();
+      persistLofiSettings('none', volPct);
     } else {
-      btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
-      if (window.lastStatus && window.lastStatus.state === 'running') {
+      if (btn) btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+      if (!window.lofiAudio.currentSound || window.lofiAudio.currentSound === 'none') {
+        window.lofiAudio.currentSound = 'rain';
+      }
+      document.querySelectorAll('.ambient-chip:not(.mute)').forEach(b => b.classList.remove('active'));
+      const chip = document.getElementById('chip-' + window.lofiAudio.currentSound);
+      if (chip) chip.classList.add('active');
+      if (appState === "FOCUS") {
         window.lofiAudio.play(window.lofiAudio.currentSound);
       }
+      persistLofiSettings(window.lofiAudio.currentSound, volPct);
     }
   }
 
   function setAmbientVol(val) {
+    const volPct = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
     if (window.lofiAudio) {
-      window.lofiAudio.setVolume(val / 100);
+      window.lofiAudio.setVolume(volPct / 100);
     }
+    const track = window.ambientSoundEnabled && window.lofiAudio && window.lofiAudio.currentSound
+      ? window.lofiAudio.currentSound
+      : 'none';
+    persistLofiSettings(track, volPct);
   }
 
   // Auto init Lofi on start
@@ -12485,11 +13052,9 @@ start() {
 
     // Audio behavior
     if (['lofi', 'pixel', 'nordic'].includes(themeName)) {
-      if (window.lastStatus && window.lastStatus.state === 'running' && window.ambientSoundEnabled) {
+      if (appState === "FOCUS" && window.ambientSoundEnabled && window.lofiAudio && window.lofiAudio.currentSound && window.lofiAudio.currentSound !== 'none') {
         window.lofiAudio.play(window.lofiAudio.currentSound);
       }
-    } else {
-      if (window.lofiAudio) window.lofiAudio.stopAll();
     }
 
     updateThemeChipsUI();
@@ -12684,8 +13249,13 @@ start() {
   let latestUpdateInfo = null;
 
   function escapeUpdateHtml(str) {
-    if (!str) return '';
-    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   function formatChangelogHtml(rawText) {
@@ -12772,8 +13342,8 @@ start() {
 
     const newVer = document.getElementById('updateModalNewVer');
     const curVer = document.getElementById('updateModalCurVer');
-    if (newVer) newVer.textContent = (latestUpdateInfo && latestUpdateInfo.latest_version) || 'v2.0.0';
-    if (curVer) curVer.textContent = (latestUpdateInfo && latestUpdateInfo.current_version) || 'v2.0.0';
+    if (newVer) newVer.textContent = (latestUpdateInfo && latestUpdateInfo.latest_version) || appVersion;
+    if (curVer) curVer.textContent = (latestUpdateInfo && latestUpdateInfo.current_version) || appVersion;
 
     const notesBox = document.getElementById('updateModalNotesContent');
     if (notesBox) {
@@ -12902,33 +13472,47 @@ start() {
     const btn = document.getElementById('btnManualCheckUpdate');
     const btnText = document.getElementById('btnCheckUpdateText');
     const setDesc = document.getElementById('settingsUpdateStatusText');
+    if (btn && btn.disabled) return;
 
+    if (btn) {
+      btn.disabled = true;
+      btn.style.opacity = '0.6';
+    }
     if (btnText) btnText.textContent = 'Đang kiểm tra...';
     if (setDesc) setDesc.textContent = 'Đang kết nối tới máy chủ GitHub Releases...';
 
     pyCall('check_for_updates').then(res => {
       if (btnText) btnText.textContent = 'Kiểm tra cập nhật';
       if (!res) {
+        if (setDesc) setDesc.textContent = 'Không thể kiểm tra cập nhật.';
         showToast('⚠️ Không thể kiểm tra cập nhật.');
+        return;
+      }
+      if (res.error) {
+        if (setDesc) setDesc.textContent = 'Không thể kết nối tới GitHub. Vui lòng kiểm tra lại mạng.';
+        showToast('⚠️ Không thể kết nối tới GitHub.');
         return;
       }
       latestUpdateInfo = res;
       if (res.has_update) {
         window.onUpdateAvailable(res);
         openUpdateModal();
-      } else if (res.error) {
-        if (setDesc) setDesc.textContent = 'Không thể kết nối tới GitHub. Vui lòng kiểm tra lại mạng.';
-        showToast('⚠️ Không thể kết nối tới GitHub.');
       } else {
+        const curVer = escapeUpdateHtml(res.current_version || appVersion);
         if (setDesc) {
-          setDesc.innerHTML = `Tuyệt vời! Bạn đang sử dụng phiên bản mới nhất (${res.current_version || 'v2.0.0'}). <a href="javascript:void(0)" onclick="openUpdateModal(true)" style="color:var(--accent-primary); text-decoration:underline; margin-left:6px; font-weight:600;">Cài lại bản này</a>`;
+          setDesc.innerHTML = `Tuyệt vời! Bạn đang sử dụng phiên bản mới nhất (${curVer}). <a href="javascript:void(0)" onclick="openUpdateModal(true)" style="color:var(--accent-primary); text-decoration:underline; margin-left:6px; font-weight:600;">Cài lại bản này</a>`;
         }
-        showToast(`🎉 Bạn đang dùng phiên bản mới nhất (${res.current_version || 'v2.0.0'})!`);
+        showToast(`🎉 Bạn đang dùng phiên bản mới nhất (${res.current_version || appVersion})!`);
       }
     }).catch(err => {
       if (btnText) btnText.textContent = 'Kiểm tra cập nhật';
       if (setDesc) setDesc.textContent = 'Lỗi kết nối khi kiểm tra cập nhật.';
       showToast('⚠️ Lỗi kết nối khi kiểm tra cập nhật.');
+    }).finally(() => {
+      if (btn) {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+      }
     });
   }
 

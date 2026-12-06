@@ -1,9 +1,9 @@
 #define MyAppName "Focus Flow"
-#define MyAppVersion "2.2.1"
+#define MyAppVersion "2.3.1"
 #define MyAppPublisher "Focus Flow Team"
 #define MyAppURL "https://github.com/baro-hcmut/focus_flow"
 #define MyAppExeName "Focus Flow.exe"
-#define SourceDir "dist\Focus Flow"
+#define SourceDir "..\dist\Focus Flow"
 
 [Setup]
 AppId={{6B5F4A9E-3C8D-4E1F-9A2B-8D7C6E5F4A3B}
@@ -13,11 +13,12 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
+AppMutex=Local\FocusFlow_SingleInstance_Mutex
 DefaultDirName={localappdata}\Programs\{#MyAppName}
 DisableProgramGroupPage=yes
-OutputDir=dist
-OutputBaseFilename=Focus_Flow_v2.2.1_Setup
-SetupIconFile=assets\focus_flow_v2.ico
+OutputDir=..\releases
+OutputBaseFilename=Focus_Flow_v2.3.1_Setup
+SetupIconFile=..\assets\focus_flow_v2.ico
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
@@ -32,7 +33,7 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "config.json"
+Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "config.json,.app.pid,*.log,*.bak"
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\app_icon.ico"

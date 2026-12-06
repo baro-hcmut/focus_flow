@@ -7,7 +7,9 @@ __pycache__/
 # Build & Release
 build/
 dist/
+releases/
 *.zip
+*.exe
 *.log
 .app.pid
 config.json

@@ -1,222 +1,182 @@
-# 📖 CẨM NANG HƯỚNG DẪN SỬ DỤNG TOÀN DIỆN • FOCUS FLOW v1.0
+# 📖 CẨM NANG HƯỚNG DẪN SỬ DỤNG TOÀN DIỆN • FOCUS FLOW v2.3.1
 > **Precision Desktop Study & Eye Care Tool • Chuẩn Thẩm Mỹ Lofi & Khoa Học 50/10**
 
-Chào mừng bạn đến với **Focus Flow**! Đây là công cụ quản trị thời gian tập trung học tập sâu và bảo vệ mắt theo chu kỳ khoa học **Pomodoro 50/10**, được thiết kế 100% Native Desktop chạy mượt mà 60 FPS với triết lý tối giản, thẩm mỹ cao và không dính quảng cáo gián đoạn.
-
-Dưới đây là cẩm nang chi tiết hướng dẫn từng tính năng, cách chuyển đổi giao diện, cách dùng Mini HUD ghim nổi góc màn hình và lời khuyên thiết lập tối ưu nhất cho từng nhu cầu.
+Chào mừng bạn đến với **Focus Flow**! Đây là công cụ quản trị thời gian tập trung học tập sâu và bảo vệ mắt theo chu kỳ khoa học **Pomodoro 50/10**, thiết kế Native Desktop mượt mà với triết lý tối giản, không quảng cáo, hoạt động hoàn toàn offline và lưu trữ dữ liệu an toàn tại máy cá nhân.
 
 ---
 
 ## 📑 MỤC LỤC
-1. [Khởi Động & Thao Tác Cơ Bản](#1-khởi-động--thao-tác-cơ-bản)
-2. [Hướng Dẫn Mini HUD (Thanh Ghim Nổi Góc Màn Hình)](#2-hướng-dẫn-mini-hud-thanh-ghim-nổi-góc-màn-hình)
-3. [Bộ Sưu Tập Giao Diện & Cách Chuyển Đổi Nền Động](#3-bộ-sưu-tập-giao-diện--cách-chuyển-đổi-nền-động)
-4. [Chi Tiết Tab Cài Đặt (Settings) & Gợi Ý Thiết Lập Tối Ưu](#4-chi-tiết-tab-cài-đặt-settings--gợi-ý-thiết-lập-tối-ưu)
-5. [Hai Chế Độ Sử Dụng: Học Tập Sâu vs Nghỉ Mắt 50/10](#5-hai-chế-độ-sử-dụng-học-tập-sâu-vs-nghỉ-mắt-5010)
-6. [Sổ Bắt Ý Tưởng Bất Chợt (Brain Dump) & Micro-Checklist](#6-sổ-bắt-ý-tưởng-bất-chợt-brain-dump--micro-checklist)
-7. [Hàng Rào Chống Xao Nhãng & Hỗ Trợ Học Trên YouTube/Facebook](#7-hàng-rào-chống-xao-nhãng--hỗ-trợ-học-trên-youtubefacebook)
-8. [Hẹn Giờ Xem Phim / Anime (Movie Timer)](#8-hẹn-giờ-xem-phim--anime-movie-timer)
-9. [Bảng Phím Tắt Toàn Năng (Quick Shortcuts)](#9-bảng-phím-tắt-toàn-năng-quick-shortcuts)
+1. [Cài Đặt, Khởi Động & Cập Nhật](#1-cài-đặt-khởi-động--cập-nhật)
+2. [Ba Chế Độ Sử Dụng Chính](#2-ba-chế-độ-sử-dụng-chính)
+3. [Hướng Dẫn Mini HUD (Thanh Ghim Nổi Góc Màn Hình)](#3-hướng-dẫn-mini-hud-thanh-ghim-nổi-góc-màn-hình)
+4. [Bộ Sưu Tập Giao Diện & Tiếng Nền Lofi Offline](#4-bộ-sưu-tập-giao-diện--tiếng-nền-lofi-offline)
+5. [Cơ Chế Giờ Nghỉ: Soft Break vs Hardcore Break](#5-cơ-chế-giờ-nghỉ-soft-break-vs-hardcore-break)
+6. [Sổ Ý Tưởng (Brain Dump) & Micro-Checklist](#6-sổ-ý-tưởng-brain-dump--micro-checklist)
+7. [Hàng Rào Chống Xao Nhãng & Tab Thống Kê Web/App](#7-hàng-rào-chống-xao-nhãng--tab-thống-kê-webapp)
+8. [Khay Hệ Thống (System Tray), Khởi Động Cùng Windows & Nơi Lưu Dữ Liệu](#8-khay-hệ-thống-system-tray-khởi-động-cùng-windows--nơi-lưu-dữ-liệu)
+9. [Bảng Phím Tắt Toàn Cục & Nội Bộ](#9-bảng-phím-tắt-toàn-cục--nội-bộ)
 
 ---
 
-## 1. KHỞI ĐỘNG & THAO TÁC CƠ BẢN
+## 1. CÀI ĐẶT, KHỞI ĐỘNG & CẬP NHẬT
 
-### Cách mở ứng dụng & Tạo biểu tượng ngoài Desktop:
-- **Người dùng tải bản ZIP (.exe)**:
-  - Giải nén thư mục và nhấp đúp vào **`Chay_Focus_Flow.bat`**: File sẽ tự động gỡ cảnh báo bảo mật, **tự động tạo biểu tượng Focus Flow siêu nét ngoài Desktop**, và mở app ngay!
-  - Hoặc nhấp đúp vào file **`Tao_Shortcut_Desktop.bat`** để tạo lại biểu tượng ngoài Desktop bất cứ lúc nào.
-- **Người dùng chạy bằng Python**: Nhấp đúp vào shortcut `Focus Flow` ngoài Desktop hoặc chạy `scripts/Chay_Pomodoro_Khong_Hien_Console.vbs`.
+### Cách mở ứng dụng & Tạo biểu tượng Desktop:
+- **Bản cài đặt (Setup `.exe`)**:
+  - Cài đặt mặc định vào `%LOCALAPPDATA%\Programs\Focus Flow` (không yêu cầu quyền Administrator) và tự tạo shortcut trong Start Menu / Desktop.
+- **Bản nén ZIP (`.exe` độc lập)**:
+  - Giải nén thư mục bất kỳ rồi mở **`Focus Flow.exe`** hoặc nhấp đúp **`Chay_Focus_Flow.bat`** để gỡ cảnh báo SmartScreen (nếu có) và khởi chạy ứng dụng.
+  - Nhấp đúp **`Tao_Shortcut_Desktop.bat`** bất cứ lúc nào để tạo lại biểu tượng Focus Flow ngoài Desktop.
+- **Bản mã nguồn Python (cho nhà phát triển)**:
+  - Chạy **`scripts/Chay_Pomodoro_Khong_Hien_Console.vbs`** (chạy ẩn không hiện cửa sổ đen) hoặc **`scripts/Chay_Pomodoro.bat`**. Cả hai script tự tìm `pythonw` / `pyw` hoặc `.venv` trên máy mà không phụ thuộc đường dẫn cố định.
 
-### Thao tác điều khiển chính:
-- **Bắt đầu / Tạm dừng ca học**: Bấm nút Play tròn lớn ở giữa màn hình hoặc nhấn phím <kbd>Space</kbd> (Phím cách).
-- **Bỏ qua ca hiện tại (Skip)**: Bấm nút mũi tên đôi `⏭` ở góc đồng hồ để chuyển ngay từ ca học sang ca nghỉ hoặc ngược lại.
-- **Di chuyển cửa sổ**: Nhấn giữ chuột trái vào thanh tiêu đề trên cùng (Titlebar) để kéo ứng dụng đến vị trí bất kỳ.
+### Cập nhật phiên bản mới:
+- **Trong ứng dụng**: Vào **Tab Cài Đặt** ➔ **Thông Tin Phiên Bản & Cập Nhật** ➔ bấm **`Kiểm tra cập nhật`** để tải và cài bản mới từ GitHub Releases.
+- **Bằng script 1-Click**: Chạy **`Cap_Nhat_Focus_Flow.bat`** trong thư mục ứng dụng. Trình cập nhật sẽ kiểm tra bản phát hành, tải về và xác minh hợp lệ trước khi thay thế tệp, đồng thời giữ nguyên toàn bộ cấu hình và lịch sử học tập của bạn.
 
----
-
-## 2. HƯỚNG DẪN MINI HUD (THANH GHIM NỔI GÓC MÀN HÌNH)
-
-Mini HUD là tính năng độc quyền giúp bạn theo dõi thời gian đếm ngược mà **không chiếm dụng diện tích màn hình** khi đang viết code, đọc tài liệu PDF, làm bài tập Word hay chơi game.
-
-<p align="center">
-  <em>Mini HUD siêu nhỏ gọn (320x64px), tự động ghim nổi trên mọi cửa sổ (Always-On-Top).</em>
-</p>
-
-### Cách chuyển đổi qua lại giữa Cửa Sổ Lớn và Mini HUD:
-- **Cách 1 (Nhanh nhất)**: Nhấn phím <kbd>F8</kbd> hoặc tổ hợp <kbd>Ctrl + M</kbd>.
-- **Cách 2**: Nhấp đúp chuột vào bất kỳ khoảng trống nào trên thanh tiêu đề trên cùng.
-- **Cách 3**: Bấm vào biểu tượng thu nhỏ hình ô vuông `◱` ở góc trên bên phải cửa sổ lớn.
-- **Để phóng to lại cửa sổ lớn**: Nhấp đúp vào thanh Mini HUD hoặc bấm nút `◱` trên thanh Mini HUD.
-
-### Các nút điều khiển trên Mini HUD:
-1. **Kéo thả tự do**: Giữ chuột trái vào phần nền hoặc chữ số của Mini HUD và rê chuột để đặt thanh ở góc dưới cùng, góc trên màn hình tùy ý.
-2. **Nút Play/Pause (▶ / ⏸)**: Bật/tắt đếm ngược nhanh.
-3. **Nút Ngôi Sao (★) - Đổi hiệu ứng nền 1-Click**:
-   - Mỗi lần nhấp chuột vào nút `★`, nền Mini HUD sẽ lập tức đổi sang một phong cách hạt động 60 FPS khác nhau (Mưa Laser, Hoa Anh Đào, Đèn Trời, Tuyết Rơi, Sao Băng...).
-4. **Nút Bỏ Qua (⏭)**: Nhảy nhanh sang giờ nghỉ nếu bạn hoàn thành mục tiêu sớm.
-5. **Nút Phóng To (◱)**: Trở lại giao diện đầy đủ để xem thống kê, ghi chú hoặc đổi cài đặt.
-6. **Thanh tiến độ đáy**: Dải sáng gradient ở mép dưới Mini HUD sẽ tự động thu ngắn dần theo từng giây, giúp bạn nhận biết tiến độ ca học chỉ bằng ánh nhìn thoáng qua.
+### Thao tác điều khiển cơ bản:
+- **Bắt đầu / Tạm dừng / Tiếp tục**: Bấm nút **`Bắt đầu ca học`** hoặc nhấn phím <kbd>Space</kbd>.
+- **Đặt lại / Bỏ qua (Skip)**: Dùng nút **`Đặt lại`** hoặc **`Bỏ qua`** ngay dưới đồng hồ.
+- **Di chuyển cửa sổ**: Kéo giữ chuột trái vào thanh tiêu đề trên cùng (Titlebar).
 
 ---
 
-## 3. BỘ SƯU TẬP GIAO DIỆN & CÁCH CHUYỂN ĐỔI NỀN ĐỘNG
+## 2. BA CHẾ ĐỘ SỬ DỤNG CHÍNH
 
-Focus Flow tích hợp sẵn **8 không gian nghệ thuật (Dynamic Ambient Canvases)** chạy 100% bằng Canvas GPU nội bộ, hoàn toàn không tốn CPU hay pin máy tính.
+Focus Flow hỗ trợ 3 chế độ tách biệt cho từng hoàn cảnh làm việc và thư giãn:
 
-### Cách mở Bảng Chọn Giao Diện:
-- Bấm vào nút **`☕ Lofi`** (hoặc biểu tượng bảng màu) ở chính giữa thanh tiêu đề trên cùng.
-- Hoặc vào **Tab Cài Đặt** ➔ Bấm nút **`Mở Bộ Sưu Tập`**.
+### 1. 🎓 Học Tập & Làm Việc (Study Focus Mode)
+- Chọn ở thanh chuyển chế độ trên cùng của **Tab Bàn Học**.
+- Áp dụng trọn vẹn chu trình kỷ luật: **Micro-Checklist** chia nhỏ đầu việc, **Hàng rào chống xao nhãng**, **Nhắc nhở giữa ca**, **Nhắc nhở kết thúc ca (trước 3 phút)** và **Thống kê Web/App**.
+- Chọn nhanh thời lượng (`25'`, `45'`, `50'`, `90'`, `120'`) hoặc bấm **`Tùy chỉnh...`** để đặt số phút học, số phút nghỉ và **Mục tiêu số ca/ngày** (mặc định 3 ca).
+- **Cảnh báo trước giờ nghỉ 60 giây**: Khi còn 60 giây cuối của ca làm việc (từ 5 phút trở lên), app hiển thị thông báo nhẹ kèm nút **`+5 phút`** để bạn gia hạn nhanh nếu đang cần hoàn thiện nốt công việc trước khi nghỉ.
 
-### Chi tiết 8 Không Gian Nghệ Thuật:
-| Tên Chủ Đề | Phong Cách & Màu Nhấn | Hiệu Ứng Hạt 60 FPS | Cảm Xúc & Phù Hợp Cho |
-| :--- | :--- | :--- | :--- |
-| 🌌 **Biển Sao Đêm (Twilight)** | Lam ngọc vũ trụ (Cyan / Deep Blue) | Bong bóng thủy tinh phản quang & Vệt sao băng lướt nhẹ | Tập trung sâu vào ban đêm, làm việc yên tĩnh |
-| 🏮 **Đèn Trời Hoa Đăng (Lanterns)** | Hổ phách ấm áp (Amber / Golden Glow) | Đèn hoa đăng phát sáng đung đưa bốc lên trời cao | Cảm giác ấm cúng, thư thái sau những giờ căng thẳng |
-| 🌸 **Hoa Anh Đào (Sakura)** | Hồng đào xuân (Pastel Rose / Blossom) | Cánh hoa anh đào lượn sóng êm ả & Đom đóm mùa xuân | Học tập nhẹ nhàng, đọc sách văn học, thư giãn |
-| 🔥 **Bếp Lửa Ấm Áp (Fireplace)** | Gỗ mun & Lửa ấm (Rustic Wood / Ember) | Tàn lửa cam bập bùng bay lơ lửng trong không gian | Mùa đông lạnh giá, đêm khuya ngồi bên bàn học |
-| ⚡ **Mưa Laser Cyber (Cyber)** | Neon Cyberpunk (Cyan #00f3ff & Pink #ff0080) | Mưa vệt laser công nghệ cao & Gợn sóng phản chiếu | Code phần mềm, giải thuật toán, thiết kế đồ họa |
-| 🌲 **Cực Quang Zen (Aurora)** | Rừng thông & Xanh ngọc (Nordic Matcha) | Dải lụa cực quang Bắc Cực uốn lượn huyền ảo | Thiền định, thanh lọc tâm trí, tránh kiệt sức |
-| ❄️ **Bão Tuyết Pha Lê (Snow)** | Pha lê băng tuyết (Crystal Ice & Sky Blue) | 3 tầng bông tuyết đa chiều rơi chậm chạp | Không gian tĩnh lặng tuyệt đối, giải toán tư duy |
-| 👾 **Vũ Trụ 8-Bit Pixel (Pixel)** | Arcade cổ điển (Indigo & Retro Gold) | Sao lấp lánh phong cách máy chơi game hoài niệm | Fan phong cách retro, sáng tạo nội dung |
+### 2. 👁️ Bảo Vệ Mắt (50/10 + 20-20-20)
+- Chọn nút **`Bảo Vệ Mắt`** trên thanh chuyển chế độ ở **Tab Bàn Học**.
+- Dành cho lúc bạn đọc tài liệu, làm việc văn phòng hoặc dùng máy lâu nhưng **không muốn bị chặn web hay ép checklist**.
+- Lưu preset thời gian làm việc/nghỉ mắt riêng biệt với chế độ Học Tập (mặc định **50 phút làm việc / 10 phút nghỉ mắt**).
+- Khi đến giờ nghỉ, app nhắc thư giãn theo quy tắc **20-20-20** (*nhìn xa 6 mét trong 20 giây*), uống nước và vươn vai.
 
-### Bộ phát âm thanh nền Lofi Offline (Không cần mở YouTube):
-- Ở góc trên giao diện, bấm nút chiếc loa `🔊` để mở menu âm thanh:
-  - 🌧️ **Tiếng Mưa Rơi**: Tiếng mưa rả rích bên khung cửa kính.
-  - 📻 **Tiếng Đĩa Than**: Tiếng xèo xèo ấm cúng của đầu đọc đĩa than vinyl vintage.
-  - 🔥 **Tiếng Lò Sưởi**: Tiếng gỗ nổ tanh tách êm tai.
-- Tự do tăng giảm âm lượng tiếng nền phù hợp để át đi tiếng ồn xung quanh.
+### 3. ☕ Giải Lao Tự Do (`F9`)
+- Bấm biểu tượng tách cà phê trên thanh tiêu đề hoặc nhấn phím <kbd>F9</kbd>.
+- Chọn nhanh **`30 Phút`** (Giải lao nhanh), **`60 Phút`** (Thư giãn / Nghe nhạc), **`90 Phút`** (Xem phim / Nghỉ ngơi) hoặc nhập thời gian tùy chọn (5–300 phút).
+- Trong thời gian Giải lao tự do, Focus Flow **tạm ngưng giám sát xao nhãng**, **không cộng nhầm vào số ca học hay bảng tổng kết**, và chỉ rung chuông nhẹ nhàng nhắc bạn khi hết giờ.
 
 ---
 
-## 4. CHI TIẾT TAB CÀI ĐẶT (SETTINGS) & GỢI Ý THIẾT LẬP TỐI ƯU
+## 3. HƯỚNG DẪN MINI HUD (THANH GHIM NỔI GÓC MÀN HÌNH)
 
-Nhấp vào biểu tượng bánh răng **`Cài Đặt`** ở thanh điều hướng để mở bảng thiết lập:
+Mini HUD là thanh nổi nhỏ gọn (Always-on-Top) giúp bạn theo dõi đồng hồ khi đang code, đọc PDF hay làm việc toàn màn hình.
 
-### 1. Chu Kỳ Học & Nghỉ (Pomodoro Presets)
-- **`50/10'` (Mặc định & Khuyên dùng hàng đầu)**:
-  - *Đặc điểm*: 50 phút tập trung học sâu + 10 phút nghỉ ngơi rời mắt khỏi màn hình.
-  - *Phù hợp nhất*: Sinh viên đại học, học sinh ôn thi tốt nghiệp/đại học, lập trình viên code dự án dài, nghiên cứu tài liệu nặng. Chu kỳ 50 phút đủ dài để não đạt trạng thái dòng chảy tư duy (Flow State).
-- **`25/5'` (Chuẩn Pomodoro truyền thống)**:
-  - *Đặc điểm*: 25 phút làm việc + 5 phút nghỉ ngắn.
-  - *Phù hợp nhất*: Giải quyết các tác vụ ngắn, trả lời email, dọn dẹp hòm thư, làm bài tập trắc nghiệm nhanh, người mới bắt đầu luyện tập thói quen kỷ luật.
-- **`90/20'` (Chu kỳ nhịp sinh học Ultradian)**:
-  - *Đặc điểm*: 90 phút tập trung cao độ + 20 phút nghỉ phục hồi toàn diện.
-  - *Phù hợp nhất*: Luyện đề thi thử đúng thời gian thực, vẽ đồ họa, thiết kế kiến trúc.
-- **Mục Tiêu Ca Trong Ngày**: Nên chọn **`3 ca`** hoặc **`4 ca`** (tương đương 2.5 - 3.5 giờ học tập trung tinh khiết mỗi ngày là mức lý tưởng của các thủ khoa).
+### Cách bật / tắt Mini HUD:
+- Nhấn phím <kbd>F8</kbd> hoặc <kbd>Ctrl + M</kbd> (khi cửa sổ app đang mở), hoặc dùng phím tắt toàn cục <kbd>Ctrl + Alt + M</kbd> từ bất kỳ ứng dụng nào.
+- Nhấp đúp vào vùng trống trên thanh tiêu đề, hoặc bấm nút thu gọn Mini HUD trên thanh tiêu đề.
+- Để phóng to lại cửa sổ chính: nhấp đúp vùng trống trên Mini HUD hoặc bấm nút phóng to `◱`.
 
----
-
-### 2. Cơ Chế Ép Buộc Khi Đến Giờ Nghỉ (Enforcement Mode)
-Khi đồng hồ đếm ngược hết 50 phút, ứng dụng sẽ áp dụng cơ chế bạn đã chọn:
-- **`Rèm Đen Phủ Màn Hình (Overlay) - KHUYÊN DÙNG NHẤT`**:
-  - Toàn bộ màn hình sẽ được phủ một lớp rèm đen dịu mắt hiển thị đồng hồ đếm ngược 10 phút, kèm hướng dẫn bài tập mắt 20-20-20.
-  - *Lý do khuyên dùng*: Vừa đủ nghiêm khắc để bạn rời mắt khỏi màn hình, nhưng vẫn giữ quyền chủ động (có nút gia hạn 5 phút nếu bạn đang cần bấm lưu bài tập dở dang).
-- **`Khóa Máy Trạm (Lock Windows)`**:
-  - Tự động kích hoạt màn hình khóa Windows (`Win + L`).
-  - *Phù hợp nhất*: Những bạn hay bị "ngứa tay" ngồi lướt tiếp dù đã đến giờ nghỉ. Bắt buộc bạn phải đứng dậy đi lại uống nước.
-- **`Tắt Màn Hình Hoàn Toàn (Turn Off Monitor)`**:
-  - Gửi lệnh tắt tín hiệu màn hình ngay lập tức (tiết kiệm điện năng).
-  - *Đặc điểm*: Chỉ cần khẽ chạm vào chuột hoặc phím bất kỳ, màn hình sẽ sáng lại ngay.
+### Các nút trên Mini HUD:
+1. **Kéo thả tự do**: Giữ chuột trái kéo Mini HUD đến bất kỳ góc nào trên màn hình.
+2. **Play / Pause (`▶` / `⏸`)**: Bắt đầu, tạm dừng hoặc tiếp tục đếm ngược.
+3. **Ngôi sao (`★`)**: Đổi nhanh hiệu ứng động nền 60 FPS trực tiếp trên Mini HUD.
+4. **Bỏ qua (`⏭`)**: Chuyển nhanh sang pha tiếp theo.
+5. **Phóng to (`◱`) & Đóng (`✕`)**: Quay lại giao diện đầy đủ hoặc ẩn xuống khay hệ thống.
+6. **Thanh tiến độ đáy**: Thu ngắn dần theo tiến độ thời gian còn lại.
 
 ---
 
-### 3. Trợ Năng Tập Trung & Sức Khỏe
-- **Hàng Rào Trì Hoãn 3s (Friction Barrier - NÊN BẬT)**:
-  - Khi bạn vô tình mở các trang web gây nghiện (Facebook, TikTok, YouTube...), ứng dụng sẽ chặn lại bằng một màn hình chánh niệm trong 3 giây.
-  - Giúp bạn khựng lại 3 giây để tỉnh táo tự hỏi: *"Mình mở trang này làm gì?"*.
-- **Nhắc Nhở Bảo Vệ Thị Giác 20-20-20 (NÊN BẬT)**:
-  - Cứ vào giờ nghỉ, hệ thống sẽ nhắc bạn: *Nhìn ra xa 6 mét (ngoài cửa sổ) trong 20 giây* để các cơ mi mắt giãn ra, chống cận thị và khô giác mạc.
-- **Nhắc Nhở Nửa Chặng Đường (Phút 25 - NÊN BẬT)**:
-  - Một tiếng chuông gõ nhẹ vào phút thứ 25 nhắc bạn kiểm tra: *"Mình đã đi được 1/2 thời gian, tiến độ mục tiêu bước nhỏ đang đến đâu rồi?"*.
-- **Nhắc Nhở Đóng Gói (Phút 48 - NÊN BẬT)**:
-  - Rung chuông báo trước 2 phút trước khi hết ca học, nhắc bạn lưu lại mã nguồn, đóng nắp bút hoặc đúc kết kiến thức vừa học.
+## 4. BỘ SƯU TẬP GIAO DIỆN & TIẾNG NỀN LOFI OFFLINE
+
+### 8 Không Gian Nghệ Thuật 60 FPS:
+Bấm vào tên chủ đề ở chính giữa thanh tiêu đề (mặc định **`Biển Sao Đêm`**) hoặc vào **Tab Cài Đặt** ➔ **`Mở Bộ Sưu Tập`** để chọn nhanh:
+1. 🌌 **Biển Sao Đêm** — Vũ trụ sâu • Lam ngọc
+2. 🏮 **Đèn Trời Hoa Đăng** — Lễ hội ấm áp • Hổ phách
+3. 🌸 **Hoa Anh Đào** — Gió xuân Lofi • Hồng đào
+4. 🔥 **Bếp Lửa Ấm Áp** — Lò sưởi Lofi • Gỗ trầm
+5. ⚡ **Mưa Laser Cyber** — Neon tương lai • OLED Đen
+6. 🌲 **Cực Quang Zen** — Rừng thông • Xanh ngọc
+7. ❄️ **Bão Tuyết Pha Lê** — Mùa đông • Pha lê băng
+8. 👾 **Vũ Trụ 8-Bit Pixel** — Arcade hoài niệm • Tím vàng
+
+### Thanh Tiếng Nền Lofi Offline (Tab Bàn Học):
+Ngay dưới hàng nút điều khiển ở **Tab Bàn Học**, thanh **Tiếng Nền** cho phép phát âm thanh Lofi tích hợp sẵn (không cần mạng):
+- 🌧️ **Mưa** | 📻 **Đĩa than** | 🔥 **Lò sưởi**
+- Có nút tắt/bật tiếng nhanh và thanh trượt chỉnh âm lượng riêng; lựa chọn âm thanh nền và âm lượng được tự động lưu lại.
+- Để chỉnh âm lượng chuông báo hết ca/hết giờ nghỉ hoặc bật/tắt âm thanh toàn ứng dụng, vào **Tab Cài Đặt** ➔ **Âm Thanh & Chuông Báo**.
 
 ---
 
-### 4. Âm Thanh & Chuông Báo
-- **Thanh trượt âm lượng**: Khuyên đặt ở mức **70% - 80%**.
-- **Nút "Nghe thử"**: Bấm để nghe thử tiếng chuông kết thúc ca xem có vừa vặn với tai nghe hay loa ngoài của bạn không.
+## 5. CƠ CHẾ GIỜ NGHỈ: SOFT BREAK VS HARDCORE BREAK
+
+Trong **Tab Cài Đặt**, bạn có thể chọn **Cơ Chế Nhắc Nghỉ Khi Hết Giờ** (`Toàn Màn Hình Nghỉ Ngơi`, `Tắt Màn Hình Máy Tính`, hoặc `Khóa Màn Hình Win+L`) và mức độ kỷ luật khi nghỉ:
+
+- **Soft Break (Mặc định — Khuyên dùng hằng ngày)**:
+  - Hiển thị không gian nghỉ Zen dịu mắt và đếm ngược giờ nghỉ đồng bộ trên **toàn bộ các màn hình** đang kết nối.
+  - Có sẵn nút **`Nghỉ thêm 5 phút`** và nút thoát nhanh 1-click **`Vào ca tiếp theo`** khi bạn cần xử lý việc gấp hoặc đang họp trực tuyến.
+- **Hardcore Break (Tùy chọn `Chế độ Kỷ luật thép khi nghỉ` trong Tab Cài Đặt)**:
+  - Phủ đen toàn bộ các màn hình đang dùng và **ẩn nút thoát nhanh 1-click**.
+  - Khóa các đường thoát ngang (`Alt+F4`, `F8`, `F9`). Để kết thúc sớm trong trường hợp khẩn cấp, bạn cần nhấn và giữ liên tục nút **`Mở khóa khẩn cấp (Giữ 3s)`**.
+
+> 💡 Bạn cũng có thể bật tùy chọn **Tự động vào ca mới sau khi nghỉ** (`auto_loop`) hoặc **Hiện bảng đúc kết cuối ca** trong **Tab Cài Đặt** theo thói quen cá nhân.
 
 ---
 
-## 5. HAI CHẾ ĐỘ SỬ DỤNG: HỌC TẬP SÂU VS NGHỈ MẮT 50/10
+## 6. SỔ Ý TƯỞNG (BRAIN DUMP) & MICRO-CHECKLIST
 
-Ngay phía trên giao diện có công tắc chuyển đổi giữa 2 chế độ:
+### 💡 Sổ Ý Tưởng (Brain Dump) — Chuyển 1-Click Sang Checklist
+Khi đang tập trung mà nảy ra suy nghĩ bất chợt (*"Nhắn tin cho bạn A"*, *"Kiểm tra lại mục 2"*), đừng mở điện thoại hay tab mới:
+- Nhấn phím tắt toàn cục <kbd>Ctrl + Alt + D</kbd> (từ bất kỳ ứng dụng nào) hoặc <kbd>Ctrl + Shift + D</kbd> (khi đang mở Focus Flow) để nhảy thẳng vào ô nhập của **Tab Sổ Ý Tưởng**.
+- Gõ nhanh ý tưởng rồi nhấn <kbd>Enter</kbd> để lưu lại và quay ngay về việc đang làm.
+- Trên mỗi ghi chú trong **Sổ Ý Tưởng**, bấm nút **`→ Checklist`** để đẩy ngay ý tưởng đó thành một mục tiêu trong **Micro-Checklist** ở Tab Bàn Học chỉ với 1 click.
 
-1. **🎓 Chế Độ 1: Tập Trung Học Tập (Study Focus Mode)**:
-   - Áp dụng đầy đủ kỷ luật Pomodoro: Bảng mục tiêu bước nhỏ (Micro-checklist), Hàng rào chặn xao nhãng, Chuông báo đóng gói và Đánh giá tổng kết sau ca.
-   - Thích hợp khi bạn ngồi vào bàn học bài, ôn thi hoặc làm việc nghiêm túc.
-
-2. **👁️ Chế Độ 2: Nghỉ Mắt 50/10 (Eye Rest Mode)**:
-   - Dành riêng cho những lúc bạn dùng máy tính để đọc báo, xem phim, giải trí hoặc làm việc văn phòng thông thường.
-   - **Hoàn toàn không chặn web, không ép mục tiêu checklist**.
-   - Cứ sau 50 phút sử dụng máy, ứng dụng chỉ nhẹ nhàng nhắc bạn nghỉ mắt 10 phút, chớp mắt uống nước và xoay cổ vai gáy rồi cho phép dùng tiếp.
+### 📝 Micro-Checklist (Mục Tiêu Bước Nhỏ)
+- Nằm ngay trên **Tab Bàn Học**, hỗ trợ nhập nhanh bằng <kbd>Enter</kbd>, chọn làm mục tiêu trọng tâm, tự động ghi nhận thời gian thực tế bạn dành cho từng đầu việc, và lưu/nạp nhanh từ **`Mẫu`** mục tiêu cá nhân.
 
 ---
 
-## 6. SỔ BẮT Ý TƯỞNG BẤT CHỢT (BRAIN DUMP) & MICRO-CHECKLIST
+## 7. HÀNG RÀO CHỐNG XAO NHÃNG & TAB THỐNG KÊ WEB/APP
 
-### 💡 Sổ Bắt Ý Tưởng (Phím tắt: Ctrl + Shift + D)
-Trong lúc đang tập trung cao độ, não bộ chúng ta rất hay nảy ra các ý nghĩ bất chợt: *"Tối nay phải mua sữa"*, *"Ý tưởng đề tài này hay này"*, *"Phải nhắn tin cho bạn A"*. Nếu mở Facebook hay điện thoại để ghi lại, bạn sẽ bị cuốn vào mạng xã hội và mất tập trung ngay!
-- **Giải pháp**: Nhấn ngay <kbd>Ctrl + Shift + D</kbd>, nhập nhanh dòng suy nghĩ trong 2 giây rồi bấm <kbd>Enter</kbd>.
-- Ý tưởng sẽ được cất an toàn vào sổ. Não bạn sẽ an tâm không sợ quên và lập tức quay lại mạch học tập.
-- Cuối ngày, bạn vào Tab **Ý Tưởng** để xem lại toàn bộ những điều đã ghi.
+### Hàng Rào Chống Xao Nhãng Thông Minh:
+- Tự nhận diện phần mềm & website bạn đang mở trong ca học. Nếu mở trang giải trí (Facebook, TikTok, YouTube giải trí, game...), app chờ hết **thời gian đệm (3s / 5s / 10s, mặc định 5s — chỉnh trong Cài Đặt)** rồi mới hiện nhắc nhở chánh niệm để tránh báo nhầm khi bạn chỉ lướt qua chuyển tab.
+- Hỗ trợ tùy chọn **Tự bật cửa sổ khi phát hiện xao nhãng** trong Cài Đặt (có thể tắt nếu không muốn app giành tiêu điểm màn hình).
+- **Học trên YouTube / Facebook**: Bật nút **`YouTube/FB học bài`** trên Tab Bàn Học (hoặc Tab Thống Kê), bấm **`Tôi đang học bài`** ngay trên hàng rào nhắc nhở, hoặc thêm từ khóa riêng tại mục **Từ Khóa Học Tập Trên YouTube / Web** trong Cài Đặt.
+- Khi cần thư giãn ngắn giữa chừng, bạn có thể bấm **`Mở giải trí tạm (2 phút)`** hoặc **`Mở tạm 5 phút`** ngay trên hộp thoại nhắc nhở.
 
-### 📝 Micro-Checklist (Chia nhỏ mục tiêu ca học)
-Đừng đặt mục tiêu quá lớn như *"Học hết chương 3"*. Hãy chia thành 3 bước nhỏ trên giao diện:
-1. Đọc xong từ trang 20 đến 30.
-2. Tóm tắt 5 công thức quan trọng ra vở.
-3. Giải xong 3 bài tập ví dụ.
-Mỗi khi tích chọn hoàn thành một bước, thanh tiến độ sẽ sáng lên tạo động lực rất lớn cho não bộ!
+### Tab Thống Kê Web/App:
+- Xem phân bổ thời gian (**Học Tập Sâu**, **Học Trực Tuyến**, **Xao Nhãng**) theo **Ca hiện tại**, **Theo từng ca** hoặc **Tổng cả ngày** kèm biểu đồ **Hiệu suất 7 ngày gần nhất** và **Thời gian mục tiêu**.
+- Nhấp vào nhãn phân loại bên cạnh từng web/ứng dụng (được tách gọn theo tên app hoặc trang web chính) để đổi lại nhóm Học tập / Xao nhãng nếu muốn, hoặc bấm **`Sao chép`** để copy báo cáo đúng theo phạm vi đang xem.
 
 ---
 
-## 7. HÀNG RÀO CHỐNG XAO NHÃNG & HỖ TRỢ HỌC TRÊN YOUTUBE/FACEBOOK
+## 8. KHAY HỆ THỐNG (SYSTEM TRAY), KHỞI ĐỘNG CÙNG WINDOWS & NƠI LƯU DỮ LIỆU
 
-Focus Flow nhận diện thông minh các phần mềm và website bạn sử dụng trong ca học:
-
-### Nếu bạn cần xem bài giảng hoặc livestream học tập trên YouTube / Facebook:
-Bạn **không cần tắt app hay tắt tính năng chống xao nhãng**:
-1. **Cách 1**: Bấm nút gạt **`[🎓 YouTube/FB học]`** ngay trên thanh công cụ bàn học. Khi bật nút này, hệ thống sẽ tự động tính thời gian lướt YouTube/FB vào hạng mục **Học Trực Tuyến** thay vì xao nhãng.
-2. **Cách 2**: Khi Hàng Rào Chánh Niệm hiện ra khi bạn mở link video, hãy bấm vào nút:
-   ➔ **`[🎓 Tôi đang học bài / Xem bài giảng]`**
-   Hệ thống sẽ lập tức nhường màn hình cho bạn học tiếp mà không nhắc lại nữa!
-
-### Tab Thống Kê & Báo Cáo Độ Thuần Khiết (Purity Report):
-- Vào Tab **📊 Thống Kê** để xem biểu đồ tròn phân tích ngày hôm nay bạn đã dành:
-  - Bao nhiêu phút cho **Học tập sâu** (VS Code, Word, PDF Reader...).
-  - Bao nhiêu phút cho **Học trực tuyến** (YouTube bài giảng, tài liệu khóa học).
-  - Bao nhiêu phút bị **Xao nhãng** (Mạng xã hội, game...).
-- Bạn có thể nhấp chuột trực tiếp vào nhãn `[🎓 Học sâu]` hoặc `[⚠️ Xao nhãng]` bên cạnh mỗi ứng dụng để đổi phân loại nếu hệ thống nhận diện chưa đúng ý bạn.
+- **Thu xuống khay hệ thống (System Tray)**: Mặc định bật trong Tab Cài Đặt. Khi bấm nút đóng `X`, Focus Flow thu gọn về biểu tượng ở góc phải Taskbar để tiếp tục chạy nhẹ nhàng (rất tiện cho chế độ Bảo Vệ Mắt hoặc Global Hotkeys).
+  - Nhấp đúp vào biểu tượng khay hệ thống để mở lại cửa sổ.
+  - Chuột phải vào biểu tượng khay để chọn nhanh: **`Mở Focus Flow`**, **`Tạm dừng / Tiếp tục`**, **`Thu gọn Mini HUD`**, hoặc **`Thoát hoàn toàn`**.
+- **Khởi động cùng Windows**: Bật trong Tab Cài Đặt để Focus Flow tự động khởi động cùng hệ thống (lưu trong Registry của tài khoản người dùng hiện tại, không cần quyền Admin).
+- **Lưu trữ dữ liệu an toàn**: Toàn bộ cấu hình, checklist, ghi chú Sổ Ý Tưởng, lịch sử học tập và file nhật ký lỗi (`logs\app.log`) được lưu an toàn tại **`%LOCALAPPDATA%\FocusFlow\`** (`config.json` + bản sao lưu tự động `config.json.bak`). Dữ liệu của bạn được bảo toàn khi cập nhật ứng dụng hoặc cài ở thư mục hệ thống.
 
 ---
 
-## 8. HẸN GIỜ XEM PHIM / ANIME (MOVIE TIMER)
+## 9. BẢNG PHÍM TẮT TOÀN CỤC & NỘI BỘ
 
-Khi bạn muốn xem một tập phim anime giải trí hoặc một bộ phim điện ảnh mà sợ bị xem quên giờ, hãy dùng tính năng **Movie Timer**:
-- Nhấn phím <kbd>F9</kbd> để mở nhanh menu Hẹn giờ xem phim.
-- Chọn một trong các mốc:
-  - **45 Phút**: 1 tập Anime / Sitcom / Phim truyền hình.
-  - **90 Phút**: 1 phim điện ảnh vừa.
-  - **120 Phút**: 1 phim rạp bom tấn dài.
-- Trong thời gian này, ứng dụng sẽ **tạm ngưng tất cả các thông báo chặn**. Khi phim kết thúc, chuông báo sẽ rung lên để nhắc bạn đi ngủ hoặc đứng dậy vận động bảo vệ mắt.
+### Phím tắt toàn cục Windows (dùng được ngay cả khi đang ở app khác):
+*(Có thể bật/tắt trong Tab Cài Đặt)*
 
----
-
-## 9. BẢNG PHÍM TẮT TOÀN NĂNG (QUICK SHORTCUTS)
-
-| Phím tắt | Chức năng thực hiện |
+| Phím tắt | Chức năng |
 | :--- | :--- |
-| <kbd>Space</kbd> (Phím cách) | Bắt đầu ca học / Tạm dừng / Tiếp tục đếm ngược |
-| <kbd>F8</kbd> hoặc <kbd>Ctrl + M</kbd> | Bật / Tắt thanh Widget Mini HUD ghim nổi góc màn hình |
-| <kbd>Ctrl + Shift + D</kbd> | Mở nhanh ô Cất giữ ý tưởng tức thì (Brain Dump) |
-| <kbd>F9</kbd> | Mở nhanh menu Hẹn giờ xem phim / Tạm ngưng chặn |
-| <kbd>Enter</kbd> | Thêm nhanh mục tiêu bước nhỏ tiếp theo trong danh sách |
-| Nhấp đúp vào thanh tiêu đề | Phóng to / Thu nhỏ giữa Cửa sổ chính và Mini HUD |
-| Giữ chuột trái trên Mini HUD | Kéo thả di chuyển thanh Mini HUD đến mọi góc màn hình |
-| Nhấp vào nút ★ trên Mini HUD | Đổi hiệu ứng động nền 60 FPS tức thì |
+| <kbd>Ctrl + Alt + Space</kbd> | Bắt đầu / Tạm dừng / Tiếp tục đồng hồ |
+| <kbd>Ctrl + Alt + M</kbd> | Bật / Tắt thanh Mini HUD nổi góc màn hình |
+| <kbd>Ctrl + Alt + D</kbd> | Mở nhanh Focus Flow và trỏ sẵn vào ô nhập **Sổ Ý Tưởng (Brain Dump)** |
+
+### Phím tắt nội bộ (khi cửa sổ Focus Flow đang được chọn):
+
+| Phím tắt | Chức năng |
+| :--- | :--- |
+| <kbd>Space</kbd> | Bắt đầu ca học / Tạm dừng / Tiếp tục đếm ngược |
+| <kbd>F8</kbd> hoặc <kbd>Ctrl + M</kbd> | Bật / Tắt thanh Mini HUD *(khóa khi đang trong giờ nghỉ)* |
+| <kbd>F9</kbd> | Mở nhanh menu **Hẹn giờ Giải lao tự do** *(khóa khi đang trong giờ nghỉ)* |
+| <kbd>Ctrl + Shift + D</kbd> | Chuyển nhanh sang **Tab Sổ Ý Tưởng** và đặt con trỏ vào ô ghi nhanh |
+| <kbd>Enter</kbd> | Thêm nhanh mục tiêu bước nhỏ / ghi chú Sổ Ý Tưởng |
+| Nhấp đúp thanh tiêu đề | Chuyển đổi nhanh giữa Cửa sổ chính và Mini HUD |
 
 ---
 
-> 💡 **Lời khuyên vàng**: Hãy cài đặt **Preset 50/10'** cùng cơ chế **Rèm Đen Phủ Màn Hình**, sau đó bấm <kbd>F8</kbd> để đưa về **Mini HUD** ghim ở góc dưới màn hình. Bạn sẽ có một không gian học tập và làm việc siêu tập trung, thẩm mỹ và bảo vệ thị giác trọn vẹn mỗi ngày!
+> 💡 **Gợi ý thiết lập hiệu quả**: Dùng preset **`50/10'`**, bật **Hàng rào nhắc nhở (đệm 5 giây)**, giữ **Soft Break** cho làm việc hằng ngày (hoặc bật **Hardcore Break** khi cần kỷ luật cao), rồi nhấn <kbd>Ctrl + Alt + M</kbd> thu gọn thành **Mini HUD** ở góc màn hình. Khi nảy ra việc vặt, nhấn <kbd>Ctrl + Alt + D</kbd> ghi nhanh rồi quay lại làm việc ngay!
